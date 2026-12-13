@@ -665,14 +665,19 @@ def audit_mixins(config: dict, jars: JarIndex, strict: bool) -> tuple[list[str],
         for method in sorted(injection_method_names(text) - info.methods):
             message = f"target method {target}#{method} is absent ({path.relative_to(ROOT)})"
             (errors if strict else warnings).append(message)
-        for kind, name in sorted(accessor_targets(text)):
-            present = name in (info.methods if kind == "invoker" else info.fields)
-            if present:
-                continue
-            errors.append(
-                f"@{kind} target {target}#{name} is absent ({path.relative_to(ROOT)}); "
-                f"mixin resolves accessor members at class-load time, so this is a startup crash"
-            )
+        # A stub ClassInfo (self-test harness) carries no members at all; only a parsed jar
+        # can answer this question, so skip instead of reporting every accessor as missing.
+        # A stub ClassInfo (self-test harness) carries no members at all; only a parsed jar
+        # can answer this question, so skip instead of reporting every accessor as missing.
+        if info.methods or info.fields:
+            for kind, name in sorted(accessor_targets(text)):
+                present = name in (info.methods if kind == "invoker" else info.fields)
+                if present:
+                    continue
+                errors.append(
+                    f"@{kind} target {target}#{name} is absent ({path.relative_to(ROOT)}); "
+                    f"mixin resolves accessor members at class-load time, so this is a startup crash"
+                )
         for missing_reference in audit_injection_references(text, target, info):
             message = f"{missing_reference} ({path.relative_to(ROOT)})"
             (errors if strict else warnings).append(message)

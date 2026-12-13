@@ -291,6 +291,13 @@ def plan_stubs(vanilla_only: bool) -> dict[str, dict]:
             declare_method(target, name, descriptor or "()V")
         # Ensure the class exists even for accessor-only mixins.
         stub_for(target)
+        # Accessor members are bound at class load, so a stub jar must declare them too;
+        # otherwise the accessor-existence check reports every one of them as missing.
+        for kind, member in sorted(audit.accessor_targets(text)):
+            if kind == "invoker":
+                declare_method(target, member, "()V")
+            else:
+                stub_for(target)["fields"].add((member, "Ljava/lang/Object;"))
         for annotation in re.finditer(rf"@({audit.INJECTOR_ANNOTATIONS})\s*\(", text):
             body = audit._annotation_body(text, text.index("(", annotation.start()))
             if body is None:
