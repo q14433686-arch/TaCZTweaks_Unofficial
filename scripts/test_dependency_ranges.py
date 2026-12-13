@@ -474,12 +474,12 @@ def test_runtime_gate_catches_a_stale_release_family() -> None:
 def test_runtime_gate_catches_too_high_a_minimum_revision() -> None:
     """A floor above the declared R revision means the mod rejects its own dependency.
 
-    This line declares R2, so a leftover "minimum R3" must be rejected. (26.3 tests the
-    mirror image: its floor is R1, so a leftover R2 is the bug there.)
+    This line declares R1 (1.2.0 ships as R1 on every Fabric line), so a leftover
+    "minimum R3" must be rejected.
     """
     original = JAVA_PATH.read_text(encoding="utf-8")
     stale = original.replace(
-        "MIN_SUPPORTED_TACZ_REVISION = BigInteger.valueOf(2)",
+        "MIN_SUPPORTED_TACZ_REVISION = BigInteger.ONE",
         "MIN_SUPPORTED_TACZ_REVISION = BigInteger.valueOf(3)",
     )
     assert stale != original
