@@ -30,9 +30,9 @@ The following local jars are tracked under `libs/` to make this checkout build a
 against fixed Fabric 26.2 targets. Their source URLs, versions, checksums and release-jar
 inclusion status are pinned in [`RESOURCE_IMPORT_MANIFEST.tsv`](RESOURCE_IMPORT_MANIFEST.tsv).
 
-### TaCZ Refabricated Unofficial 1.1.8+fabric.26.2.R2
+### TaCZ Refabricated Unofficial 1.2.0+fabric.26.2.R1
 
-- File: `libs/TACZ-Refabricated-26.2-1.1.8+fabric.26.2.R2.jar`
+- File: `libs/TACZ-Refabricated-26.2-1.2.0+fabric.26.2.R1.jar`
 - Project: <https://github.com/q14433686-arch/TaCZ_Refabricated_Unofficial>
 - Release: <https://github.com/q14433686-arch/TaCZ_Refabricated_Unofficial/releases/tag/26.2_R2>
 - License declared by its `fabric.mod.json`: `GPL3 / CC BY-NC-ND 4.0`

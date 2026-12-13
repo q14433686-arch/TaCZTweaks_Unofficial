@@ -60,7 +60,7 @@ def test_shipped_ranges_include_built_versions() -> None:
     # The minimums remain at the 26.2 baseline; only the upper caps go away.
     assert not matches("1.13.12+kotlin.2.4.10", meta["depends"]["fabric-language-kotlin"])
     assert not matches("3.9.5+26.2-fabric", meta["depends"]["yet_another_config_lib_v3"])
-    assert meta["depends"]["tacz"] == "=1.1.8+fabric.26.2.R2"
+    assert meta["depends"]["tacz"] == "=1.2.0+fabric.26.2.R1"
 
 
 def test_issue_33_versions_are_accepted_without_loosening_the_minimums() -> None:
@@ -74,7 +74,7 @@ def test_issue_33_versions_are_accepted_without_loosening_the_minimums() -> None
         assert matches(version, depends[key]), f"Issue #33: {key} {version} remains blocked"
         assert not matches(version, old_range), f"Issue #33: {key} old range unexpectedly admits it"
     assert depends["minecraft"] == "=26.2"
-    assert depends["tacz"] == "=1.1.8+fabric.26.2.R2"
+    assert depends["tacz"] == "=1.2.0+fabric.26.2.R1"
 
 
 def test_build_range_drift_fails() -> None:
@@ -161,8 +161,8 @@ def test_runtime_gate_accepts_26_2_r2_dependency() -> None:
 def test_runtime_gate_rejects_wrong_family(tmp_path: Path, monkeypatch) -> None:
     source = (ROOT / "src/main/java/me/muksc/tacztweaks/TaCZTweaks.java").read_text(encoding="utf-8")
     broken = source.replace(
-        'SUPPORTED_TACZ_VERSION_PREFIX = "1.1.8+fabric.26.2.R"',
-        'SUPPORTED_TACZ_VERSION_PREFIX = "1.1.8+fabric.26.3.R"',
+        'SUPPORTED_TACZ_VERSION_PREFIX = "1.2.0+fabric.26.2.R"',
+        'SUPPORTED_TACZ_VERSION_PREFIX = "1.2.0+fabric.26.3.R"',
     )
     assert source != broken
     java_file = tmp_path / "src/main/java/me/muksc/tacztweaks/TaCZTweaks.java"
@@ -191,8 +191,8 @@ def test_runtime_gate_rejects_floor_above_r2(tmp_path: Path, monkeypatch) -> Non
 def test_runtime_gate_rejects_mismatched_advertised_version(tmp_path: Path, monkeypatch) -> None:
     source = (ROOT / "src/main/java/me/muksc/tacztweaks/TaCZTweaks.java").read_text(encoding="utf-8")
     broken = source.replace(
-        'SUPPORTED_TACZ_VERSION = "1.1.8+fabric.26.2.R2"',
-        'SUPPORTED_TACZ_VERSION = "1.1.8+fabric.26.2.R3"',
+        'SUPPORTED_TACZ_VERSION = "1.2.0+fabric.26.2.R1"',
+        'SUPPORTED_TACZ_VERSION = "1.2.0+fabric.26.2.R3"',
     )
     assert source != broken
     java_file = tmp_path / "src/main/java/me/muksc/tacztweaks/TaCZTweaks.java"

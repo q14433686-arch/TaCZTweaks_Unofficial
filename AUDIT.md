@@ -3,7 +3,7 @@
 ## 审计基线
 
 - 原版：`MUKSC/TaCZTweaks` tag `v2.14.2`（commit `74ba2412`）；
-- 当前目标：`TACZ-Refabricated-26.2-1.1.8+fabric.26.2.R2.jar` 及
+- 当前目标：`TACZ-Refabricated-26.2-1.2.0+fabric.26.2.R1.jar` 及
   `q14433686-arch/TaCZ_Refabricated_Unofficial` 的 `26.2(main)` 源码；
 - Minecraft 26.2 未混淆类文件（逐项读取 class 方法、字段和调用点）；
 - 2026-08-18 的 Fabric 26.2 模组发行情况；
