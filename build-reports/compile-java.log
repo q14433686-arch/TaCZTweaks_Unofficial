@@ -1,4 +1,4 @@
-commit: 8112dec77a8b385a0f7f6c3489aacbb941ecc4b8
+commit: fac31558be5c5e227035a3480b7da8ce1e836876
 ref: arena/tacz-1.2.0-compat-262
 Fetching distribution.
 Downloading https://services.gradle.org/distributions/gradle-9.5.1-bin.zip
@@ -24,12 +24,5 @@ Daemon will be stopped at the end of the build
 Fabric Loom: 1.17.21
 
 > Task :checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :compileKotlin
-> Task :compileJava
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797203257409.json
 
-BUILD SUCCESSFUL in 1m 45s
-2 actionable tasks: 2 executed
-Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.1/userguide/configuration_cache_enabling.html
-
-== job status: success ==
+== job status: cancelled ==
