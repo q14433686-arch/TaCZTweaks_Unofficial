@@ -41,6 +41,7 @@
 | 1 | `SoundPlayManager` 的 19 条注入 | 音效播放从裸 `Identifier` 改为 `SoundData`（id + 逐条 volume/pitch 覆盖），播放方法改调 `playClientSound(Entity, SoundData, FFI)` 及其 9 参重载；`GunDisplayInstance#getSounds` 仍保留但不再是热路径，实际读 `getSoundData` | `SoundPlayManagerMixin` 的 suppress / force-default / broadcast 全部换到 `SoundData` 描述符；广播包仍只带具体音效 id（`SoundData#getSound()`） |
 | 2 | `RpmModifier` 2 条 | 图表方法体被拆：原始与缓存采样搬进 `getDisplayRpm(GunData, FireMode, AttachmentCacheProperty, boolean)` | `RPMModifierMixin` / `RPMModifierDiagramMixin` 改指向 `getDisplayRpm`（私有静态，handler 改 static）；`1200.0` 除数与格式串仍在 `getPropertyDiagramsData`，保持原样 |
 | 3 | `RecoilModifier` 2 条 | 后坐力图表改为直接读 `getCache(RecoilModifier.ID)` 的 `ParameterizedCachePair`，基线来自 `initCache` | 不再 retarget，而是**删除** `RecoilModifierDiagramMixin`：基线已含本模组全局后坐力修饰，再挂一次会重复计算 |
+| 4 | `InaccuracyType#isMove`（静态审计**看不到**） | 1.2.0 把它换成 `private static double #movement(LivingEntity)` | `@Invoker("isMove")` 在类加载期解析，属于**启动崩溃**；改为 invoke `movement` 并在调用点套用原来的 `0.05` 阈值。`audit_port.py` 已新增 `@Invoker`/`@Accessor` 成员存在性检查，并验证过它能拦住旧名字 |
 
 另外补了一处静态审计**看不出来**的静默失效：
 
@@ -70,8 +71,16 @@ python scripts/check_release_consistency.py      -> RELEASE CONSISTENCY: OK
    广播路径现在传的是 `SoundData#getSound()`，若枪包给某条音效配了独立 volume/pitch，
    接收端仍按 fallback 值播放（与 1.1.8 行为一致，但不等于「完全等价」）。
 3. 改装界面图表：RPS 显示、后坐力图表基线（本次改了挂载点，且删了一个 mixin）。
-4. **其它 7 条线全部受同一次上游 Core 升级影响**，本仓尚未处理，见
-   [`CROSS_BRANCH_SYNC.md`](CROSS_BRANCH_SYNC.md) §3.2。
+4. Fabric 另外三条线（`26.2(main)` / `26.1.2` / `1.21.11`）受同一次上游升级影响，
+   已按本线的做法逐条改完并各自开 PR；差异点只有两处：26.2 与 26.1.2 的 SoundInstance
+   钩子名仍是 `resolve`，1.21.11 还需要额外处理 `playCompositeAnimationContainerSound`
+   的十参 `SoundData` 重载。
+5. **NeoForge 四条线本次不动**：它们的前置是 `TaCZ_Renovated`，该仓库只把分支
+   `gradle.properties` 改成 `1.2.0`，**没有发布任何 `1.2.0+neoforge.*` 构建**
+   （最新仍是 `1.1.8+neoforge.*.R3-hotfix4`）。现在改闸门会让用户无 jar 可配。
+   另：`26.2-neoforge` 的 manifest 钉的是 `26.2_R1` 资产，而该 tag 现在返回的字节
+   哈希与 manifest 不符，动那条线之前要先重钉哈希。
+   详见 [`CROSS_BRANCH_SYNC.md`](CROSS_BRANCH_SYNC.md) §3.2 与 §5。
 
 > 建立日期：2026-09-22。适用分支：`26.3`（Fabric）。
 > 基线：本仓 `26.2(main)` @ `88738fb` → 目标 TaCZ `q14433686-arch/TaCZ_Refabricated_Unofficial` 分支 `26.3`
