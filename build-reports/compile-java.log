@@ -1,5 +1,5 @@
-commit: 0beb0190a7b3dd67a74e89ac0905a0d9b86e456c
-ref: arena/634ad529-tacztweaks-unofficial
+commit: 39c0e0c32382b1ce2110d7f35c4d39933a60a044
+ref: arena/tacz-1.2.0-compat-262
 Fetching distribution.
 Downloading https://services.gradle.org/distributions/gradle-9.5.1-bin.zip
 .............10%.............20%..............30%.............40%.............50%..............60%.............70%..............80%.............90%.............100%
@@ -26,9 +26,9 @@ Fabric Loom: 1.17.21
 > Task :checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :compileKotlin
 > Task :compileJava
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1792093292437.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797202763944.json
 
-BUILD SUCCESSFUL in 2m 6s
+BUILD SUCCESSFUL in 2m 2s
 2 actionable tasks: 2 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.1/userguide/configuration_cache_enabling.html
 
