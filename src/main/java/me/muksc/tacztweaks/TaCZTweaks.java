@@ -40,10 +40,10 @@ import java.util.regex.Pattern;
 public class TaCZTweaks implements ModInitializer {
     public static final String MOD_ID = "tacztweaks";
     /** Lowest supported TaCZ build; Fabric metadata remains pinned to this compile/test baseline. */
-    public static final String SUPPORTED_TACZ_VERSION = "1.1.8+fabric.1.21.11.R2";
+    public static final String SUPPORTED_TACZ_VERSION = "1.2.0+fabric.1.21.11.R1";
     private static final String SUPPORTED_TACZ_VERSION_PREFIX =
-        "1.1.8+fabric.1.21.11.R";
-    private static final BigInteger MIN_SUPPORTED_TACZ_REVISION = BigInteger.valueOf(2);
+        "1.2.0+fabric.1.21.11.R";
+    private static final BigInteger MIN_SUPPORTED_TACZ_REVISION = BigInteger.ONE;
     private static final Pattern SUPPORTED_TACZ_VERSION_PATTERN = Pattern.compile(
         "^" + Pattern.quote(SUPPORTED_TACZ_VERSION_PREFIX)
             + "(\\d+)(?:-[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?$"
@@ -135,7 +135,7 @@ public class TaCZTweaks implements ModInitializer {
     public static List<InaccuracyType> getInaccuracyTypes(LivingEntity entity) {
         IGunOperator operator = IGunOperator.fromLivingEntity(entity);
         List<InaccuracyType> list = new ArrayList<>();
-        if (InaccuracyTypeAccessor.isMove(entity)) list.add(InaccuracyType.MOVE);
+        if (InaccuracyTypeAccessor.movement(entity) > 0.05) list.add(InaccuracyType.MOVE);
         if (entity.getPose() == Pose.CROUCHING) list.add(InaccuracyType.SNEAK);
         if (entity.getPose() == Pose.SWIMMING && !entity.isSwimming()) list.add(InaccuracyType.LIE);
         if (operator.getSynAimingProgress() >= 1.0F) list.add(InaccuracyType.AIM);

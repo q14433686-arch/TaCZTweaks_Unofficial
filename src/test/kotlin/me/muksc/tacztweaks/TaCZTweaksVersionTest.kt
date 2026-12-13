@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Test
  * Guards the runtime TaCZ version gate in [TaCZTweaks.onInitialize].
  *
  * Context (synced from the `26.3` branch): on 2026-09-22 the gate there still read
- * `1.1.8+fabric.26.2.R2`, so the mod threw `IllegalStateException` during entrypoint init
+ * `1.2.0+fabric.26.2.R1`, so the mod threw `IllegalStateException` during entrypoint init
  * and the game could not start, even though every CI workflow was green. This test was part
  * of why it went unnoticed: it asserted the previous line's values, including that `R1`
  * must be *rejected* — and R1 is precisely how 26.3 shipped. A test that pins the wrong
@@ -19,9 +19,11 @@ import org.junit.jupiter.api.Test
  * with `fabric.mod.json`. `scripts/check_release_consistency.py::check_runtime_version_gate`
  * cross-checks the same pair from the Python side.
  *
- * Branch-specific: this 1.21.11 line floors at **R2**, because TaCZ Refabricated 1.21.11 R1
- * predates APIs this mod needs. 26.3 floors at R1. Do not copy one line's floor to the
- * other — see `docs/CROSS_BRANCH_SYNC.md` §0.3 / §3.2 on the `26.3` branch.
+ * Branch-specific: this 1.21.11 line used to floor at **R2**, because the 1.1.8 build's R1
+ * predated APIs this mod needs. TaCZ 1.2.0 ships as R1 on every line and has no R2 yet, so
+ * the floor moved to R1 together with the core version. Do not copy one line's floor to
+ * another without checking what that line actually published — see
+ * `docs/CROSS_BRANCH_SYNC.md` §0.3 / §3.2.
  */
 class TaCZTweaksVersionTest {
     @Test
@@ -32,27 +34,27 @@ class TaCZTweaksVersionTest {
             TaCZTweaks.isSupportedTaczVersion(TaCZTweaks.SUPPORTED_TACZ_VERSION),
             "the runtime gate must accept its own declared SUPPORTED_TACZ_VERSION"
         )
-        assertTrue(TaCZTweaks.isSupportedTaczVersion("1.1.8+fabric.1.21.11.R2"))
+        assertTrue(TaCZTweaks.isSupportedTaczVersion("1.2.0+fabric.1.21.11.R1"))
     }
 
     @Test
     fun `accepts hotfixes and later R revisions in the same family`() {
         // Revision comparison is numeric, so R10 must rank above R2 rather than below it.
         listOf(
-            "1.1.8+fabric.1.21.11.R2-hotfix",
-            "1.1.8+fabric.1.21.11.R3",
-            "1.1.8+fabric.1.21.11.R10",
-            "1.1.8+fabric.1.21.11.R10-preview",
+            "1.2.0+fabric.1.21.11.R1-hotfix",
+            "1.2.0+fabric.1.21.11.R3",
+            "1.2.0+fabric.1.21.11.R10",
+            "1.2.0+fabric.1.21.11.R10-preview",
         ).forEach { version -> assertTrue(TaCZTweaks.isSupportedTaczVersion(version), version) }
     }
 
     @Test
-    fun `rejects revisions below the R2 floor on this line`() {
-        // Deliberate branch difference: 26.3 must ACCEPT its R1; this line must reject R1.
+    fun `rejects the previous core version and malformed revisions`() {
+        // 1.2.0 replaced 1.1.8 on every line, so the old hook surface must not pass the gate.
         listOf(
-            "1.1.8+fabric.1.21.11.R1",
-            "1.1.8+fabric.1.21.11.R1-hotfix",
-            "1.1.8+fabric.1.21.11.R0",
+            "1.1.8+fabric.1.21.11.R2",
+            "1.1.8+fabric.1.21.11.R3-hotfix",
+            "1.2.0+fabric.1.21.11.R",
         ).forEach { version -> assertFalse(TaCZTweaks.isSupportedTaczVersion(version), version) }
     }
 
@@ -65,11 +67,10 @@ class TaCZTweaksVersionTest {
             "1.1.8",
             "1.1.9+fabric.1.21.11.R2",
             "1.1.8+fabric.26.1.2.R2",
-            "1.1.8+fabric.26.2.R2",
+            "1.2.0+fabric.26.2.R1",
             "1.1.8+fabric.26.3.R1",
-            "1.1.8+fabric.1.21.11.R",
-            "1.1.8+fabric.1.21.11.RX",
-            "1.1.8+fabric.1.21.11.R2/invalid",
+            "1.2.0+fabric.1.21.11.RX",
+            "1.2.0+fabric.1.21.11.R1/invalid",
             null,
         ).forEach { version -> assertFalse(TaCZTweaks.isSupportedTaczVersion(version), version) }
     }

@@ -191,9 +191,9 @@ def test_range_operators() -> None:
     assert _range_matches("0.143.0+1.21.11", ">=0.141.6+1.21.11")
     # This reproduces the 26.3 failure shape: an artificial cap rejects it.
     assert not _range_matches("0.143.0+1.21.11", ">=0.141.6+1.21.11 <0.143.0")
-    assert _range_matches("1.1.8+fabric.1.21.11.R2", "=1.1.8+fabric.1.21.11.R2")
+    assert _range_matches("1.2.0+fabric.1.21.11.R1", "=1.2.0+fabric.1.21.11.R1")
     # '=' is exact: build metadata must match too, so R3 must not satisfy an R2 pin.
-    assert not _range_matches("1.1.8+fabric.1.21.11.R3", "=1.1.8+fabric.1.21.11.R2")
+    assert not _range_matches("1.2.0+fabric.1.21.11.R3", "=1.2.0+fabric.1.21.11.R1")
     assert _range_matches("9.9.9", "*")
 
 
@@ -455,14 +455,14 @@ def test_runtime_gate_matches_declared_dependency() -> None:
 def test_runtime_gate_catches_a_stale_release_family() -> None:
     """Reintroducing the 2026-09-22 crash must be caught.
 
-    The gate read 1.1.8+fabric.26.2.R2 on the 26.3 branch, so the mod threw during
+    The gate read 1.2.0+fabric.26.2.R1 on the 26.3 branch, so the mod threw during
     entrypoint init while every CI workflow stayed green. The 1.21.11 equivalent is a gate
     left pointing at another release family.
     """
     original = JAVA_PATH.read_text(encoding="utf-8")
     stale = (
-        original.replace('"1.1.8+fabric.1.21.11.R2"', '"1.1.8+fabric.26.2.R2"')
-        .replace('"1.1.8+fabric.1.21.11.R"', '"1.1.8+fabric.26.2.R"')
+        original.replace('"1.2.0+fabric.1.21.11.R1"', '"1.2.0+fabric.26.2.R1"')
+        .replace('"1.2.0+fabric.1.21.11.R"', '"1.2.0+fabric.26.2.R"')
     )
     assert stale != original
     with _rewrite(JAVA_PATH, original, stale):
@@ -493,7 +493,7 @@ def test_runtime_gate_catches_a_disagreement_with_fabric_mod_json() -> None:
     """SUPPORTED_TACZ_VERSION must be the version we actually declare."""
     original = JAVA_PATH.read_text(encoding="utf-8")
     stale = original.replace(
-        '"1.1.8+fabric.1.21.11.R2"', '"1.1.8+fabric.1.21.11.R9"'
+        '"1.2.0+fabric.1.21.11.R1"', '"1.2.0+fabric.1.21.11.R9"'
     )
     assert stale != original
     with _rewrite(JAVA_PATH, original, stale):

@@ -34,7 +34,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE_ROOT = ROOT / "src/main"
 MIXIN_JSON = SOURCE_ROOT / "resources/tacztweaks.mixins.json"
 MIXIN_DIR = SOURCE_ROOT / "java/me/muksc/tacztweaks/mixin"
-DEFAULT_TACZ_JAR = ROOT / "libs/TACZ-Refabricated-1.21.11-1.1.8+fabric.1.21.11.R2.jar"
+DEFAULT_TACZ_JAR = ROOT / "libs/TACZ-Refabricated-1.21.11-1.2.0+fabric.1.21.11.R1.jar"
 ALLOWLIST = ROOT / "scripts/upstream_omissions.json"
 
 OPTIONAL_DEPENDENCIES: dict[str, dict[str, object]] = {
@@ -655,7 +655,7 @@ def audit_tacz_metadata(path: Path) -> list[str]:
         return [f"failed to read TaCZ jar metadata from {path}: {exc}"]
     if metadata.get("id") != "tacz":
         errors.append(f"TaCZ jar has unexpected mod id: {metadata.get('id')!r}")
-    if metadata.get("version") != "1.1.8+fabric.1.21.11.R2":
+    if metadata.get("version") != "1.2.0+fabric.1.21.11.R1":
         errors.append(f"TaCZ jar has unexpected version: {metadata.get('version')!r}")
     return errors
 
@@ -691,10 +691,10 @@ def audit_versions(config: dict) -> tuple[list[str], list[str]]:
         errors.append("Gradle 9.5.1 distribution checksum is missing or incorrect")
 
     mod_json = json.loads((SOURCE_ROOT / "resources/fabric.mod.json").read_text(encoding="utf-8"))
-    if mod_json.get("depends", {}).get("tacz") != "=1.1.8+fabric.1.21.11.R2":
+    if mod_json.get("depends", {}).get("tacz") != "=1.2.0+fabric.1.21.11.R1":
         errors.append(
             "fabric.mod.json must retain the current-branch TaCZ R2 compile/test baseline "
-            "(runtime accepts 1.1.8+fabric.1.21.11.R<n>, n >= 2)"
+            "(runtime accepts 1.2.0+fabric.1.21.11.R<n>, n >= 2)"
         )
 
     suggests = mod_json.get("suggests", {})
@@ -803,6 +803,41 @@ def audit_release_guards() -> list[str]:
     return errors
 
 
+def accessor_targets(text: str) -> set[tuple[str, str]]:
+    """Resolve ``@Invoker`` / ``@Accessor`` members to (kind, member-name).
+
+    Mixin binds these names when the accessor mixin is applied, i.e. at class load, so a stale
+    name is a startup crash rather than a build error. Compilation cannot see it (the annotation
+    processor cannot resolve remap=false TaCZ classes). TaCZ 1.2.0 renamed
+    ``InaccuracyType#isMove`` to ``#movement``, which is why this check exists.
+    """
+    found: set[tuple[str, str]] = set()
+    # Anchored at line start so Javadoc mentions such as ``{@code @Invoker}`` are ignored.
+    for match in re.finditer(r"^\s*@(Invoker|Accessor)\b", text, re.M):
+        kind = "invoker" if match.group(1) == "Invoker" else "accessor"
+        tail = text[match.end():]
+        explicit = re.match(r"\s*\(\s*\"([^\"]+)\"", tail)
+        declaration = tail.split(";", 1)[0]
+        member = re.search(r"([A-Za-z_$][\w$]*)\s*\(", declaration)
+        if explicit:
+            name = explicit.group(1)
+        elif member:
+            name = member.group(1)
+            if kind == "accessor":
+                for prefix in ("get", "set", "is"):
+                    if name.startswith(prefix) and len(name) > len(prefix):
+                        name = name[len(prefix):]
+                        name = name[0].lower() + name[1:]
+                        break
+        else:
+            field = re.search(r"([A-Za-z_$][\w$]*)\s*$", declaration.strip())
+            if not field:
+                continue
+            name = field.group(1)
+        found.add((kind, name))
+    return found
+
+
 def audit_mixins(
     config: dict,
     named: JarIndex,
@@ -878,6 +913,15 @@ def audit_mixins(
                     errors.append(
                         f"common mixin injects @Environment(CLIENT) target method(s) {source.target}#{rendered}"
                     )
+
+        for kind, name in sorted(accessor_targets(source.text)):
+            present = name in (info.methods if kind == "invoker" else info.fields)
+            if present:
+                continue
+            errors.append(
+                f"@{kind} target {source.target}#{name} is absent ({source.path.relative_to(ROOT)}); "
+                f"mixin resolves accessor members at class-load time, so this is a startup crash"
+            )
 
         # Dual hurtBlockingItem descriptors: merged jar (5 params) vs dedicated-server jar (6 params with fixedDamage int)
         HURT_BLOCKING_5 = "(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/InteractionHand;F)V"

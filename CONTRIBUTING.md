@@ -26,7 +26,7 @@ python3 scripts/check_dependency_availability.py
 python3 -m pytest scripts/test_dependency_ranges.py -q
 python3 scripts/check_mod_icon.py
 python3 scripts/audit_port.py --strict \
-  --tacz-jar libs/TACZ-Refabricated-1.21.11-1.1.8+fabric.1.21.11.R2.jar \
+  --tacz-jar libs/TACZ-Refabricated-1.21.11-1.2.0+fabric.1.21.11.R1.jar \
   --minecraft-named-jar <1.21.11 named jar> \
   --minecraft-intermediary-jar <1.21.11 intermediary jar> \
   --refmap build/resources/main/tacztweaks.refmap.json

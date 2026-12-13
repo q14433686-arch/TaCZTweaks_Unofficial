@@ -6,7 +6,7 @@
   python3 scripts/download_dependencies.py --check-only
   python3 scripts/download_dependencies.py
 
-1) TACZ-Refabricated-1.21.11-1.1.8+fabric.1.21.11.R2.jar  (modCompileOnly, testRuntimeOnly)
+1) TACZ-Refabricated-1.21.11-1.2.0+fabric.1.21.11.R1.jar  (modCompileOnly, testRuntimeOnly)
    来源：https://github.com/q14433686-arch/TaCZ_Refabricated_Unofficial/releases/tag/1.21.11_R2
    SHA-256：34d117f316a2ab6b3ca4d9bfbf61a87fefc416c2919874e057688054d75e788d
    许可证：其 fabric.mod.json 声明为 GPL3 / CC BY-NC-ND 4.0

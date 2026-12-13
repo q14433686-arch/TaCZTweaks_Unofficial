@@ -72,7 +72,6 @@
     "modifiers.HeadshotModifierDiagramMixin",
     "modifiers.InaccuracyModifierDiagramMixin",
     "modifiers.RPMModifierDiagramMixin",
-    "modifiers.RecoilModifierDiagramMixin",
     "tweaks.GunPackListMixin",
     "tweaks.GunSmithTableScreenMixin",
     "tweaks.GunSoundInstanceMixin",

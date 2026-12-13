@@ -63,7 +63,7 @@ dependencies {
 
     modImplementation(files("libs/yacl-fabric.jar"))
 
-    val taczJar = files("libs/TACZ-Refabricated-1.21.11-1.1.8+fabric.1.21.11.R2.jar")
+    val taczJar = files("libs/TACZ-Refabricated-1.21.11-1.2.0+fabric.1.21.11.R1.jar")
     modCompileOnly(taczJar)
     testRuntimeOnly(taczJar)
 
