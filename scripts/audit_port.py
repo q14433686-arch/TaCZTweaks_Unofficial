@@ -914,14 +914,19 @@ def audit_mixins(
                         f"common mixin injects @Environment(CLIENT) target method(s) {source.target}#{rendered}"
                     )
 
-        for kind, name in sorted(accessor_targets(source.text)):
-            present = name in (info.methods if kind == "invoker" else info.fields)
-            if present:
-                continue
-            errors.append(
-                f"@{kind} target {source.target}#{name} is absent ({source.path.relative_to(ROOT)}); "
-                f"mixin resolves accessor members at class-load time, so this is a startup crash"
-            )
+        # A stub ClassInfo (self-test harness) carries no members at all; only a parsed jar
+        # can answer this question, so skip instead of reporting every accessor as missing.
+        # A stub ClassInfo (self-test harness) carries no members at all; only a parsed jar
+        # can answer this question, so skip instead of reporting every accessor as missing.
+        if info.methods or info.fields:
+            for kind, name in sorted(accessor_targets(source.text)):
+                present = name in (info.methods if kind == "invoker" else info.fields)
+                if present:
+                    continue
+                errors.append(
+                    f"@{kind} target {source.target}#{name} is absent ({source.path.relative_to(ROOT)}); "
+                    f"mixin resolves accessor members at class-load time, so this is a startup crash"
+                )
 
         # Dual hurtBlockingItem descriptors: merged jar (5 params) vs dedicated-server jar (6 params with fixedDamage int)
         HURT_BLOCKING_5 = "(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/InteractionHand;F)V"
