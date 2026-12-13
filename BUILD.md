@@ -5,8 +5,12 @@
 NeoForge 线以及 26.2 / 26.1.2 / 1.21.11 线请切换到对应分支再读该分支的 `BUILD.md`，见
 [分支对照](docs/BRANCHES.md)。
 
-本线当前开发版本为 **Beta-1-hotfix2**：`2.14.2+fabric.26.3.Beta-1-hotfix2`；
+本线当前开发版本为 **Beta-1-hotfix3**：`2.14.2+fabric.26.3.Beta-1-hotfix3`；
 最新已发布版本为 `Beta-1-hotfix1`，改动合并并完成验证后再发布下一个 tag。
+
+> hotfix3 适配 TaCZ Refabricated **1.2.0**（上游 Core 版本从 `1.1.8` 升到 `1.2.0`，
+> 26.3 线最新为 `1.2.0+fabric.26.3.R1-hotfix2`）。旧 `1.1.8` 声明会因 `depends` 精确约束
+> 与运行时闸门被拒绝加载，必须整条线一起更新。
 
 ---
 
@@ -52,7 +56,7 @@ NeoForge 线以及 26.2 / 26.1.2 / 1.21.11 线请切换到对应分支再读该�
 ## 3. 准备两个「编译期依赖」（libs/ 目录）
 
 这两个大 jar 通过 `flatDir` / `files(...)` 引用，**不在 Git 里**（见 `.gitignore` 的 `libs/*.jar`）——
-TaCZ 本体约 58MB，每条发行线各存一份会把仓库撑大。来源、许可证和 SHA-256 固定在
+TaCZ 本体约 69MB，每条发行线各存一份会把仓库撑大。来源、许可证和 SHA-256 固定在
 `RESOURCE_IMPORT_MANIFEST.tsv`；其余依赖会自动从 Maven 拉。
 
 **推荐做法：让脚本按 manifest 下载并逐个校验 SHA-256。**
@@ -72,7 +76,7 @@ CI 每条流程开头跑的也是这一条命令，所以本地与 CI 拿到的�
 ```
 https://github.com/q14433686-arch/TaCZ_Refabricated_Unofficial/releases/tag/26.3_R1
 ```
-下载文件：`TACZ-Refabricated-26.3-1.1.8+fabric.26.3.R1.jar`（约 58MB）。
+下载文件：`TACZ-Refabricated-26.3-1.2.0+fabric.26.3.R1-hotfix2.jar`（约 69MB）。
 
 ### ② YACL 配置库（implementation，配置 GUI）
 
@@ -86,7 +90,7 @@ https://cdn.modrinth.com/data/1eAoo2KR/versions/s9SjoFu1/yet_another_config_lib_
 ```
 libs/
 ├── README.txt
-├── TACZ-Refabricated-26.3-1.1.8+fabric.26.3.R1.jar
+├── TACZ-Refabricated-26.3-1.2.0+fabric.26.3.R1-hotfix2.jar
 └── yacl-fabric.jar
 ```
 
@@ -125,8 +129,8 @@ gradlew.bat build
 ### 产物位置
 
 ```
-build/libs/tacztweaks-2.14.2+fabric.26.3.Beta-1-hotfix2.jar   ← 模组，放入 .minecraft/mods/
-build/distributions/tacz-tweaks-example-pack-2.14.2+fabric.26.3.Beta-1-hotfix2.zip  ← 可重载示例包
+build/libs/tacztweaks-2.14.2+fabric.26.3.Beta-1-hotfix3.jar   ← 模组，放入 .minecraft/mods/
+build/distributions/tacz-tweaks-example-pack-2.14.2+fabric.26.3.Beta-1-hotfix3.zip  ← 可重载示例包
 ```
 
 ### 专用服务器 smoke test 门禁
@@ -193,13 +197,13 @@ gh api repos/q14433686-arch/TaCZTweaks_Unofficial/contents/build-reports/compile
 ### 通过 tag 自动发布 GitHub Release（当前仅 26.3）
 
 PR 合并到 `26.3`、验证通过并准备好发布版本后，只需创建并推送一个与 `mod_version` 对应的 tag。例如当前版本
-`2.14.2+fabric.26.3.Beta-1-hotfix2` 对应 tag `26.3_BETA_1_HOTFIX-2`：
+`2.14.2+fabric.26.3.Beta-1-hotfix3` 对应 tag `26.3_BETA_1_HOTFIX-3`：
 
 ```bash
 git checkout 26.3
 git pull --ff-only origin 26.3
-git tag -a 26.3_BETA_1_HOTFIX-2 -m "Release 2.14.2+fabric.26.3.Beta-1-hotfix2"
-git push origin 26.3_BETA_1_HOTFIX-2
+git tag -a 26.3_BETA_1_HOTFIX-3 -m "Release 2.14.2+fabric.26.3.Beta-1-hotfix3"
+git push origin 26.3_BETA_1_HOTFIX-3
 ```
 
 CI 会检查 tag 与 `gradle.properties` 的版本后缀一致，且 tag 指向 `26.3` 分支上的提交；通过静态审计、依赖范围测试、完整构建和 JAR metadata 校验后，自动创建 GitHub Release、生成发行说明并上传模组 JAR。**不必再手动创建 GitHub Release 或上传 JAR。** 仅推送 tag 才会发布，普通提交和 PR 不会触发。此流程只负责 GitHub Releases；Modrinth 与 CurseForge 仍需按平台文档单独发布。

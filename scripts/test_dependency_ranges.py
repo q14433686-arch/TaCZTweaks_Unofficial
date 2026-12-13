@@ -87,9 +87,10 @@ def test_range_operators() -> None:
     assert _range_matches("0.162.0+26.3", ">=0.160.7+26.3")
     # This reproduces the reported failure: the old artificial cap rejected 0.162.0.
     assert not _range_matches("0.162.0+26.3", ">=0.160.7+26.3 <0.162.0")
-    assert _range_matches("1.1.8+fabric.26.3.R1", "=1.1.8+fabric.26.3.R1")
-    # '=' is exact: build metadata must match too, so R2 must not satisfy an R1 pin.
-    assert not _range_matches("1.1.8+fabric.26.3.R2", "=1.1.8+fabric.26.3.R1")
+    assert _range_matches("1.2.0+fabric.26.3.R1-hotfix2", "=1.2.0+fabric.26.3.R1-hotfix2")
+    # '=' is exact: build metadata must match too, so a hotfix bump must not satisfy
+    # a pin on the previous build string.
+    assert not _range_matches("1.2.0+fabric.26.3.R1-hotfix3", "=1.2.0+fabric.26.3.R1-hotfix2")
     assert _range_matches("9.9.9", "*")
 
 
@@ -278,8 +279,8 @@ def test_runtime_gate_catches_a_stale_release_family(tmp_path, monkeypatch) -> N
     java_path = ROOT / "src/main/java/me/muksc/tacztweaks/TaCZTweaks.java"
     original = _java_source()
     stale = (
-        original.replace('"1.1.8+fabric.26.3.R1"', '"1.1.8+fabric.26.2.R2"')
-        .replace('"1.1.8+fabric.26.3.R"', '"1.1.8+fabric.26.2.R"')
+        original.replace('"1.2.0+fabric.26.3.R1"', '"1.1.8+fabric.26.2.R2"')
+        .replace('"1.2.0+fabric.26.3.R"', '"1.1.8+fabric.26.2.R"')
     )
     meta = json.loads((ROOT / "src/main/resources/fabric.mod.json").read_text(encoding="utf-8"))
     try:

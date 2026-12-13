@@ -46,7 +46,7 @@ dependencies {
 
     // The TaCZ refabricated port we integrate with (compile only in production; tests
     // exercise its codecs and therefore need it on their runtime classpath as well).
-    val taczJar = files("libs/TACZ-Refabricated-26.3-1.1.8+fabric.26.3.R1.jar")
+    val taczJar = files("libs/TACZ-Refabricated-26.3-1.2.0+fabric.26.3.R1-hotfix2.jar")
     compileOnly(taczJar)
     testRuntimeOnly(taczJar)
 

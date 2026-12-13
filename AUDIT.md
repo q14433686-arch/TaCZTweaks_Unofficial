@@ -7,7 +7,7 @@
 
 ## 26.3 审计结果（2026-09-22）
 
-审计基线改为 `TACZ-Refabricated-26.3-1.1.8+fabric.26.3.R1.jar`（tag `26.3_R1`）
+审计基线改为 `TACZ-Refabricated-26.3-1.2.0+fabric.26.3.R1-hotfix2.jar`（tag `26.3_R1`）
 与 Minecraft **26.3** 未混淆 jar。
 
 在 CI 上执行（沙箱不可达 Maven/Mojang，本地跑不了 Gradle，故 Minecraft jar 由

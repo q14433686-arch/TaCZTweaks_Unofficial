@@ -9,7 +9,7 @@ Minecraft 26.3 / Java 25 / 未混淆 `TaCZ_Refabricated_Unofficial` 26.3 R1。
 ## 1. 事实来源顺序
 
 1. 当前源码调用链与 26.3 class descriptor；
-2. `libs/TACZ-Refabricated-26.3-1.1.8+fabric.26.3.R1.jar`（不在 Git 里，用
+2. `libs/TACZ-Refabricated-26.3-1.2.0+fabric.26.3.R1-hotfix2.jar`（不在 Git 里，用
    `python3 scripts/download_dependencies.py` 重建）；
 3. 目标仓库 `q14433686-arch/TaCZ_Refabricated_Unofficial` 的 `26.3` 当前源码/文档；
 4. 原版 MUKSC/TaCZTweaks v2.14.2；

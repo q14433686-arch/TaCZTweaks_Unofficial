@@ -197,11 +197,25 @@ https://api.modrinth.com/v2/project/fabric-language-kotlin/version?game_versions
 
 | 分支 | `SUPPORTED_TACZ_VERSION` | 最低修订 |
 |---|---|---|
-| `26.3` | `1.1.8+fabric.26.3.R1` | **R1** |
+| `26.3` | `1.2.0+fabric.26.3.R1-hotfix2` | **R1** |
 | `26.2(main)` | `1.1.8+fabric.26.2.R2` | **R2** |
 | `26.1.2` | `1.1.8+fabric.26.1.2.R2` | **R2** |
 | `1.21.11` | `1.1.8+fabric.1.21.11.R2` | **R2** |
 | NeoForge 各线 | `EXPECTED_FAMILY = neoforge.<mc>` | **R1** |
+
+> ⚠️ **2026-12-14 上游 Core 版本升级（影响全部 8 条线）**：上游把每条线的 Core 版本从
+> `1.1.8` 升到 `1.2.0`（26.3 线为 `1.2.0+fabric.26.3.R1-hotfix2`，其余线是
+> `1.2.0+fabric.<mc>.R1`）。也就是说下面这张表里**所有 `1.1.8+…` 的取值现在都是错的**：
+> `depends` 的精确 pin 会让 Fabric loader 直接拒绝加载，运行时闸门则会在启动时抛异常。
+> 每条线都要同步四处：`SUPPORTED_TACZ_VERSION` / `_PREFIX`、`fabric.mod.json` 的
+> `depends.tacz`、`RESOURCE_IMPORT_MANIFEST.tsv` 的 jar 行（含 SHA-256）、以及
+> `audit_port.py` / `check_release_consistency.py` 里的引用串。26.3 线已完成，
+> 其余 7 条见 §1 表格的「本次要做」列。
+>
+> 除版本号外，1.2.0 还有两处**代码级**破坏会跨线复现：`SoundPlayManager` 改用
+> `SoundData`（音效注入点描述符全变）、`GunSoundInstance` 改由十参构造器创建
+> （`mono` 标记丢失）。处理方式与证据见
+> [`PORT_26_3_STATUS.md`](PORT_26_3_STATUS.md) 的 2026-12-14 章节。
 
 > 各线最低修订号不同是**有意为之**：26.2 那条线的 TaCZ R1 早于本模组需要的 API，
 > 所以要求 ≥R2；而 26.3 与 NeoForge 各线都是以 R1 首发的。**照抄会崩。**

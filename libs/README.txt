@@ -7,7 +7,7 @@
   python3 scripts/download_dependencies.py            # 缺失就按 manifest 下载并校验
   python3 scripts/download_dependencies.py --check-only # 只校验，不下载
 
-1) TACZ-Refabricated-26.3-1.1.8+fabric.26.3.R1.jar  (compileOnly, testRuntimeOnly)
+1) TACZ-Refabricated-26.3-1.2.0+fabric.26.3.R1-hotfix2.jar  (compileOnly, testRuntimeOnly)
    来源：https://github.com/q14433686-arch/TaCZ_Refabricated_Unofficial/releases/tag/26.3_R1
    SHA-256：faa1ce770c184ee2a69ef901a9402f83ee81382372ede07222270fde3530620f
    许可证：其 fabric.mod.json 声明为 GPL3 / CC BY-NC-ND 4.0

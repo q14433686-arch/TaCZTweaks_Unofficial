@@ -4,6 +4,42 @@ All notable changes to the **`26.3` Fabric 26.3** line are tracked here. Other G
 branches keep their own changelogs. Release entries should be user-facing and concise; keep
 detailed process notes in `docs/maintenance/` or the handoff/audit documents.
 
+## 2.14.2+fabric.26.3.Beta-1-hotfix3 - Unreleased
+
+### Changed
+
+- Retargeted the line to TaCZ Refabricated **1.2.0** (Minecraft 26.3, currently
+  `1.2.0+fabric.26.3.R1-hotfix2`). Upstream moved its core version from `1.1.8` to `1.2.0`
+  on every Minecraft line, so the previous `=1.1.8+fabric.26.3.R1` declaration and the
+  hardcoded runtime gate would both refuse to load. `fabric.mod.json`, `TaCZTweaks.java`,
+  the vendored-dependency manifest, the audit pins and the release-consistency pins were
+  updated together.
+- `SoundPlayManagerMixin`: 1.2.0 passes `SoundData` (id + per-entry volume/pitch overrides)
+  into `playClientSound` instead of a bare `Identifier`, and reads
+  `GunDisplayInstance#getSoundData`. The suppress / force-default / broadcast hooks now use
+  the `SoundData` descriptors; broadcast packets still carry the concrete sound id.
+- `RPMModifierMixin` / `RPMModifierDiagramMixin`: the RPM diagram body was split, so the raw
+  and cached samples are now hooked in the helper `getDisplayRpm(GunData, FireMode,
+  AttachmentCacheProperty, boolean)`. The percentage divisors and format strings are still
+  in `getPropertyDiagramsData`.
+- `GunSoundInstanceMixin`: 1.2.0 constructs gun sounds through the ten-argument constructor
+  (`..., mono, relative, useTaczSound`), which the nine-argument hooks never saw. The mono
+  flag is now stored on both paths; without this the mono conversion of first-person gun
+  sounds would have silently degraded to stereo.
+
+### Removed
+
+- `RecoilModifierDiagramMixin`: 1.2.0's recoil diagram samples the recoil cache directly,
+  whose baseline `initCache` already carries the configured vertical/horizontal recoil
+  modifier. The extra diagram hook would have applied the modifier twice, so it was deleted
+  rather than retargeted.
+
+### Compatibility
+
+- Build verified locally against the real 1.2.0 jar: `./gradlew build` (compile, unit tests,
+  packaging) and `audit_port.py --strict` with the real 26.3 Minecraft jar report 0 errors.
+  Client / integrated-server / dedicated-server gameplay validation is **not** recorded yet.
+
 ## 2.14.2+fabric.26.3.Beta-1-hotfix2 - Unreleased
 
 ### Fixed

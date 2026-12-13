@@ -1,5 +1,78 @@
 # 26.3 移植状态与待办
 
+---
+
+## 2026-12-14：上游 Core 版本 1.1.8 → 1.2.0 适配（当前状态）
+
+> 本节是本文档中**唯一仍然有效**的结论块。下面 §0 起的 2026-09-22 记录保留为历史证据
+> （当时的依赖版本、CI run id、崩溃日志都不再是现状）。
+
+### 触发原因
+
+`TaCZ_Refabricated_Unofficial` 在 2026-11-27 把**所有 Minecraft 线**的 Core 版本从 `1.1.8`
+升到 `1.2.0`（26.3 线随后在 12-02 / 12-11 发了 `R1-hotfix` 与 `R1-hotfix2`）。对本仓的影响不是
+「一个版本号过期」，而是**两个只在运行时才生效的约束同时失效**：
+
+| 约束 | 旧值 | 后果 |
+|---|---|---|
+| `fabric.mod.json` 的 `depends.tacz` | `=1.1.8+fabric.26.3.R1` | Fabric loader 直接拒绝加载（精确 pin 无交集） |
+| `TaCZTweaks` 运行时闸门 | `1.1.8+fabric.26.3.R` + `R1` | 改了 `depends` 也会在 `onInitialize` 抛 `IllegalStateException` |
+
+这也正是 §2.6 / §2.7 记下的同类事故的第三次出现 —— 只是这次不是本仓写错，而是**上游改了版本**。
+
+### 本次实际改动（均有本地构建实证）
+
+| 位置 | 改动 |
+|---|---|
+| `gradle.properties` | `mod_version` → `2.14.2+fabric.26.3.Beta-1-hotfix3` |
+| `RESOURCE_IMPORT_MANIFEST.tsv` | 依赖换为 `...26.3-1.2.0+fabric.26.3.R1-hotfix2.jar`，SHA-256 取自 release asset digest（`59a188d2…4a19`，69,041,371 字节） |
+| `build.gradle.kts` / `scripts/audit_port.py` | 编译与审计的 jar 路径同步 |
+| `fabric.mod.json` | `depends.tacz` → `=1.2.0+fabric.26.3.R1-hotfix2` |
+| `TaCZTweaks.java` | `SUPPORTED_TACZ_VERSION` → `1.2.0+fabric.26.3.R1-hotfix2`，`SUPPORTED_TACZ_VERSION_PREFIX` → `1.2.0+fabric.26.3.R`，最低修订仍为 R1 |
+| `TaCZTweaksVersionTest.kt` | 字面量全部换成 1.2.0 系列，并新增「1.1.8 与 1.2.1 必须被拒绝」两条 |
+
+### 上游 API 破坏（静态审计 23 error → 0）
+
+把本仓 import 的 65 个 `com.tacz.*` 类与上游 `26.3_R1..26.3` 的 591 个改动类求交集，命中 44 个；
+再用 `audit_port.py --strict` 对真实 1.2.0 jar 校验注入点，得到 23 条失效，归属三组：
+
+| # | 破坏 | 上游变化 | 处理 |
+|---|---|---|---|
+| 1 | `SoundPlayManager` 的 19 条注入 | 音效播放从裸 `Identifier` 改为 `SoundData`（id + 逐条 volume/pitch 覆盖），播放方法改调 `playClientSound(Entity, SoundData, FFI)` 及其 9 参重载；`GunDisplayInstance#getSounds` 仍保留但不再是热路径，实际读 `getSoundData` | `SoundPlayManagerMixin` 的 suppress / force-default / broadcast 全部换到 `SoundData` 描述符；广播包仍只带具体音效 id（`SoundData#getSound()`） |
+| 2 | `RpmModifier` 2 条 | 图表方法体被拆：原始与缓存采样搬进 `getDisplayRpm(GunData, FireMode, AttachmentCacheProperty, boolean)` | `RPMModifierMixin` / `RPMModifierDiagramMixin` 改指向 `getDisplayRpm`（私有静态，handler 改 static）；`1200.0` 除数与格式串仍在 `getPropertyDiagramsData`，保持原样 |
+| 3 | `RecoilModifier` 2 条 | 后坐力图表改为直接读 `getCache(RecoilModifier.ID)` 的 `ParameterizedCachePair`，基线来自 `initCache` | 不再 retarget，而是**删除** `RecoilModifierDiagramMixin`：基线已含本模组全局后坐力修饰，再挂一次会重复计算 |
+
+另外补了一处静态审计**看不出来**的静默失效：
+
+- `GunSoundInstance` 在 1.2.0 由 `SoundPlayManager` 直接调用**十参构造器**
+  （`…, mono, relative, useTaczSound`）。原 mixin 只挂九参构造器的 TAIL，因此 `mono` 标记
+  恒为 `false`，`betterMonoConversion` 会静默退化为立体声。现两条构造器都挂，值一致。
+
+### 验证结果（本地，JDK 25）
+
+```
+python scripts/audit_port.py --strict            -> 0 error, 0 warning
+python scripts/check_release_consistency.py      -> RELEASE CONSISTENCY: OK
+./gradlew build                                  -> BUILD SUCCESSFUL（含 test / checkJarContents / checkModIcon）
+```
+
+`auditAgainstMinecraft` 用的是 Loom 拉下的真实 26.3 jar（`minecraft-merged-a1f5b1e0f5-26.3.jar`），
+不再是「找不到 jar 就跳过」。
+
+> 注意：Windows 下 `JAVA_HOME` 默认指向 `D://JDK-21`，直接 `./gradlew build` 会报
+> `不支持发行版本 25`。构建前需
+> `JAVA_HOME="C:/Program Files/Eclipse Adoptium/jdk-25.0.3.9-hotspot" ./gradlew build`。
+
+### 仍未做（按风险排序）
+
+1. **实机三件套（客户端 / 集成服 / 独立服）一次都没跑。** §2.6 已经证明这一步不能跳。
+2. 音效语义需人耳确认：命中音抑制、默认命中/击杀音替换、第一人称音广播、单声道转换。
+   广播路径现在传的是 `SoundData#getSound()`，若枪包给某条音效配了独立 volume/pitch，
+   接收端仍按 fallback 值播放（与 1.1.8 行为一致，但不等于「完全等价」）。
+3. 改装界面图表：RPS 显示、后坐力图表基线（本次改了挂载点，且删了一个 mixin）。
+4. **其它 7 条线全部受同一次上游 Core 升级影响**，本仓尚未处理，见
+   [`CROSS_BRANCH_SYNC.md`](CROSS_BRANCH_SYNC.md) §3.2。
+
 > 建立日期：2026-09-22。适用分支：`26.3`（Fabric）。
 > 基线：本仓 `26.2(main)` @ `88738fb` → 目标 TaCZ `q14433686-arch/TaCZ_Refabricated_Unofficial` 分支 `26.3`
 > （发行版 `26.3_R1`，`1.1.8+fabric.26.3.R1`，2026-09-20 发布）。

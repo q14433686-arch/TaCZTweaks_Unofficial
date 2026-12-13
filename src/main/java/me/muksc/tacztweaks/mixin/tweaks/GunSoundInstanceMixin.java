@@ -35,6 +35,15 @@ public abstract class GunSoundInstanceMixin {
         tacztweaks$mono = mono;
     }
 
+    // 1.2.0: SoundPlayManager constructs the ten-argument form directly
+    // (..., mono, relative, useTaczSound), so the nine-argument hooks above would never run
+    // for actual gun sounds. Injecting here as well keeps the flag correct on both paths;
+    // the shorter constructors delegate to this one, so the value is identical either way.
+    @Inject(method = "<init>(Lnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FFLnet/minecraft/world/entity/Entity;ILnet/minecraft/resources/Identifier;ZZZ)V", at = @At("TAIL"))
+    private void tacztweaks$init$storeMonoTaczSound(SoundEvent soundEvent, SoundSource source, float volume, float pitch, Entity entity, int soundDistance, Identifier registryName, boolean mono, boolean relative, boolean useTaczSound, CallbackInfo ci) {
+        tacztweaks$mono = mono;
+    }
+
     // 26.3: SoundInstance#resolve was renamed to getOrResolve, and TaCZ's override
     // followed (GunSoundInstance.java:66). The old method name would silently fail to
     // apply, so the mixin JSON's defaultRequire=1 is what turns this into a load error.
