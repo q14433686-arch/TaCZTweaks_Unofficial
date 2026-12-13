@@ -163,7 +163,7 @@ public class TaCZTweaks implements ModInitializer {
     public static List<InaccuracyType> getInaccuracyTypes(LivingEntity entity) {
         IGunOperator operator = IGunOperator.fromLivingEntity(entity);
         List<InaccuracyType> list = new ArrayList<>();
-        if (InaccuracyTypeAccessor.isMove(entity)) list.add(InaccuracyType.MOVE);
+        if (InaccuracyTypeAccessor.movement(entity) > 0.05) list.add(InaccuracyType.MOVE);
         if (entity.getPose() == Pose.CROUCHING) list.add(InaccuracyType.SNEAK);
         if (entity.getPose() == Pose.SWIMMING && !entity.isSwimming()) list.add(InaccuracyType.LIE);
         if (operator.getSynAimingProgress() >= 1.0F) list.add(InaccuracyType.AIM);
