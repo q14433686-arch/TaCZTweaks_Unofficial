@@ -173,10 +173,10 @@ def test_runtime_gate_rejects_wrong_family(tmp_path: Path, monkeypatch) -> None:
         consistency.check_runtime_version_gate(metadata())
 
 
-def test_runtime_gate_rejects_floor_above_r2(tmp_path: Path, monkeypatch) -> None:
+def test_runtime_gate_rejects_floor_above_the_declared_revision(tmp_path: Path, monkeypatch) -> None:
     source = (ROOT / "src/main/java/me/muksc/tacztweaks/TaCZTweaks.java").read_text(encoding="utf-8")
     broken = source.replace(
-        "MIN_SUPPORTED_TACZ_REVISION = BigInteger.valueOf(2)",
+        "MIN_SUPPORTED_TACZ_REVISION = BigInteger.ONE",
         "MIN_SUPPORTED_TACZ_REVISION = BigInteger.valueOf(3)",
     )
     assert source != broken
