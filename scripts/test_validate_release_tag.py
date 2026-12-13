@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import re
 import sys
 from pathlib import Path
 
@@ -18,8 +19,12 @@ def test_hotfix_one_matches_the_published_tag_convention() -> None:
     assert validate_release_tag("26.3_BETA_1_HOTFIX-1", version) == "26.3_BETA_1_HOTFIX-1"
 
 
-def test_current_version_maps_to_hotfix_two_tag() -> None:
-    assert expected_release_tag(read_mod_version()) == "26.3_BETA_1_HOTFIX-2"
+def test_current_version_maps_to_the_current_tag() -> None:
+    # Derived from gradle.properties instead of a literal so a version bump cannot leave
+    # this assertion pinning the previous release (same trap as the version-gate test).
+    version = read_mod_version()
+    hotfix = re.search(r"hotfix(\d+)$", version).group(1)
+    assert expected_release_tag(version) == f"26.3_BETA_1_HOTFIX-{hotfix}"
 
 
 def test_hotfix_sequence_keeps_the_hyphen_for_multiple_digits() -> None:
