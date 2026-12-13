@@ -450,6 +450,42 @@ def injection_method_names(text: str) -> set[str]:
     return {name for name, _ in injection_method_targets(text)}
 
 
+def accessor_targets(text: str) -> set[tuple[str, str]]:
+    """Resolve ``@Invoker`` / ``@Accessor`` members to (kind, member-name).
+
+    Mixin binds these names when the accessor mixin is applied, i.e. at class load, so a
+    stale name is a startup crash rather than a build error. Compilation cannot see it either:
+    the annotation processor cannot resolve remap=false TaCZ classes. TaCZ 1.2.0 renamed
+    ``InaccuracyType#isMove`` to ``#movement`` and every other gate in this repository stayed
+    green, which is why this check exists.
+    """
+    found: set[tuple[str, str]] = set()
+    # Anchored at line start so Javadoc mentions such as ``{@code @Invoker}`` are ignored.
+    for match in re.finditer(r"^\s*@(Invoker|Accessor)\b", text, re.M):
+        kind = "invoker" if match.group(1) == "Invoker" else "accessor"
+        tail = text[match.end():]
+        explicit = re.match(r"\s*\(\s*\"([^\"]+)\"", tail)
+        declaration = tail.split(";", 1)[0]
+        member = re.search(r"([A-Za-z_$][\w$]*)\s*\(", declaration)
+        if explicit:
+            name = explicit.group(1)
+        elif member:
+            name = member.group(1)
+            if kind == "accessor":
+                for prefix in ("get", "set", "is"):
+                    if name.startswith(prefix) and len(name) > len(prefix):
+                        name = name[len(prefix):]
+                        name = name[0].lower() + name[1:]
+                        break
+        else:
+            field = re.search(r"([A-Za-z_$][\w$]*)\s*$", declaration.strip())
+            if not field:
+                continue
+            name = field.group(1)
+        found.add((kind, name))
+    return found
+
+
 def audit_injection_references(
     text: str,
     target: str,
@@ -599,6 +635,14 @@ def audit_mixins(config: dict, jars: JarIndex, strict: bool) -> tuple[list[str],
         for method in sorted(injection_method_names(text) - info.methods):
             message = f"target method {target}#{method} is absent ({path.relative_to(ROOT)})"
             (errors if strict else warnings).append(message)
+        for kind, name in sorted(accessor_targets(text)):
+            present = name in (info.methods if kind == "invoker" else info.fields)
+            if present:
+                continue
+            errors.append(
+                f"@{kind} target {target}#{name} is absent ({path.relative_to(ROOT)}); "
+                f"mixin resolves accessor members at class-load time, so this is a startup crash"
+            )
         for missing_reference in audit_injection_references(text, target, info):
             message = f"{missing_reference} ({path.relative_to(ROOT)})"
             (errors if strict else warnings).append(message)
