@@ -32,7 +32,7 @@ The build includes `META-INF/LICENSE_tacztweaks` and
 
 | Path | Upstream | Version | License | Build use | In this mod jar? |
 |---|---|---:|---|---|---|
-| `libs/TACZ-Refabricated-26.1.2-1.1.8+fabric.26.1.2.R2.jar` | `q14433686-arch/TaCZ_Refabricated_Unofficial` | `1.1.8+fabric.26.1.2.R2` | `GPL3 / CC BY-NC-ND 4.0` as declared by its `fabric.mod.json` | `compileOnly`, `testRuntimeOnly` target API/mixin surface | No |
+| `libs/TACZ-Refabricated-26.1.2-1.2.0+fabric.26.1.2.R1.jar` | `q14433686-arch/TaCZ_Refabricated_Unofficial` | `1.2.0+fabric.26.1.2.R1` | `GPL3 / CC BY-NC-ND 4.0` as declared by its `fabric.mod.json` | `compileOnly`, `testRuntimeOnly` target API/mixin surface | No |
 
 This jar is kept to make this checkout buildable and testable against the exact 26.1.2 targets
 used by the port. It is not nested into the TaCZ Tweaks release jar; players must install the

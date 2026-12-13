@@ -39,7 +39,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE_ROOT = ROOT / "src/main"
 MIXIN_ROOT = SOURCE_ROOT / "java/me/muksc/tacztweaks/mixin"
 MIXIN_JSON = SOURCE_ROOT / "resources/tacztweaks.mixins.json"
-TA_CZ_JAR = ROOT / "libs/TACZ-Refabricated-26.1.2-1.1.8+fabric.26.1.2.R2.jar"
+TA_CZ_JAR = ROOT / "libs/TACZ-Refabricated-26.1.2-1.2.0+fabric.26.1.2.R1.jar"
 CONFIG = SOURCE_ROOT / "kotlin/me/muksc/tacztweaks/config/Config.kt"
 
 # Any intentionally persisted but dormant legacy fields must be justified here. The
@@ -55,7 +55,6 @@ CLIENT_ONLY_DIAGRAM_MIXINS = {
     "modifiers.DamageModifierDiagramMixin",
     "modifiers.HeadshotModifierDiagramMixin",
     "modifiers.RPMModifierDiagramMixin",
-    "modifiers.RecoilModifierDiagramMixin",
     "modifiers.InaccuracyModifierDiagramMixin",
 }
 
@@ -798,7 +797,7 @@ def audit_release_guards() -> list[str]:
     errors: list[str] = []
     metadata = json.loads((SOURCE_ROOT / "resources/fabric.mod.json").read_text(encoding="utf-8"))
     dependencies = metadata.get("depends", {})
-    if dependencies.get("tacz") != "=1.1.8+fabric.26.1.2.R2":
+    if dependencies.get("tacz") != "=1.2.0+fabric.26.1.2.R1":
         errors.append("fabric.mod.json must require the exact TaCZ R2 hook surface")
     if metadata.get("suggests", {}).get("firstaid") != ">=1.2.8 <1.3.0":
         errors.append("First Aid compatibility is not constrained to the verified 1.2.8 range")
@@ -1003,8 +1002,8 @@ def find_minecraft_jars(explicit: list[str]) -> list[Path]:
 
 def audit_tacz_artifact(path: Path) -> list[str]:
     """Reject a similarly-shaped jar from another Minecraft branch or TaCZ revision."""
-    expected_name = "TACZ-Refabricated-26.1.2-1.1.8+fabric.26.1.2.R2.jar"
-    expected_version = "1.1.8+fabric.26.1.2.R2"
+    expected_name = "TACZ-Refabricated-26.1.2-1.2.0+fabric.26.1.2.R1.jar"
+    expected_version = "1.2.0+fabric.26.1.2.R1"
     errors: list[str] = []
     if not path.is_file():
         return [f"TaCZ audit artifact is missing: {path}"]

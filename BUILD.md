@@ -2,8 +2,8 @@
 
 本模组是 **TaCZ Tweaks 的 Fabric 26.1.2 移植版**，适配
 [TaCZ_Refabricated_Unofficial](https://github.com/q14433686-arch/TaCZ_Refabricated_Unofficial)。
-当前测试版本统一为 Fabric/SemVer 可解析的 **Beta-1-hotfix2**：
-`2.14.2+fabric.26.1.2.Beta-1-hotfix2`。
+当前测试版本统一为 Fabric/SemVer 可解析的 **Beta-1-hotfix3**：
+`2.14.2+fabric.26.1.2.Beta-1-hotfix3`。
 
 ---
 
@@ -54,16 +54,16 @@ YACL 3.9.6+26.1-fabric 已由 Gradle 从 Modrinth Maven 自动解析，不需要
 
 ### TaCZ 本体（compileOnly，提供 mixin 目标类）
 
-> 说明：编译期仍使用 **R2 基线包** `TACZ-Refabricated-26.1.2-1.1.8+fabric.26.1.2.R2.jar`
+> 说明：编译期仍使用 **R2 基线包** `TACZ-Refabricated-26.1.2-1.2.0+fabric.26.1.2.R1.jar`
 > 作为 mixin 目标和 API 表面。运行时版本门禁放宽为接受同发布系列的
-> `1.1.8+fabric.26.1.2.R<n>`（`n >= 2`，包括 `R2-hotfix`、`R3`、`R10` 等）；因此构建和
+> `1.2.0+fabric.26.1.2.R<n>`（`n >= 2`，包括 `R2-hotfix`、`R3`、`R10` 等）；因此构建和
 > 静态审计基线保持 R2，无需更换这份依赖包，也不要把它替换为其它哈希的文件。
 
 从 TaCZ 的 Release 页下载：
 ```
 https://github.com/q14433686-arch/TaCZ_Refabricated_Unofficial/releases/tag/26.1.2_R2
 ```
-下载文件：`TACZ-Refabricated-26.1.2-1.1.8+fabric.26.1.2.R2.jar`（约 58MB）
+下载文件：`TACZ-Refabricated-26.1.2-1.2.0+fabric.26.1.2.R1.jar`（约 58MB）
 
 也可以直接让脚本按 manifest 下载并校验：
 
@@ -76,7 +76,7 @@ python scripts/download_dependencies.py
 ```
 libs/
 ├── README.txt
-└── TACZ-Refabricated-26.1.2-1.1.8+fabric.26.1.2.R2.jar
+└── TACZ-Refabricated-26.1.2-1.2.0+fabric.26.1.2.R1.jar
 ```
 
 发布前必须校验哈希：
@@ -113,8 +113,8 @@ gradlew.bat build
 ### 产物位置
 
 ```
-build/libs/tacztweaks-2.14.2+fabric.26.1.2.Beta-1-hotfix2.jar   ← 模组，放入 .minecraft/mods/
-build/distributions/tacz-tweaks-example-pack-2.14.2+fabric.26.1.2.Beta-1-hotfix2.zip  ← 可重载示例包
+build/libs/tacztweaks-2.14.2+fabric.26.1.2.Beta-1-hotfix3.jar   ← 模组，放入 .minecraft/mods/
+build/distributions/tacz-tweaks-example-pack-2.14.2+fabric.26.1.2.Beta-1-hotfix3.zip  ← 可重载示例包
 ```
 
 ### 专用服务器 smoke test 门禁
@@ -187,7 +187,7 @@ PR 合并进 `26.1.2` 并验证通过后，用下面任意一种方式发版（�
   ```bash
   git checkout 26.1.2 && git pull --ff-only origin 26.1.2
   python3 scripts/check_release_tag.py --suggest     # 打印与 mod_version 对应的 tag
-  git tag -a 26.1.2_BETA_1_HOTFIX2 -m "Release 2.14.2+fabric.26.1.2.Beta-1-hotfix2"
+  git tag -a 26.1.2_BETA_1_HOTFIX2 -m "Release 2.14.2+fabric.26.1.2.Beta-1-hotfix3"
   git push origin 26.1.2_BETA_1_HOTFIX2
   ```
 

@@ -45,10 +45,10 @@ public class TaCZTweaks implements ModInitializer {
      * deliberately relaxed to accept the same {@code fabric.<current Minecraft>} release
      * family at revision >= R2 (see {@link #isSupportedTaczVersion(String)}).
      */
-    public static final String SUPPORTED_TACZ_VERSION = "1.1.8+fabric.26.1.2.R2";
+    public static final String SUPPORTED_TACZ_VERSION = "1.2.0+fabric.26.1.2.R1";
 
-    private static final String SUPPORTED_TACZ_VERSION_PREFIX = "1.1.8+fabric.26.1.2.R";
-    private static final BigInteger MIN_SUPPORTED_TACZ_REVISION = BigInteger.valueOf(2);
+    private static final String SUPPORTED_TACZ_VERSION_PREFIX = "1.2.0+fabric.26.1.2.R";
+    private static final BigInteger MIN_SUPPORTED_TACZ_REVISION = BigInteger.ONE;
 
     private static final Pattern SUPPORTED_TACZ_VERSION_PATTERN = Pattern.compile(
         "^" + Pattern.quote(SUPPORTED_TACZ_VERSION_PREFIX)

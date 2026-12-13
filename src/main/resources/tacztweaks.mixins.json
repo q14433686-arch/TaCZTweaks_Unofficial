@@ -69,7 +69,6 @@
     "modifiers.DamageModifierDiagramMixin",
     "modifiers.HeadshotModifierDiagramMixin",
     "modifiers.RPMModifierDiagramMixin",
-    "modifiers.RecoilModifierDiagramMixin",
     "modifiers.InaccuracyModifierDiagramMixin",
     "tweaks.GunPackListMixin",
     "tweaks.ObjectAnimationSoundChannelMixin",

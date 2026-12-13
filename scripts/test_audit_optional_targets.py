@@ -554,7 +554,7 @@ def self_contained_run(tmp: Path) -> None:
     print("== self-contained run (synthetic TaCZ + Minecraft jars) ==")
     stubs = plan_stubs(vanilla_only=False)
     print(f"planned {len(stubs)} stub classes")
-    tacz_jar = tmp / "TACZ-Refabricated-26.1.2-1.1.8+fabric.26.1.2.R2.jar"
+    tacz_jar = tmp / "TACZ-Refabricated-26.1.2-1.2.0+fabric.26.1.2.R1.jar"
     minecraft_jar = tmp / "fake-minecraft-26.1.2.jar"
     tacz_stubs = {
         name: spec for name, spec in stubs.items()
@@ -565,7 +565,7 @@ def self_contained_run(tmp: Path) -> None:
         if name.startswith("net.minecraft.")
     }
     fabric_mod = json.dumps(
-        {"schemaVersion": 1, "id": "tacz", "version": "1.1.8+fabric.26.1.2.R2"}
+        {"schemaVersion": 1, "id": "tacz", "version": "1.2.0+fabric.26.1.2.R1"}
     ).encode("utf-8")
     write_jar(tacz_jar, tacz_stubs, {"fabric.mod.json": fabric_mod})
     write_jar(minecraft_jar, minecraft_stubs)

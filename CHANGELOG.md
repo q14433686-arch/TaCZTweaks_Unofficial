@@ -4,6 +4,29 @@ All notable changes to this unofficial Fabric port are tracked here. Release ent
 be user-facing and concise; keep detailed process notes in `docs/maintenance/` or the
 handoff/audit documents.
 
+## 2.14.2+fabric.26.1.2.Beta-1-hotfix3 - Unreleased
+
+### Changed
+
+- Retargeted the line at TaCZ Refabricated **1.2.0** (`1.2.0+fabric.26.1.2.R1`). Upstream moved
+  its core version from `1.1.8` to `1.2.0` on every Minecraft line, so the previous exact pin and
+  the runtime gate both refused to load. Metadata, gate constants, manifest, audit pins and
+  release-consistency pins were updated together.
+- Minimum revision dropped from R2 to **R1**: that floor belonged to the 1.1.8 line, whose R1
+  predated the APIs this mod needs; 1.2.0 ships as R1 and has no R2 yet.
+- `SoundPlayManagerMixin`: 1.2.0 passes `SoundData` into `playClientSound` and reads
+  `GunDisplayInstance#getSoundData`, so the suppress / force-default / broadcast hooks use the
+  `SoundData` descriptors.
+- `RPMModifierMixin` / `RPMModifierDiagramMixin`: the RPM diagram body was split, so the raw and
+  cached samples are hooked in `getDisplayRpm(...)`.
+- `GunSoundInstanceMixin`: 1.2.0 constructs gun sounds through the ten-argument constructor, so
+  the mono flag is now stored on both paths. This line still uses Minecraft 26.1.2, where the
+  hook is named `resolve` (26.3 renamed it to `getOrResolve`).
+
+### Removed
+
+- `RecoilModifierDiagramMixin`: the recoil diagram samples the cache whose `initCache` baseline
+  already carries the configured modifier, so the hook would double-apply it.
 ## 2.14.2+fabric.26.1.2.Beta-1-hotfix2 - Unreleased
 
 ### Fixed
@@ -61,7 +84,7 @@ handoff/audit documents.
 - Fabric Language Kotlin: `>=1.13.13` (no upper bound; FLK 1.14.x needs Fabric Loader `>=0.19.5`).
 - YetAnotherConfigLib: `>=3.9.6+26.1-fabric` (no longer an exact pin).
 - Unchanged from `Beta-1-hotfix`: Minecraft `26.1.2`; Java `>=25`; TaCZ Refabricated
-  Unofficial `1.1.8+fabric.26.1.2.R<n>` with `n >= 2`.
+  Unofficial `1.2.0+fabric.26.1.2.R<n>` with `n >= 2`.
 
 ### Test matrix
 
@@ -98,7 +121,7 @@ handoff/audit documents.
 ### Fixed
 
 - The runtime TaCZ version gate no longer compares the exact friendly string against a single
-  pinned R2 build. It now accepts `1.1.8+fabric.26.1.2.R<n>` for `n >= 2` (including suffix
+  pinned R2 build. It now accepts `1.2.0+fabric.26.1.2.R<n>` for `n >= 2` (including suffix
   builds such as `R2-hotfix` and later revisions such as `R3`, `R10`), rejecting only the wrong
   Minecraft version, wrong TaCZ core version, wrong Fabric release family, pre-R2 revisions and
   malformed strings. `R10` is compared numerically so it is never mistaken for a version below
@@ -116,7 +139,7 @@ handoff/audit documents.
 - Fabric Loader: `>=0.19.3 <0.20.0`
 - Fabric API: `>=0.155.2+26.1.2 <0.157.0`
 - Java: `>=25`
-- TaCZ Refabricated Unofficial: `1.1.8+fabric.26.1.2.R<n>` with `n >= 2` (R2 baseline, hotfix
+- TaCZ Refabricated Unofficial: `1.2.0+fabric.26.1.2.R<n>` with `n >= 2` (R2 baseline, hotfix
   builds, and later R<n> revisions in the same release family; the Minecraft version, TaCZ core
   version and Fabric release family remain strict. Future builds must still pass the matching
   descriptor, client and server validation before being claimed as tested.)
