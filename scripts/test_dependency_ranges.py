@@ -87,10 +87,10 @@ def test_range_operators() -> None:
     assert _range_matches("0.162.0+26.3", ">=0.160.7+26.3")
     # This reproduces the reported failure: the old artificial cap rejected 0.162.0.
     assert not _range_matches("0.162.0+26.3", ">=0.160.7+26.3 <0.162.0")
-    assert _range_matches("1.2.0+fabric.26.3.R1-hotfix2", "=1.2.0+fabric.26.3.R1-hotfix2")
+    assert _range_matches("1.2.0+fabric.26.3.R2-hotfix", "=1.2.0+fabric.26.3.R2-hotfix")
     # '=' is exact: build metadata must match too, so a hotfix bump must not satisfy
     # a pin on the previous build string.
-    assert not _range_matches("1.2.0+fabric.26.3.R1-hotfix3", "=1.2.0+fabric.26.3.R1-hotfix2")
+    assert not _range_matches("1.2.0+fabric.26.3.R1-hotfix3", "=1.2.0+fabric.26.3.R2-hotfix")
     assert _range_matches("9.9.9", "*")
 
 
@@ -296,12 +296,12 @@ def test_runtime_gate_catches_a_stale_release_family(tmp_path, monkeypatch) -> N
 
 
 def test_runtime_gate_catches_too_high_a_minimum_revision() -> None:
-    """26.3 shipped as R1, so a leftover 'minimum R2' floor must be rejected too."""
+    """The declared build is R2, so a leftover 'minimum R3' floor must be rejected too."""
     java_path = ROOT / "src/main/java/me/muksc/tacztweaks/TaCZTweaks.java"
     original = _java_source()
     stale = original.replace(
         "MIN_SUPPORTED_TACZ_REVISION = BigInteger.ONE",
-        "MIN_SUPPORTED_TACZ_REVISION = BigInteger.valueOf(2)",
+        "MIN_SUPPORTED_TACZ_REVISION = BigInteger.valueOf(3)",
     )
     meta = json.loads((ROOT / "src/main/resources/fabric.mod.json").read_text(encoding="utf-8"))
     try:

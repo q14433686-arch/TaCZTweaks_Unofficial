@@ -21,12 +21,12 @@ filing issues.
 无从属或背书关系。
 
 本线最新已发布版本为 [**Beta-1-hotfix1**](https://github.com/q14433686-arch/TaCZTweaks_Unofficial/releases/tag/26.3_BETA_1_HOTFIX-1)；
-当前开发版本为 **Beta-1-hotfix3**（`2.14.2+fabric.26.3.Beta-1-hotfix3`），适配 TaCZ Refabricated `1.2.0+fabric.26.3.R1-hotfix2`。
+当前开发版本为 **Beta-1-hotfix4**（`2.14.2+fabric.26.3.Beta-1-hotfix4`），适配 TaCZ Refabricated `1.2.0+fabric.26.3.R2-hotfix`。
 
 > **当前变更**：hotfix3 对齐上游 TaCZ Refabricated **1.2.0**（Core 版本 `1.1.8` → `1.2.0`）。
 > 上游把枪械音效从裸 `Identifier` 改成 `SoundData`、把改装界面 RPM 采样拆进 `getDisplayRpm`，
 > 后坐力图表改为直接读缓存基线；对应注入点已随之改写，`depends`、运行时版本闸门、
-> 依赖清单和全部版本号同步到 `1.2.0+fabric.26.3.R1-hotfix2`。
+> 依赖清单和全部版本号同步到 `1.2.0+fabric.26.3.R2-hotfix`。
 > 本地 `./gradlew build`（含编译、单元测试、打包）、静态审计（含真实 26.3 Minecraft jar）
 > 均已通过；**尚未**做客户端/集成服/独立服实机验证，因此暂不发版。
 >
@@ -101,7 +101,7 @@ Pillager’s Gun 过去也被误写为不存在，现已根据实际发行版更
 | 必需 | Minecraft | 26.3 |
 | 必需 | Fabric Loader | >=0.19.5 |
 | 必需 | Fabric API | >=0.160.7+26.3 |
-| 必需 | [UNOFFICIAL] TaCZ Refabricated | **1.2.0+fabric.26.3.R1-hotfix2**（声明精确；运行时按当前 26.3 发布系列校验） |
+| 必需 | [UNOFFICIAL] TaCZ Refabricated | **1.2.0+fabric.26.3.R2-hotfix**（声明精确；运行时按当前 26.3 发布系列校验） |
 | 必需 | Fabric Language Kotlin | >=1.14.1+kotlin.2.4.20 |
 | 必需 | YetAnotherConfigLib | >=3.9.7+26.3-fabric |
 | 可选 | Sound Physics Remastered | Fabric 版（26.3 构件请自查） |
@@ -117,7 +117,7 @@ python3 scripts/download_dependencies.py --check-only
 python3 scripts/audit_port.py --strict
 python3 scripts/check_release_consistency.py
 ./gradlew build
-# build/libs/tacztweaks-2.14.2+fabric.26.3.Beta-1-hotfix3.jar
+# build/libs/tacztweaks-2.14.2+fabric.26.3.Beta-1-hotfix4.jar
 ```
 
 `scripts/audit_port.py` 会检查 mixin 注册/目标方法、无行为配置项、语言键一致性、

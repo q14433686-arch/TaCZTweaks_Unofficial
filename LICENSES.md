@@ -32,7 +32,7 @@ The build includes `META-INF/LICENSE_tacztweaks` and
 
 | Path | Upstream | Version | License | Build use | In this mod jar? |
 |---|---|---:|---|---|---|
-| `libs/TACZ-Refabricated-26.3-1.2.0+fabric.26.3.R1-hotfix2.jar` | `q14433686-arch/TaCZ_Refabricated_Unofficial` | `1.2.0+fabric.26.3.R1-hotfix2` | `GPL3 / CC BY-NC-ND 4.0` as declared by its `fabric.mod.json` | `compileOnly`, `testRuntimeOnly` target API/mixin surface | No |
+| `libs/TACZ-Refabricated-26.3-1.2.0+fabric.26.3.R2-hotfix.jar` | `q14433686-arch/TaCZ_Refabricated_Unofficial` | `1.2.0+fabric.26.3.R2-hotfix` | `GPL3 / CC BY-NC-ND 4.0` as declared by its `fabric.mod.json` | `compileOnly`, `testRuntimeOnly` target API/mixin surface | No |
 | `libs/yacl-fabric.jar` | `isXander/YetAnotherConfigLib` | `3.9.7+26.3-fabric` | `LGPL-3.0-or-later` as declared by its `fabric.mod.json` | `implementation` runtime dependency expected to be installed separately | No |
 
 These jars only make this checkout buildable and testable against the exact 26.3 targets

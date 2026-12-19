@@ -197,7 +197,7 @@ https://api.modrinth.com/v2/project/fabric-language-kotlin/version?game_versions
 
 | 分支 | `SUPPORTED_TACZ_VERSION` | 最低修订 |
 |---|---|---|
-| `26.3` | `1.2.0+fabric.26.3.R1-hotfix2` | **R1** |
+| `26.3` | `1.2.0+fabric.26.3.R2-hotfix` | **R1** |
 | `26.2(main)` | `1.1.8+fabric.26.2.R2` | **R2** |
 | `26.1.2` | `1.1.8+fabric.26.1.2.R2` | **R2** |
 | `1.21.11` | `1.1.8+fabric.1.21.11.R2` | **R2** |
@@ -206,7 +206,7 @@ https://api.modrinth.com/v2/project/fabric-language-kotlin/version?game_versions
 > ⚠️ **2026-12-14 上游 Core 版本升级（Fabric 四条线全部受影响）**
 >
 > `TaCZ_Refabricated_Unofficial` 把**Fabric 每条线**的 Core 版本从 `1.1.8` 升到 `1.2.0`
-> （26.3 为 `1.2.0+fabric.26.3.R1-hotfix2`，其余 Fabric 线为 `1.2.0+fabric.<mc>.R1`）。
+> （26.3 为 `1.2.0+fabric.26.3.R2-hotfix`，其余 Fabric 线为 `1.2.0+fabric.<mc>.R1`）。
 > 下表原先所有 `1.1.8+…` 的取值因此失效：`depends` 的精确 pin 让 Fabric loader 直接拒绝加载，
 > 运行时闸门会在启动时抛异常。每条 Fabric 线要同步四处：`SUPPORTED_TACZ_VERSION` /
 > `_PREFIX`、`fabric.mod.json` 的 `depends.tacz`、`RESOURCE_IMPORT_MANIFEST.tsv` 的 jar 行

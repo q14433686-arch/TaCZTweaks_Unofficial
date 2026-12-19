@@ -4,12 +4,12 @@ All notable changes to the **`26.3` Fabric 26.3** line are tracked here. Other G
 branches keep their own changelogs. Release entries should be user-facing and concise; keep
 detailed process notes in `docs/maintenance/` or the handoff/audit documents.
 
-## 2.14.2+fabric.26.3.Beta-1-hotfix3 - Unreleased
+## 2.14.2+fabric.26.3.Beta-1-hotfix4 - Unreleased
 
 ### Changed
 
 - Retargeted the line to TaCZ Refabricated **1.2.0** (Minecraft 26.3, currently
-  `1.2.0+fabric.26.3.R1-hotfix2`). Upstream moved its core version from `1.1.8` to `1.2.0`
+  `1.2.0+fabric.26.3.R2-hotfix`). Upstream moved its core version from `1.1.8` to `1.2.0`
   on every Minecraft line, so the previous `=1.1.8+fabric.26.3.R1` declaration and the
   hardcoded runtime gate would both refuse to load. `fabric.mod.json`, `TaCZTweaks.java`,
   the vendored-dependency manifest, the audit pins and the release-consistency pins were

@@ -38,7 +38,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE_ROOT = ROOT / "src/main"
 MIXIN_ROOT = SOURCE_ROOT / "java/me/muksc/tacztweaks/mixin"
 MIXIN_JSON = SOURCE_ROOT / "resources/tacztweaks.mixins.json"
-TA_CZ_JAR = ROOT / "libs/TACZ-Refabricated-26.3-1.2.0+fabric.26.3.R1-hotfix2.jar"
+TA_CZ_JAR = ROOT / "libs/TACZ-Refabricated-26.3-1.2.0+fabric.26.3.R2-hotfix.jar"
 CONFIG = SOURCE_ROOT / "kotlin/me/muksc/tacztweaks/config/Config.kt"
 
 # Any intentionally persisted but dormant legacy fields must be justified here. The
@@ -838,7 +838,7 @@ def audit_release_guards() -> list[str]:
     errors: list[str] = []
     metadata = json.loads((SOURCE_ROOT / "resources/fabric.mod.json").read_text(encoding="utf-8"))
     dependencies = metadata.get("depends", {})
-    if dependencies.get("tacz") != "=1.2.0+fabric.26.3.R1-hotfix2":
+    if dependencies.get("tacz") != "=1.2.0+fabric.26.3.R2-hotfix":
         errors.append("fabric.mod.json must require the exact TaCZ 1.2.0 R1 hook surface")
     if metadata.get("suggests", {}).get("firstaid") != ">=1.3.0 <1.4.0":
         errors.append("First Aid shader override is not constrained to the verified 1.3.x range")

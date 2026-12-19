@@ -18,7 +18,7 @@ import org.junit.jupiter.api.Test
  * out of sync with `fabric.mod.json` again.
  *
  * 2026-12-14: the upstream port moved its core version from 1.1.8 to 1.2.0 (26.3 line is now
- * `1.2.0+fabric.26.3.R1-hotfix2`). Those literals live in one place per assertion group on
+ * `1.2.0+fabric.26.3.R2-hotfix`). Those literals live in one place per assertion group on
  * purpose: when the family moves again, every failure points at the constant that drifted.
  */
 class TaCZTweaksVersionTest {
@@ -31,7 +31,7 @@ class TaCZTweaksVersionTest {
             "the runtime gate must accept its own declared SUPPORTED_TACZ_VERSION"
         )
         assertTrue(TaCZTweaks.isSupportedTaczVersion("1.2.0+fabric.26.3.R1"))
-        assertTrue(TaCZTweaks.isSupportedTaczVersion("1.2.0+fabric.26.3.R1-hotfix2"))
+        assertTrue(TaCZTweaks.isSupportedTaczVersion("1.2.0+fabric.26.3.R2-hotfix"))
     }
 
     @Test

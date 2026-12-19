@@ -24,11 +24,11 @@
 
 | 位置 | 改动 |
 |---|---|
-| `gradle.properties` | `mod_version` → `2.14.2+fabric.26.3.Beta-1-hotfix3` |
-| `RESOURCE_IMPORT_MANIFEST.tsv` | 依赖换为 `...26.3-1.2.0+fabric.26.3.R1-hotfix2.jar`，SHA-256 取自 release asset digest（`59a188d2…4a19`，69,041,371 字节） |
+| `gradle.properties` | `mod_version` → `2.14.2+fabric.26.3.Beta-1-hotfix4` |
+| `RESOURCE_IMPORT_MANIFEST.tsv` | 依赖换为 `...26.3-1.2.0+fabric.26.3.R2-hotfix.jar`，SHA-256 取自 release asset digest（`4c4b5e87…4a05`，75,342,777 字节） |
 | `build.gradle.kts` / `scripts/audit_port.py` | 编译与审计的 jar 路径同步 |
-| `fabric.mod.json` | `depends.tacz` → `=1.2.0+fabric.26.3.R1-hotfix2` |
-| `TaCZTweaks.java` | `SUPPORTED_TACZ_VERSION` → `1.2.0+fabric.26.3.R1-hotfix2`，`SUPPORTED_TACZ_VERSION_PREFIX` → `1.2.0+fabric.26.3.R`，最低修订仍为 R1 |
+| `fabric.mod.json` | `depends.tacz` → `=1.2.0+fabric.26.3.R2-hotfix` |
+| `TaCZTweaks.java` | `SUPPORTED_TACZ_VERSION` → `1.2.0+fabric.26.3.R2-hotfix`，`SUPPORTED_TACZ_VERSION_PREFIX` → `1.2.0+fabric.26.3.R`，最低修订仍为 R1 |
 | `TaCZTweaksVersionTest.kt` | 字面量全部换成 1.2.0 系列，并新增「1.1.8 与 1.2.1 必须被拒绝」两条 |
 
 ### 上游 API 破坏（静态审计 23 error → 0）

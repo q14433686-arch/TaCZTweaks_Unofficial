@@ -39,7 +39,7 @@ import java.util.regex.Pattern;
 
 public class TaCZTweaks implements ModInitializer {
     public static final String MOD_ID = "tacztweaks";
-    public static final String SUPPORTED_TACZ_VERSION = "1.2.0+fabric.26.3.R1-hotfix2";
+    public static final String SUPPORTED_TACZ_VERSION = "1.2.0+fabric.26.3.R2-hotfix";
     private static final String SUPPORTED_TACZ_VERSION_PREFIX = "1.2.0+fabric.26.3.R";
     // 26.3 shipped as R1, so R1 is the floor for this release family. (The 26.2 line
     // required R2 because its R1 predated the APIs this mod needs; that does not carry
