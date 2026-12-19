@@ -51,21 +51,14 @@ availability = _load("check_dependency_availability", "check_dependency_availabi
 
 satisfies = consistency._satisfies
 
-# Representative Fabric builds for Minecraft 26.3. The 0.162.0+26.3 entry is the
-# concrete version from the user's crash report; the previous upper cap rejected it.
-MODRINTH_26_3 = {
-    "fabric-language-kotlin": [{"version_number": "1.14.1+kotlin.2.4.20"}],
-    "fabric-api": [
-        {"version_number": "0.162.0+26.3"},
-        {"version_number": "0.161.0+26.3"},
-        {"version_number": "0.160.7+26.3"},
-        {"version_number": "0.160.6+26.3"},
-        {"version_number": "0.160.5+26.3"},
-    ],
-    "yacl": [
-        {"version_number": "3.9.7+26.3-fabric"},
-        {"version_number": "3.9.6+26.3-fabric"},
-    ],
+# Representative Fabric builds for the Minecraft line in gradle.properties. Keeping them
+# derived from gradle.properties / RESOURCE_IMPORT_MANIFEST.tsv means a new Minecraft line
+# only has to update its real declared versions, not a second copy in this test file.
+_PROPS = consistency.read_properties(ROOT / "gradle.properties")
+MODRINTH_CURRENT = {
+    "fabric-language-kotlin": [{"version_number": _PROPS["flk_version"]}],
+    "fabric-api": [{"version_number": _PROPS["fabric_version"]}],
+    "yacl": [{"version_number": consistency.read_yacl_manifest_version()}],
 }
 
 
@@ -78,8 +71,10 @@ def test_the_shipped_range_excluded_the_only_263_build() -> None:
     assert not _range_matches("1.14.1+kotlin.2.4.20", ">=1.13.13 <1.14.0")
 
 
-def test_current_flk_range_admits_the_only_263_build() -> None:
-    assert _range_matches("1.14.1+kotlin.2.4.20", ">=1.14.1+kotlin.2.4.20")
+def test_current_flk_range_admits_the_shipped_build() -> None:
+    props = consistency.read_properties(ROOT / "gradle.properties")
+    meta = json.loads((ROOT / "src/main/resources/fabric.mod.json").read_text(encoding="utf-8"))
+    assert _range_matches(props["flk_version"], meta["depends"]["fabric-language-kotlin"])
 
 
 def test_range_operators() -> None:
@@ -100,7 +95,8 @@ def test_fabric_api_range_is_open_ended_and_accepts_reported_version() -> None:
     declared = meta["depends"]["fabric-api"]
 
     assert declared == f">={props['fabric_version']}"
-    assert _range_matches("0.162.0+26.3", declared)
+    assert _range_matches(props["fabric_version"], declared)
+    assert _range_matches("99.0.0+future", declared)
     consistency.check_fabric_api_range_is_lower_bound_only(props, meta)
 
 
@@ -123,8 +119,9 @@ def test_loader_range_is_open_ended_from_its_build_minimum() -> None:
     declared = meta["depends"]["fabricloader"]
 
     assert declared == f">={props['loader_version']}"
-    assert _range_matches("0.20.0", declared)
-    assert not _range_matches("0.19.4", declared)
+    assert _range_matches(props["loader_version"], declared)
+    assert _range_matches("99.0.0", declared)
+    assert not _range_matches("0.0.1", declared)
     consistency.check_fabric_loader_range_is_lower_bound_only(props, meta)
 
 
@@ -152,9 +149,10 @@ def test_flk_and_yacl_ranges_are_lower_bound_only() -> None:
     assert yacl_range == f">={yacl_minimum}"
     # Synthetic newer versions confirm there is no artificial cap. This does not claim
     # those versions have been game-tested; the CI availability check verifies releases.
-    assert _range_matches("2.0.0+kotlin.2.4.21", flk_range)
-    assert _range_matches("3.9.8+26.3-fabric", yacl_range)
-    assert not _range_matches("3.9.6+26.3-fabric", yacl_range)
+    assert _range_matches("99.0.0+kotlin.9.9.9", flk_range)
+    assert _range_matches("99.0.0+future-fabric", yacl_range)
+    assert not _range_matches("0.0.1+old", flk_range)
+    assert not _range_matches("0.0.1+old-fabric", yacl_range)
     consistency.check_flk_and_yacl_ranges_are_lower_bound_only(props, meta)
 
 
@@ -185,8 +183,8 @@ def test_yacl_policy_rejects_an_exact_pin() -> None:
 
 
 def test_shipped_metadata_is_satisfiable_by_known_upstream_builds(monkeypatch) -> None:
-    """The end-to-end guard must accept every currently known/reported 26.3 build."""
-    monkeypatch.setattr(availability, "fetch_versions", lambda slug, gv: MODRINTH_26_3[slug])
+    """The end-to-end guard must accept every currently known/reported build for this line."""
+    monkeypatch.setattr(availability, "fetch_versions", lambda slug, gv: MODRINTH_CURRENT[slug])
     assert availability.main([]) == 0
 
 
@@ -208,7 +206,7 @@ def test_availability_check_keeps_offline_skip_mode_without_strict_flag(monkeypa
 
 def test_availability_check_rejects_the_historical_bug(monkeypatch, tmp_path) -> None:
     """Reintroducing the bad range must fail the check, otherwise the guard is worthless."""
-    monkeypatch.setattr(availability, "fetch_versions", lambda slug, gv: MODRINTH_26_3[slug])
+    monkeypatch.setattr(availability, "fetch_versions", lambda slug, gv: MODRINTH_CURRENT[slug])
 
     meta_path = ROOT / "src/main/resources/fabric.mod.json"
     original = meta_path.read_text(encoding="utf-8")
@@ -247,7 +245,7 @@ def test_compile_range_guard_rejects_a_yacl_floor_above_manifest_version() -> No
     props = consistency.read_properties(ROOT / "gradle.properties")
     meta = json.loads((ROOT / "src/main/resources/fabric.mod.json").read_text(encoding="utf-8"))
     yacl_minimum = consistency.read_yacl_manifest_version()
-    meta["depends"]["yet_another_config_lib_v3"] = ">=3.9.8+26.3-fabric"
+    meta["depends"]["yet_another_config_lib_v3"] = ">=999.0.0+future-fabric"
 
     raised = False
     try:
@@ -278,10 +276,11 @@ def test_runtime_gate_catches_a_stale_release_family(tmp_path, monkeypatch) -> N
     """
     java_path = ROOT / "src/main/java/me/muksc/tacztweaks/TaCZTweaks.java"
     original = _java_source()
-    stale = (
-        original.replace('"1.2.0+fabric.26.3.R1"', '"1.1.8+fabric.26.2.R2"')
-        .replace('"1.2.0+fabric.26.3.R"', '"1.1.8+fabric.26.2.R"')
-    )
+    props = consistency.read_properties(ROOT / "gradle.properties")
+    mc = props["minecraft_version"]
+    other = "26.2" if mc != "26.2" else "26.1.2"
+    stale = original.replace(f"fabric.{mc}.R", f"fabric.{other}.R")
+    assert stale != original, "test fixture must actually change the runtime gate"
     meta = json.loads((ROOT / "src/main/resources/fabric.mod.json").read_text(encoding="utf-8"))
     try:
         java_path.write_text(stale, encoding="utf-8")

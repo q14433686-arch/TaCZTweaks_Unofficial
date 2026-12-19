@@ -4,8 +4,8 @@ import org.gradle.jvm.tasks.Jar
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
-    id("net.fabricmc.fabric-loom") version "1.17-SNAPSHOT"
-    kotlin("jvm") version "2.4.20"
+    id("net.fabricmc.fabric-loom") version "1.19.7"
+    kotlin("jvm") version "2.5.0"
 }
 
 val modVersion = providers.gradleProperty("mod_version").get()
@@ -19,7 +19,7 @@ base {
 // ============================================================
 // From Minecraft 26.1+ Minecraft is no longer obfuscated and Loom
 // runs in unobfuscated mode, so no mappings dependency is needed.
-// Same approach as TaCZ_Refabricated_Unofficial's 26.3 branch.
+// Same approach as TaCZ_Refabricated_Unofficial's 26.4 branch.
 // ============================================================
 
 repositories {
@@ -40,13 +40,13 @@ dependencies {
     // putting it on the compile classpath keeps stdlib versions aligned.
     implementation("net.fabricmc:fabric-language-kotlin:${project.property("flk_version")}")
 
-    // YACL (YetAnotherConfigLib) — Fabric 26.3 build, provided as a hard dependency.
+    // YACL (YetAnotherConfigLib) — Fabric 26.4 build, provided as a hard dependency.
     // Reconstructed by scripts/download_dependencies.py from RESOURCE_IMPORT_MANIFEST.tsv.
     implementation(files("libs/yacl-fabric.jar"))
 
     // The TaCZ refabricated port we integrate with (compile only in production; tests
     // exercise its codecs and therefore need it on their runtime classpath as well).
-    val taczJar = files("libs/TACZ-Refabricated-26.3-1.2.0+fabric.26.3.R2-hotfix.jar")
+    val taczJar = files("libs/TACZ-Refabricated-26.4-1.2.0+fabric.26.4.R2.jar")
     compileOnly(taczJar)
     testRuntimeOnly(taczJar)
 
@@ -320,7 +320,7 @@ val checkJarContents by tasks.registering {
 
 // The static audit can only check vanilla-side mixin targets (AvatarRendererMixin,
 // MouseHandlerMixin, RenderCrosshairEventMixin, ...) when it is given the actual Minecraft
-// jar; without it those targets are skipped, which is exactly where a silent 26.3 breakage
+// jar; without it those targets are skipped, which is exactly where a silent 26.4 breakage
 // would hide. Loom materialises that jar during configuration, so locate it here and hand it
 // to audit_port.py. Registered as its own task because the audit workflow cannot be edited
 // from this sandbox (no `workflows` token permission) but does run `./gradlew`-adjacent

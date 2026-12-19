@@ -10,7 +10,7 @@ import kotlin.properties.ReadOnlyProperty
 interface SyncableEntryAddable : EntryAddable {
     val syncableEntries: List<SyncableConfigEntry<*>>
 
-    fun <T> registerSyncable(
+    fun <T : Any> registerSyncable(
         fieldName: String,
         default: T,
         codec: Codec<T>,
@@ -28,7 +28,7 @@ interface SyncableEntryAddable : EntryAddable {
             syncable.apply { decode(buf) }
         })
 
-    fun <T> registerSyncable(
+    fun <T : Any> registerSyncable(
         default: T,
         codec: Codec<T>,
         encoder: (FriendlyByteBuf, value: T) -> Unit,

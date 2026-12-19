@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
  * Remembers the {@code mono} flag from TaCZ's gun-sound constructors and copies it onto
- * the inner {@code TaczSound} created in {@code getOrResolve()}. Combined with
+ * the inner {@code TaczSound} created in {@code resolveAndSelectSound()}. Combined with
  * {@link SoundBufferLibraryMixin} this is the 26.3 replacement for marking
  * {@code Identifier} itself.
  */
@@ -44,11 +44,11 @@ public abstract class GunSoundInstanceMixin {
         tacztweaks$mono = mono;
     }
 
-    // 26.3: SoundInstance#resolve was renamed to getOrResolve, and TaCZ's override
-    // followed (GunSoundInstance.java:66). The old method name would silently fail to
-    // apply, so the mixin JSON's defaultRequire=1 is what turns this into a load error.
-    @ModifyExpressionValue(method = "getOrResolve", at = @At(value = "NEW", target = "com/tacz/guns/client/sound/GunSoundInstance$TaczSound", remap = false), remap = true)
-    private @Coerce Object tacztweaks$getOrResolve$setMono(@Coerce Object original) {
+    // 26.4 replaced SoundInstance#getOrResolve with resolveAndSelectSound, and TaCZ's
+    // override followed (GunSoundInstance.java). The old method name would silently fail
+    // to apply, so the mixin JSON's defaultRequire=1 is what turns this into a load error.
+    @ModifyExpressionValue(method = "resolveAndSelectSound", at = @At(value = "NEW", target = "com/tacz/guns/client/sound/GunSoundInstance$TaczSound", remap = false), remap = true)
+    private @Coerce Object tacztweaks$resolveAndSelectSound$setMono(@Coerce Object original) {
         ((MonoTaczSound) original).tacztweaks$setMono(tacztweaks$mono);
         return original;
     }
