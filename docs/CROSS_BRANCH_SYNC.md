@@ -94,7 +94,7 @@ CI 以 `--require-network` 运行 Modrinth 可用性检查，网络不可用时�
 | `26.2-neoforge` | NeoForge | `TaczVersionSupport.java` | ⚠️ 需改写，见 §2.2 / §3.3 |
 | `26.1.2-neoforge` | NeoForge | `TaczVersionSupport.java` | ⚠️ 同上 |
 | `1.21.11-neoforge` | NeoForge | `TaczVersionSupport.java` | ⚠️ 同上（且**缺** `check_release_consistency.py`，要先补） |
-| `26.3-neoforge` | NeoForge | — | ⚠️ 见 §5，**这条线还没开始移植** |
+| `26.3-neoforge` | NeoForge | `TaczVersionSupport.java` | ✅ 已移植（75 个 mixin）；闸门仍锁 `1.1.8`，等 Renovated 发布 1.2.0 |
 
 - **A = 依赖可用性门禁**（§2）：新增脚本，查上游实际发布了什么
 - **B = 运行时闸门交叉校验**（§3）：确保代码里的闸门与 `fabric.mod.json` 一致
@@ -197,11 +197,40 @@ https://api.modrinth.com/v2/project/fabric-language-kotlin/version?game_versions
 
 | 分支 | `SUPPORTED_TACZ_VERSION` | 最低修订 |
 |---|---|---|
-| `26.3` | `1.1.8+fabric.26.3.R1` | **R1** |
+| `26.3` | `1.2.0+fabric.26.3.R2-hotfix` | **R1** |
 | `26.2(main)` | `1.1.8+fabric.26.2.R2` | **R2** |
 | `26.1.2` | `1.1.8+fabric.26.1.2.R2` | **R2** |
 | `1.21.11` | `1.1.8+fabric.1.21.11.R2` | **R2** |
 | NeoForge 各线 | `EXPECTED_FAMILY = neoforge.<mc>` | **R1** |
+
+> ⚠️ **2026-12-14 上游 Core 版本升级（Fabric 四条线全部受影响）**
+>
+> `TaCZ_Refabricated_Unofficial` 把**Fabric 每条线**的 Core 版本从 `1.1.8` 升到 `1.2.0`
+> （26.3 为 `1.2.0+fabric.26.3.R2-hotfix`，其余 Fabric 线为 `1.2.0+fabric.<mc>.R1`）。
+> 下表原先所有 `1.1.8+…` 的取值因此失效：`depends` 的精确 pin 让 Fabric loader 直接拒绝加载，
+> 运行时闸门会在启动时抛异常。每条 Fabric 线要同步四处：`SUPPORTED_TACZ_VERSION` /
+> `_PREFIX`、`fabric.mod.json` 的 `depends.tacz`、`RESOURCE_IMPORT_MANIFEST.tsv` 的 jar 行
+> （含 SHA-256）、以及 `audit_port.py` / `check_release_consistency.py` 的引用串。
+>
+> **已完成**：`26.3`（本线）、`26.2(main)`、`26.1.2`、`1.21.11`。
+>
+> 除版本号外，1.2.0 还有三处**代码级**破坏，Fabric 四条线都会遇到：
+> `SoundPlayManager` 改用 `SoundData`（音效注入点描述符全变）、`RpmModifier` 的图表采样
+> 搬进 `getDisplayRpm`、`GunSoundInstance` 改由十参构造器创建（`mono` 标记丢失）。
+> 另加一处**编译期看不出来**的：`InaccuracyType#isMove` 被换成 `#movement`，
+> `@Invoker` 在类加载期解析，旧名字是启动崩溃。处理方式与证据见
+> [`PORT_26_3_STATUS.md`](PORT_26_3_STATUS.md) 的 2026-12-14 章节。
+>
+> 🔵 **NeoForge 四条线暂不受影响，不要跟着改。** 它们的 TaCZ 前置是
+> `TaCZ_Renovated`，该仓库**只把分支 `gradle.properties` 改成了 `1.2.0`，尚未发布任何
+> `1.2.0+neoforge.*` 构建**（最新 release 仍是 `1.1.8+neoforge.*.R3-hotfix4`，2026-10-27）。
+> 因此 NeoForge 线的闸门 `EXPECTED_CORE_VERSION = "1.1.8"` 与实际可安装的 jar 仍然一致，
+> 现在改反而会让用户无 jar 可配。等 Renovated 真正发布 `1.2.0` 后，按同样清单改一处常量
+> （`TaczVersionSupport.java` 的 `EXPECTED_CORE_VERSION`）+ manifest jar 行 + 重新编译验证即可；
+> 由于 Renovated 的源码目前仍是 `Identifier` 音效与 `isMove`（没有 `SoundData` / `getDisplayRpm`），
+> 那三条代码级破坏届时**需要重新核对**，不能直接照搬 Fabric 线的改法。
+> 顺手记录一个既有问题：`26.2-neoforge` 的 manifest 写的是 `26.2_R1` 资产，而 GitHub 上该
+> tag 现在返回的字节哈希与 manifest 不一致（离线重下载会报 `wrong SHA-256`），改这条线时先重钉哈希。
 
 > 各线最低修订号不同是**有意为之**：26.2 那条线的 TaCZ R1 早于本模组需要的 API，
 > 所以要求 ≥R2；而 26.3 与 NeoForge 各线都是以 R1 首发的。**照抄会崩。**
@@ -305,17 +334,14 @@ python3 scripts/check_release_consistency.py      # 当前分支必须 OK
 
 ## 5. `26.3-neoforge` 特别说明
 
-该分支的 `gradle.properties` 目前仍是：
+> **2026-12-14 更正**：本节原先称这条线是「从 26.2-neoforge 拉出来的空壳」，已不成立。
+> 现在它的 `minecraft_version=26.3`、`neo_version=26.3.0.51-beta`，并且有完整的一套
+> 75 个 mixin 与 `TaczVersionSupport.java` 闸门。
 
-```
-minecraft_version=26.2
-minecraft_version_range=[26.2]
-mod_version=2.14.2+neoforge.26.2.Beta-1
-```
-
-**即这条线只是从 26.2-neoforge 拉出来的空壳，26.3 移植尚未开始。**
-在它真正开始移植之前，同步本文档的门禁意义不大；
-真要动它，请先完成 26.3 的 NeoForge 移植本身，再回头装门禁。
+该线的缺口只剩依赖侧：`TaCZ_Renovated` 的 `26.3` 分支虽然把 Core 版本标成 `1.2.0`，
+但**没有发布对应的 `1.2.0+neoforge.26.3.*` 构建**，可安装的最新版仍是
+`1.1.8+neoforge.26.3.R1-hotfix3`。所以闸门继续锁 `1.1.8` 是当前的正确取值，
+等上游真正发版再改 `EXPECTED_CORE_VERSION`。
 
 ---
 

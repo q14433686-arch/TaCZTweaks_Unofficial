@@ -16,6 +16,10 @@ import org.junit.jupiter.api.Test
  * So the first test below asserts against the exact version this branch actually depends on,
  * derived from the single source of truth rather than retyped, so it cannot silently drift
  * out of sync with `fabric.mod.json` again.
+ *
+ * 2026-12-14: the upstream port moved its core version from 1.1.8 to 1.2.0 (26.3 line is now
+ * `1.2.0+fabric.26.3.R2-hotfix`). Those literals live in one place per assertion group on
+ * purpose: when the family moves again, every failure points at the constant that drifted.
  */
 class TaCZTweaksVersionTest {
     @Test
@@ -26,24 +30,27 @@ class TaCZTweaksVersionTest {
             TaCZTweaks.isSupportedTaczVersion(TaCZTweaks.SUPPORTED_TACZ_VERSION),
             "the runtime gate must accept its own declared SUPPORTED_TACZ_VERSION"
         )
-        assertTrue(TaCZTweaks.isSupportedTaczVersion("1.1.8+fabric.26.3.R1"))
+        assertTrue(TaCZTweaks.isSupportedTaczVersion("1.2.0+fabric.26.3.R1"))
+        assertTrue(TaCZTweaks.isSupportedTaczVersion("1.2.0+fabric.26.3.R2-hotfix"))
     }
 
     @Test
     fun `accepts hotfixes and later R revisions in the same family`() {
-        assertTrue(TaCZTweaks.isSupportedTaczVersion("1.1.8+fabric.26.3.R1-hotfix"))
-        assertTrue(TaCZTweaks.isSupportedTaczVersion("1.1.8+fabric.26.3.R2"))
-        assertTrue(TaCZTweaks.isSupportedTaczVersion("1.1.8+fabric.26.3.R10"))
+        assertTrue(TaCZTweaks.isSupportedTaczVersion("1.2.0+fabric.26.3.R1-hotfix"))
+        assertTrue(TaCZTweaks.isSupportedTaczVersion("1.2.0+fabric.26.3.R2"))
+        assertTrue(TaCZTweaks.isSupportedTaczVersion("1.2.0+fabric.26.3.R10"))
     }
 
     @Test
     fun `rejects other release families and malformed versions`() {
         // The whole point of the gate: a 26.2 jar must not satisfy the 26.3 branch.
-        assertFalse(TaCZTweaks.isSupportedTaczVersion("1.1.8+fabric.26.2.R2"))
-        assertFalse(TaCZTweaks.isSupportedTaczVersion("1.1.8+fabric.26.2.R10"))
-        assertFalse(TaCZTweaks.isSupportedTaczVersion("1.1.8"))
-        assertFalse(TaCZTweaks.isSupportedTaczVersion("1.1.9+fabric.26.3.R1"))
-        assertFalse(TaCZTweaks.isSupportedTaczVersion("1.1.8+fabric.26.3.RX"))
+        assertFalse(TaCZTweaks.isSupportedTaczVersion("1.2.0+fabric.26.2.R1"))
+        assertFalse(TaCZTweaks.isSupportedTaczVersion("1.2.0+fabric.26.2.R10"))
+        // The 1.1.8 hook surface this port used to target is gone from 1.2.0 upstream.
+        assertFalse(TaCZTweaks.isSupportedTaczVersion("1.1.8+fabric.26.3.R1"))
+        assertFalse(TaCZTweaks.isSupportedTaczVersion("1.2.0"))
+        assertFalse(TaCZTweaks.isSupportedTaczVersion("1.2.1+fabric.26.3.R1"))
+        assertFalse(TaCZTweaks.isSupportedTaczVersion("1.2.0+fabric.26.3.RX"))
         assertFalse(TaCZTweaks.isSupportedTaczVersion(null))
     }
 }

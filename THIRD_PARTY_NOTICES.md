@@ -32,9 +32,9 @@ against fixed Fabric 26.3 targets. **They are not committed to Git**; run
 versions, checksums and release-jar inclusion status are pinned in
 [`RESOURCE_IMPORT_MANIFEST.tsv`](RESOURCE_IMPORT_MANIFEST.tsv).
 
-### TaCZ Refabricated Unofficial 1.1.8+fabric.26.3.R1
+### TaCZ Refabricated Unofficial 1.2.0+fabric.26.3.R2-hotfix
 
-- File: `libs/TACZ-Refabricated-26.3-1.1.8+fabric.26.3.R1.jar`
+- File: `libs/TACZ-Refabricated-26.3-1.2.0+fabric.26.3.R2-hotfix.jar`
 - Project: <https://github.com/q14433686-arch/TaCZ_Refabricated_Unofficial>
 - Release: <https://github.com/q14433686-arch/TaCZ_Refabricated_Unofficial/releases/tag/26.3_R1>
 - License declared by its `fabric.mod.json`: `GPL3 / CC BY-NC-ND 4.0`

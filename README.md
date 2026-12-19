@@ -21,15 +21,18 @@ filing issues.
 无从属或背书关系。
 
 本线最新已发布版本为 [**Beta-1-hotfix1**](https://github.com/q14433686-arch/TaCZTweaks_Unofficial/releases/tag/26.3_BETA_1_HOTFIX-1)；
-当前开发版本为 **Beta-1-hotfix2**（`2.14.2+fabric.26.3.Beta-1-hotfix2`）。
+当前开发版本为 **Beta-1-hotfix4**（`2.14.2+fabric.26.3.Beta-1-hotfix4`），适配 TaCZ Refabricated `1.2.0+fabric.26.3.R2-hotfix`。
 
-> **当前变更**：hotfix2 移植了 26.2 依赖范围修复：Loader、Fabric API、FLK 与 YACL
-> 均保留本线编译基线作为最低版本，但不再设置任意上界/精确 pin；Minecraft 与 TaCZ
-> 约束继续保持精确。hotfix2 的 GitHub Actions 编译、完整构建、静态审计及严格 Modrinth
-> 可用性检查已通过；PR 仍待合并与游戏内验证，因此尚未发布。
+> **当前变更**：hotfix3 对齐上游 TaCZ Refabricated **1.2.0**（Core 版本 `1.1.8` → `1.2.0`）。
+> 上游把枪械音效从裸 `Identifier` 改成 `SoundData`、把改装界面 RPM 采样拆进 `getDisplayRpm`，
+> 后坐力图表改为直接读缓存基线；对应注入点已随之改写，`depends`、运行时版本闸门、
+> 依赖清单和全部版本号同步到 `1.2.0+fabric.26.3.R2-hotfix`。
+> 本地 `./gradlew build`（含编译、单元测试、打包）、静态审计（含真实 26.3 Minecraft jar）、
+> 独立服务端实机启动（真实 TaCZ `1.2.0+fabric.26.3.R2-hotfix`）与客户端启动（全部 mixin
+> 目标类通过 Mixin 变换）均已通过；进世界完整游玩流程尚未逐一验证，因此暂不发版。
 >
-> 仓库当前未记录 hotfix2 对更高依赖版本的独立客户端、集成服或独立服验证；开放范围
-> 表示不由元数据拒绝更新版本，不代表所有未来版本均已实机验证。
+> 上一版 hotfix2 移植的依赖范围政策保持不变：Loader、Fabric API、FLK 与 YACL 只有下界，
+> Minecraft 与 TaCZ 保持精确约束。
 > 详见 [兼容矩阵](docs/COMPATIBILITY.md) 与 [26.3 移植状态](docs/PORT_26_3_STATUS.md)。
 
 [分支对照](docs/BRANCHES.md) · [文档索引](docs/README.md) · [安装与构建](BUILD.md) · [配置项](docs/CONFIGURATION.md) · [兼容矩阵](docs/COMPATIBILITY.md) · [问题排查与 Bug 提交](docs/SUPPORT.md) · [Issues](https://github.com/q14433686-arch/TaCZTweaks_Unofficial/issues) · [发布文案](docs/publish/README.md)· [CurseForge](https://www.curseforge.com/minecraft/mc-mods/tacz-tweaks-refabricated)
@@ -99,7 +102,7 @@ Pillager’s Gun 过去也被误写为不存在，现已根据实际发行版更
 | 必需 | Minecraft | 26.3 |
 | 必需 | Fabric Loader | >=0.19.5 |
 | 必需 | Fabric API | >=0.160.7+26.3 |
-| 必需 | [UNOFFICIAL] TaCZ Refabricated | **1.1.8+fabric.26.3.R1**（声明精确；运行时按当前 26.3 发布系列校验） |
+| 必需 | [UNOFFICIAL] TaCZ Refabricated | **1.2.0+fabric.26.3.R2-hotfix**（声明精确；运行时按当前 26.3 发布系列校验） |
 | 必需 | Fabric Language Kotlin | >=1.14.1+kotlin.2.4.20 |
 | 必需 | YetAnotherConfigLib | >=3.9.7+26.3-fabric |
 | 可选 | Sound Physics Remastered | Fabric 版（26.3 构件请自查） |
@@ -115,7 +118,7 @@ python3 scripts/download_dependencies.py --check-only
 python3 scripts/audit_port.py --strict
 python3 scripts/check_release_consistency.py
 ./gradlew build
-# build/libs/tacztweaks-2.14.2+fabric.26.3.Beta-1-hotfix2.jar
+# build/libs/tacztweaks-2.14.2+fabric.26.3.Beta-1-hotfix4.jar
 ```
 
 `scripts/audit_port.py` 会检查 mixin 注册/目标方法、无行为配置项、语言键一致性、
