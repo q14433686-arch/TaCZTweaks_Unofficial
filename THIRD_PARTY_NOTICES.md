@@ -27,18 +27,18 @@ The full GPL-3.0 text is included as [`LICENSE`](LICENSE).
 ## Vendored compile/runtime input jars
 
 The following local jars are referenced from `libs/` to make this checkout build and test
-against fixed Fabric 26.4 targets. **They are not committed to Git**; run
+against fixed Fabric 26.4.1 targets. **They are not committed to Git**; run
 `python3 scripts/download_dependencies.py` to fetch and verify them. Their source URLs,
 versions, checksums and release-jar inclusion status are pinned in
 [`RESOURCE_IMPORT_MANIFEST.tsv`](RESOURCE_IMPORT_MANIFEST.tsv).
 
-### TaCZ Refabricated Unofficial 1.2.0+fabric.26.4.R2
+### TaCZ Refabricated Unofficial 1.2.0+fabric.26.4.1.R1
 
-- File: `libs/TACZ-Refabricated-26.4-1.2.0+fabric.26.4.R2.jar`
+- File: `libs/TACZ-Refabricated-26.4.1-1.2.0+fabric.26.4.1.R1.jar`
 - Project: <https://github.com/q14433686-arch/TaCZ_Refabricated_Unofficial>
-- Release: <https://github.com/q14433686-arch/TaCZ_Refabricated_Unofficial/releases/tag/26.4的mod文件_1.2.0_R2>
+- Release: <https://github.com/q14433686-arch/TaCZ_Refabricated_Unofficial/releases/tag/26.4.1的mod文件_1.2.0_R1>
 - License declared by its `fabric.mod.json`: `GPL3 / CC BY-NC-ND 4.0`
-- SHA-256: `d2d3b0bb64023af2c140b7e58161ee71059d7ba97dc04c82477c78ff05317adf`
+- SHA-256: `082a9dcda7b411c33a6ee11272d641803b4e20f3924ed869c27fa7eef871dbcf`
 - Use here: compile-only and test-runtime API/mixin target dependency. It is not nested into
   this project's published jar; users must install the TaCZ Refabricated mod separately.
 

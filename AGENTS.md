@@ -1,17 +1,19 @@
-# AGENTS.md — TaCZ Tweaks Fabric 26.4 维护规则
+# AGENTS.md — TaCZ Tweaks Fabric 26.4.1 维护规则
 
-供 AI 编码助手和人类协作者使用。**本文件只约束分支 `26.4`**：
-Minecraft 26.4 / Java 25 / 未混淆 `TaCZ_Refabricated_Unofficial` 26.4 R2。
+供 AI 编码助手和人类协作者使用。**本文件只约束分支 `26.4.1`**：
+Minecraft 26.4.1 / Java 25 / 未混淆 `TaCZ_Refabricated_Unofficial` 26.4.1 R1。
+本线从 26.4 适配线分出，原版/上游 API 变化集中在 26.4（26.4.1 仅切换 Minecraft /
+Fabric API 与 TaCZ 版本，TaCZ 上游新增 LRTactical 侧 mixin）。
 其它发行线见 [`docs/BRANCHES.md`](docs/BRANCHES.md)，不要把本线的 mixin、Java 或依赖假设套到 NeoForge 或 1.21.11 分支。
 
-本线的移植进度、已适配项与未验证项见 [`docs/PORT_26_4_STATUS.md`](docs/PORT_26_4_STATUS.md)。
+本线的移植进度、已适配项与未验证项见 [`docs/PORT_26_4_1_STATUS.md`](docs/PORT_26_4_1_STATUS.md)。
 
 ## 1. 事实来源顺序
 
-1. 当前源码调用链与 26.4 class descriptor；
-2. `libs/TACZ-Refabricated-26.4-1.2.0+fabric.26.4.R2.jar`（不在 Git 里，用
+1. 当前源码调用链与 26.4.1 class descriptor；
+2. `libs/TACZ-Refabricated-26.4.1-1.2.0+fabric.26.4.1.R1.jar`（不在 Git 里，用
    `python3 scripts/download_dependencies.py` 重建）；
-3. 目标仓库 `q14433686-arch/TaCZ_Refabricated_Unofficial` 的 `26.4` 当前源码/文档；
+3. 目标仓库 `q14433686-arch/TaCZ_Refabricated_Unofficial` 的 `26.4.1` 当前源码/文档；
 4. 原版 MUKSC/TaCZTweaks v2.14.2；
 5. 注释和历史移植笔记只作线索，不能单独作为结论。
 
@@ -32,7 +34,7 @@ python3 scripts/check_release_consistency.py
 有 Loom 生成的 Minecraft jar 时再执行：
 
 ```bash
-python3 scripts/audit_port.py --strict --minecraft-jar /path/to/minecraft-merged-26.4.jar
+python3 scripts/audit_port.py --strict --minecraft-jar /path/to/minecraft-merged-26.4.1.jar
 ```
 
 **网络受限环境（只能访问 api.github.com）**：`./gradlew` 跑不起来，依赖域全部不可达。
@@ -65,7 +67,7 @@ gh api repos/q14433686-arch/TaCZTweaks_Unofficial/contents/build-reports/compile
 
 - “实现”“静态验证”“编译通过”“游戏内实测”必须分开表述；
 - 跳过、禁用、默认关闭不能写成修复；
-- 可选模组兼容必须核对真实 Fabric 26.2 发行物与源码/API，不能凭旧文档说不存在；
+- 可选模组兼容必须核对真实 Fabric 26.4.x 发行物与源码/API，不能凭旧文档说不存在；
 - 尚未完成客户端、集成服、独立服矩阵时，PR 保持 Draft。
 
 ## 5. 生命周期与线程
@@ -76,7 +78,7 @@ gh api repos/q14433686-arch/TaCZTweaks_Unofficial/contents/build-reports/compile
 - 客户端断线、服务器停止、资源重载都要检查缓存是否需要清理；
 - 不假设客户端与服务端在跨维度/重生时以相同方式替换玩家实例。
 
-## 6. 26.4 常用替代写法
+## 6. 26.4.x 常用替代写法
 
 - 实体/物品标签：`BuiltInRegistries.<REGISTRY>.wrapAsHolder(value).is(tag)`；
 - 键位：`InputConstants.Type.KEYBOARD` / `InputConstants.KEY_*` / `InputConstants.PRESS`

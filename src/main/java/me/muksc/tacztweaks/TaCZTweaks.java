@@ -39,10 +39,10 @@ import java.util.regex.Pattern;
 
 public class TaCZTweaks implements ModInitializer {
     public static final String MOD_ID = "tacztweaks";
-    public static final String SUPPORTED_TACZ_VERSION = "1.2.0+fabric.26.4.R2";
-    private static final String SUPPORTED_TACZ_VERSION_PREFIX = "1.2.0+fabric.26.4.R";
-    // 26.4 shipped as R2, so R1 remains the floor for this release family. (The 26.3
-    // line shipped as R1, and the 26.2 line required R2; the floor is per-family.)
+    public static final String SUPPORTED_TACZ_VERSION = "1.2.0+fabric.26.4.1.R1";
+    private static final String SUPPORTED_TACZ_VERSION_PREFIX = "1.2.0+fabric.26.4.1.R";
+    // 26.4.1 shipped as R1, so R1 is the floor for this release family. (The 26.4
+    // line shipped as R2, the 26.3 line as R1, and the 26.2 line required R2; the floor is per-family.)
     private static final BigInteger MIN_SUPPORTED_TACZ_REVISION = BigInteger.ONE;
     private static final Pattern SUPPORTED_TACZ_VERSION_PATTERN = Pattern.compile(
         "^" + Pattern.quote(SUPPORTED_TACZ_VERSION_PREFIX)
@@ -79,7 +79,7 @@ public class TaCZTweaks implements ModInitializer {
         if (!isSupportedTaczVersion(taczVersion)) {
             throw new IllegalStateException(
                 "TaCZ Tweaks requires TaCZ " + SUPPORTED_TACZ_VERSION
-                    + " or a later R<n> build for Minecraft 26.4, found " + taczVersion
+                    + " or a later R<n> build for Minecraft 26.4.1, found " + taczVersion
             );
         }
         Config.INSTANCE.initialize();

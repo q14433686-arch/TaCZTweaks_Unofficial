@@ -34,6 +34,8 @@ import json
 import sys
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
@@ -186,6 +188,26 @@ def test_shipped_metadata_is_satisfiable_by_known_upstream_builds(monkeypatch) -
     """The end-to-end guard must accept every currently known/reported build for this line."""
     monkeypatch.setattr(availability, "fetch_versions", lambda slug, gv: MODRINTH_CURRENT[slug])
     assert availability.main([]) == 0
+
+
+def test_availability_check_uses_verified_yacl_fallback_for_patch_line(monkeypatch, capsys) -> None:
+    """A patch line without its own YACL tag falls back only to the allow-listed build."""
+    current = _PROPS["minecraft_version"]
+    fallback = availability.COMPATIBLE_GAME_VERSION_FALLBACKS.get("yacl", {}).get(current)
+    if not fallback:
+        pytest.skip(f"no YACL fallback configured for Minecraft {current}")
+    calls: list[tuple[str, str]] = []
+
+    def fetch(slug: str, game_version: str) -> list[dict]:
+        calls.append((slug, game_version))
+        if slug == "yacl" and game_version == current:
+            return []
+        return MODRINTH_CURRENT[slug]
+
+    monkeypatch.setattr(availability, "fetch_versions", fetch)
+    assert availability.main([]) == 0
+    assert ("yacl", fallback) in calls
+    assert "verified against" in capsys.readouterr().out
 
 
 def test_availability_check_fails_in_ci_if_network_would_be_skipped(monkeypatch) -> None:
