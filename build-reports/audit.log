@@ -1,8 +1,8 @@
-commit: 296d5a3c41ddc5923c718a3933d72593bf3249dc
+commit: 6327868ec8ae5a5939e784e6d49260afe47bdc3b
 ref: arena/tacz-1.2.0-compat-1211
 mode: non-strict (strict needs the named/intermediary jars + generated refmap)
 
-AUDIT: 0 error(s), 121 warning(s)
+AUDIT: 0 error(s), 123 warning(s)
 WARN:  target class not checked because its jar was not supplied: net.minecraft.world.level.ClipContext (src/main/java/me/muksc/tacztweaks/mixin/accessor/ClipContextAccessor.java)
 WARN:  target class not checked because its jar was not supplied: ichttt.mods.firstaid.common.EventHandler (src/main/java/me/muksc/tacztweaks/mixin/compat/firstaid/EventHandlerMixin.java)
 WARN:  @At owner class not checked because its jar was not supplied: net.minecraft.world.level.Level (src/main/java/me/muksc/tacztweaks/mixin/compat/pillagers_gun/EntityUtilMixin.java)
@@ -37,6 +37,7 @@ WARN:  target bytecode does not contain @At reference Lcom/tacz/guns/api/item/gu
 WARN:  target class not checked because its jar was not supplied: net.minecraft.client.MouseHandler (src/main/java/me/muksc/tacztweaks/mixin/gun/MouseHandlerMixin.java)
 WARN:  @At owner class not checked because its jar was not supplied: net.minecraft.client.player.LocalPlayer (src/main/java/me/muksc/tacztweaks/mixin/gun/movement/TickAnimationEventMixin.java)
 WARN:  @At owner class not checked because its jar was not supplied: net.minecraft.client.player.LocalPlayer (src/main/java/me/muksc/tacztweaks/mixin/gun/movement/TickAnimationEventMixin.java)
+WARN:  target method absent: com.tacz.guns.client.event.CameraSetupEvent#initialCameraRecoil(Lnet/minecraft/world/entity/LivingEntity;)V (src/main/java/me/muksc/tacztweaks/mixin/modifiers/CameraSetupEventMixin.java)
 WARN:  @At method reference absent: com.tacz.guns.entity.EntityKineticBullet#getDamage(Lnet/minecraft/world/phys/Vec3;)F (src/main/java/me/muksc/tacztweaks/mixin/modifiers/EntityKineticBulletMixin.java)
 WARN:  target bytecode does not contain @At reference Lcom/tacz/guns/entity/EntityKineticBullet;getDamage(Lnet/minecraft/world/phys/Vec3;)F (src/main/java/me/muksc/tacztweaks/mixin/modifiers/EntityKineticBulletMixin.java)
 WARN:  @At method reference absent: com.tacz.guns.entity.EntityKineticBullet#getDamage(Lnet/minecraft/world/phys/Vec3;)F (src/main/java/me/muksc/tacztweaks/mixin/modifiers/EntityKineticBulletMixin.java)
@@ -58,6 +59,7 @@ WARN:  target bytecode does not contain @At reference Lcom/tacz/guns/api/item/IG
 WARN:  target method absent: com.tacz.guns.client.sound.GunSoundInstance#<init>(Lnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FFLnet/minecraft/world/entity/Entity;ILnet/minecraft/resources/Identifier;ZZ)V (src/main/java/me/muksc/tacztweaks/mixin/tweaks/GunSoundInstanceMixin.java)
 WARN:  target method absent: com.tacz.guns.client.sound.GunSoundInstance#<init>(Lnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FFLnet/minecraft/world/entity/Entity;ILnet/minecraft/resources/Identifier;ZZZ)V (src/main/java/me/muksc/tacztweaks/mixin/tweaks/GunSoundInstanceMixin.java)
 WARN:  target method absent: com.tacz.guns.client.sound.GunSoundInstance#resolve (src/main/java/me/muksc/tacztweaks/mixin/tweaks/GunSoundInstanceMixin.java)
+WARN:  target method absent: com.tacz.guns.resource.pojo.data.gun.InaccuracyType#getInaccuracyType(Lnet/minecraft/world/entity/LivingEntity;Ljava/util/function/DoubleSupplier;)Lcom/tacz/guns/resource/pojo/data/gun/InaccuracyType; (src/main/java/me/muksc/tacztweaks/mixin/tweaks/InaccuracyTypeMixin.java)
 WARN:  @At owner class not checked because its jar was not supplied: net.minecraft.world.entity.LivingEntity (src/main/java/me/muksc/tacztweaks/mixin/tweaks/InaccuracyTypeMixin.java)
 WARN:  @At owner class not checked because its jar was not supplied: net.minecraft.world.entity.LivingEntity (src/main/java/me/muksc/tacztweaks/mixin/tweaks/InaccuracyTypeMixin.java)
 WARN:  @At owner class not checked because its jar was not supplied: java.util.Map (src/main/java/me/muksc/tacztweaks/mixin/tweaks/ModernKineticGunScriptAPIMixin.java)
