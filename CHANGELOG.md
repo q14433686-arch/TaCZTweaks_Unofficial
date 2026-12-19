@@ -2,11 +2,11 @@
 
 本文件跟随 **1.21.11** 分支。其它 Minecraft 线各有自己的 CHANGELOG。
 
-## 2.14.2+fabric.1.21.11.Beta-1-hotfix3 - Unreleased
+## 2.14.2+fabric.1.21.11.Beta-1-hotfix4 - Unreleased
 
 ### Changed
 
-- 适配 TaCZ Refabricated **1.2.0**（`1.2.0+fabric.1.21.11.R1`）。上游把 Core 版本从 `1.1.8`
+- 适配 TaCZ Refabricated **1.2.0**（`1.2.0+fabric.1.21.11.R2`）。上游把 Core 版本从 `1.1.8`
   升到 `1.2.0`，导致 `depends.tacz` 精确 pin 与运行时闸门同时失效。
 - 最低修订 **R2 → R1**：R2 属于 1.1.8 线（其 R1 早于本模组所需 API），1.2.0 线以 R1 首发。
 - `SoundPlayManagerMixin`：1.2.0 改用 `SoundData`（id + 逐条 volume/pitch 覆盖）播放音效，
@@ -18,6 +18,9 @@
 - `InaccuracyTypeAccessor`：1.2.0 把 `isMove(LivingEntity)` 换成
   `movement(LivingEntity)`，`@Invoker("isMove")` 会在加载期崩；改为 invoke `movement`
   并在调用点套用原有的 0.05 阈值。
+
+- `IMeleeWeaponMixin`：R2 给 `IMeleeWeapon#performAttack` 增加了 `int combo` 段序号
+  （`CombatData#getAttackInfo(MeleeAction, int)`），注入 handler 补上该参数并按段取攻击数据。
 
 ### Removed
 

@@ -34,17 +34,17 @@ class TaCZTweaksVersionTest {
             TaCZTweaks.isSupportedTaczVersion(TaCZTweaks.SUPPORTED_TACZ_VERSION),
             "the runtime gate must accept its own declared SUPPORTED_TACZ_VERSION"
         )
-        assertTrue(TaCZTweaks.isSupportedTaczVersion("1.2.0+fabric.1.21.11.R1"))
+        assertTrue(TaCZTweaks.isSupportedTaczVersion("1.2.0+fabric.1.21.11.R2"))
     }
 
     @Test
     fun `accepts hotfixes and later R revisions in the same family`() {
         // Revision comparison is numeric, so R10 must rank above R2 rather than below it.
         listOf(
-            "1.2.0+fabric.1.21.11.R1-hotfix",
+            "1.2.0+fabric.1.21.11.R2-hotfix",
             "1.2.0+fabric.1.21.11.R3",
-            "1.2.0+fabric.1.21.11.R10",
-            "1.2.0+fabric.1.21.11.R10-preview",
+            "1.2.0+fabric.1.21.11.R20",
+            "1.2.0+fabric.1.21.11.R20-preview",
         ).forEach { version -> assertTrue(TaCZTweaks.isSupportedTaczVersion(version), version) }
     }
 
@@ -70,7 +70,7 @@ class TaCZTweaksVersionTest {
             "1.2.0+fabric.26.2.R1",
             "1.1.8+fabric.26.3.R1",
             "1.2.0+fabric.1.21.11.RX",
-            "1.2.0+fabric.1.21.11.R1/invalid",
+            "1.2.0+fabric.1.21.11.R2/invalid",
             null,
         ).forEach { version -> assertFalse(TaCZTweaks.isSupportedTaczVersion(version), version) }
     }

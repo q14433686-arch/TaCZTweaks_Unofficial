@@ -298,7 +298,7 @@ def check_metadata() -> tuple[dict[str, str], dict]:
     expected_depends = {
         "minecraft": f"={props['minecraft_version']}",
         "java": ">=21",
-        "tacz": "=1.2.0+fabric.1.21.11.R1",
+        "tacz": "=1.2.0+fabric.1.21.11.R2",
     }
     for key, value in expected_depends.items():
         if meta["depends"].get(key) != value:

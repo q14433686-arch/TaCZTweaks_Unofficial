@@ -40,7 +40,7 @@ import java.util.regex.Pattern;
 public class TaCZTweaks implements ModInitializer {
     public static final String MOD_ID = "tacztweaks";
     /** Lowest supported TaCZ build; Fabric metadata remains pinned to this compile/test baseline. */
-    public static final String SUPPORTED_TACZ_VERSION = "1.2.0+fabric.1.21.11.R1";
+    public static final String SUPPORTED_TACZ_VERSION = "1.2.0+fabric.1.21.11.R2";
     private static final String SUPPORTED_TACZ_VERSION_PREFIX =
         "1.2.0+fabric.1.21.11.R";
     private static final BigInteger MIN_SUPPORTED_TACZ_REVISION = BigInteger.ONE;

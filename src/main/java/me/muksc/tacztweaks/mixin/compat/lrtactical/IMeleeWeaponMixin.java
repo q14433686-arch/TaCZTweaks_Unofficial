@@ -29,13 +29,14 @@ public interface IMeleeWeaponMixin {
         MeleeAction action,
         Vec3 origin,
         Vec3 direction,
+        int combo,
         CallbackInfoReturnable<Integer> cir
     ) {
         if (cir.getReturnValueI() > 0) return;
         IMeleeWeapon self = (IMeleeWeapon) this;
         Optional<? extends MeleeWeaponIndex<?>> index = self.getMeleeIndex(stack);
         if (index.isEmpty()) return;
-        CombatData.MeleeAttackInfo info = index.get().getData().getAttackInfo().getAttackInfo(action);
+        CombatData.MeleeAttackInfo info = index.get().getData().getAttackInfo().getAttackInfo(action, combo);
         if (info == null || info.getHitbox() == null) return;
         float damage = (float) (player.getAttributeValue(Attributes.ATTACK_DAMAGE) * info.getFactor());
         MeleeInteractionManager.INSTANCE.handleBlockInteraction(player, info.getHitbox().getMaxRange(), damage);

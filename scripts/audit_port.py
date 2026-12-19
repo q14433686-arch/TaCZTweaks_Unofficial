@@ -34,7 +34,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE_ROOT = ROOT / "src/main"
 MIXIN_JSON = SOURCE_ROOT / "resources/tacztweaks.mixins.json"
 MIXIN_DIR = SOURCE_ROOT / "java/me/muksc/tacztweaks/mixin"
-DEFAULT_TACZ_JAR = ROOT / "libs/TACZ-Refabricated-1.21.11-1.2.0+fabric.1.21.11.R1.jar"
+DEFAULT_TACZ_JAR = ROOT / "libs/TACZ-Refabricated-1.21.11-1.2.0+fabric.1.21.11.R2.jar"
 ALLOWLIST = ROOT / "scripts/upstream_omissions.json"
 
 OPTIONAL_DEPENDENCIES: dict[str, dict[str, object]] = {
@@ -655,7 +655,7 @@ def audit_tacz_metadata(path: Path) -> list[str]:
         return [f"failed to read TaCZ jar metadata from {path}: {exc}"]
     if metadata.get("id") != "tacz":
         errors.append(f"TaCZ jar has unexpected mod id: {metadata.get('id')!r}")
-    if metadata.get("version") != "1.2.0+fabric.1.21.11.R1":
+    if metadata.get("version") != "1.2.0+fabric.1.21.11.R2":
         errors.append(f"TaCZ jar has unexpected version: {metadata.get('version')!r}")
     return errors
 
@@ -691,7 +691,7 @@ def audit_versions(config: dict) -> tuple[list[str], list[str]]:
         errors.append("Gradle 9.5.1 distribution checksum is missing or incorrect")
 
     mod_json = json.loads((SOURCE_ROOT / "resources/fabric.mod.json").read_text(encoding="utf-8"))
-    if mod_json.get("depends", {}).get("tacz") != "=1.2.0+fabric.1.21.11.R1":
+    if mod_json.get("depends", {}).get("tacz") != "=1.2.0+fabric.1.21.11.R2":
         errors.append(
             "fabric.mod.json must retain the current-branch TaCZ R2 compile/test baseline "
             "(runtime accepts 1.2.0+fabric.1.21.11.R<n>, n >= 2)"
