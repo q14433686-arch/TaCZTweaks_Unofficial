@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate that a pushed 26.3 release tag matches gradle.properties."""
+"""Validate that a pushed Fabric release tag matches gradle.properties."""
 
 from __future__ import annotations
 
@@ -8,36 +8,48 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION_PATTERN = re.compile(
-    r"\d+\.\d+\.\d+\+fabric\.26\.3\.(?P<suffix>[A-Za-z0-9]+(?:[.-][A-Za-z0-9]+)*)"
-)
 
 
-def expected_release_tag(version: str) -> str:
-    """Return the repository's tag spelling for a Fabric 26.3 mod version.
-
-    Hotfix tags use a hyphen before their sequence number (``HOTFIX-1``), unlike
-    the normalized separators in the rest of the suffix (``BETA_1``).
-    """
-    match = VERSION_PATTERN.fullmatch(version)
-    if match is None:
-        raise ValueError(f"not a Fabric 26.3 release version: {version!r}")
-
-    suffix = re.sub(r"[.-]", "_", match.group("suffix").upper())
-    suffix = re.sub(r"_HOTFIX([0-9]+)$", r"_HOTFIX-\1", suffix)
-    return f"26.3_{suffix}"
-
-
-def read_mod_version() -> str:
+def read_property(name: str) -> str:
     properties = ROOT / "gradle.properties"
     matches = [
         line.partition("=")[2].strip()
         for line in properties.read_text(encoding="utf-8").splitlines()
-        if line.strip().startswith("mod_version=")
+        if line.strip().startswith(f"{name}=")
     ]
     if len(matches) != 1 or not matches[0]:
-        raise ValueError("gradle.properties must define exactly one non-empty mod_version")
+        raise ValueError(f"gradle.properties must define exactly one non-empty {name}")
     return matches[0]
+
+
+def read_mod_version() -> str:
+    return read_property("mod_version")
+
+
+def read_minecraft_version() -> str:
+    return read_property("minecraft_version")
+
+
+def expected_release_tag(version: str, minecraft_version: str | None = None) -> str:
+    """Return the repository's tag spelling for a Fabric mod version.
+
+    Hotfix tags use a hyphen before their sequence number (``HOTFIX-1``), unlike
+    the normalized separators in the rest of the suffix (``BETA_1``).
+    """
+    minecraft_version = minecraft_version or read_minecraft_version()
+    pattern = re.compile(
+        rf"\d+\.\d+\.\d+\+fabric\.{re.escape(minecraft_version)}\."
+        r"(?P<suffix>[A-Za-z0-9]+(?:[.-][A-Za-z0-9]+)*)"
+    )
+    match = pattern.fullmatch(version)
+    if match is None:
+        raise ValueError(
+            f"not a Fabric {minecraft_version} release version: {version!r}"
+        )
+
+    suffix = re.sub(r"[.-]", "_", match.group("suffix").upper())
+    suffix = re.sub(r"_HOTFIX([0-9]+)$", r"_HOTFIX-\1", suffix)
+    return f"{minecraft_version}_{suffix}"
 
 
 def validate_release_tag(tag: str, version: str | None = None) -> str:

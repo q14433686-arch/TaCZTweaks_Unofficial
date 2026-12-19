@@ -8,8 +8,9 @@ The assertions live inside test_optional_targets() rather than at module scope: 
 imports test modules, and a module-scope sys.exit() aborts the whole pytest session with
 an INTERNALERROR (this is what broke the audit workflow on 2026-09-22).
 
-Builds a stub JarIndex that models the unobfuscated vanilla 26.2 classpath:
-BlocksAttacks has ONLY the 5-arg hurtBlockingItem + resolveBlockedDamage, and
+Builds a stub JarIndex that models the unobfuscated vanilla 26.4 classpath:
+BlocksAttacks has ONLY the 5-arg hurtBlockingItem + resolveBlockedDamage (both 26.4
+Optional-returning applyItemBlocking/resolveBlockedDamage signatures), and
 LivingEntity#applyItemBlocking references only those two invocations. Then runs
 audit_mixins(strict=True) over the real source tree and asserts that the new
 6-arg (remap=false) target degrades to a warning, not an error.
@@ -30,8 +31,8 @@ BA = "net.minecraft.world.item.component.BlocksAttacks"
 LE = "net.minecraft.world.entity.LivingEntity"
 HURT5 = "(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/InteractionHand;F)V"
 HURT6 = "(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/InteractionHand;FI)V"
-RESOLVE = "(Lnet/minecraft/world/damagesource/DamageSource;FD)F"
-APPLY = "(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)F"
+RESOLVE = "(Lnet/minecraft/world/damagesource/DamageSource;FD)Ljava/util/Optional;"
+APPLY = "(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)Ljava/util/Optional;"
 
 
 def ci(**kw):
@@ -97,7 +98,7 @@ class StubJars:
 
 def _run_checks():
     config = mod.json.loads(mod.MIXIN_JSON.read_text(encoding="utf-8"))
-    jars = StubJars([Path("fake/minecraft-26.2.jar")])
+    jars = StubJars([Path("fake/minecraft-26.4.jar")])
     errors, warnings = mod.audit_mixins(config, jars, strict=True)
 
     shield_errors = [e for e in errors if "BlocksAttacks" in e or "bullet_interactions" in e]

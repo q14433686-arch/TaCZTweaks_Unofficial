@@ -1,8 +1,43 @@
 # Changelog
 
-All notable changes to the **`26.3` Fabric 26.3** line are tracked here. Other Git
+All notable changes to the **`26.4` Fabric 26.4** line are tracked here. Other Git
 branches keep their own changelogs. Release entries should be user-facing and concise; keep
 detailed process notes in `docs/maintenance/` or the handoff/audit documents.
+
+## 2.14.2+fabric.26.4.Beta-1 - Unreleased
+
+### Changed
+
+- New **Minecraft 26.4** line, branched from the 1.2.0-compatible 26.3 line and retargeted at
+  TaCZ Refabricated `1.2.0+fabric.26.4.R2`. Updated Minecraft 26.4, Fabric Loader 0.20.1,
+  Fabric API `0.169.3+26.4`, Fabric Language Kotlin `1.14.4+kotlin.2.5.0`, YACL
+  `3.9.12+26.4-fabric`, Mod Menu `22.0.0-rc.3`, Kotlin 2.5.0, Loom 1.19.7 and Gradle 9.9.2.
+  The runtime version gate, dependency manifest, release-tag validator and consistency tests
+  follow the 26.4 line.
+- `LivingEntityMixin` (bullet interactions): 26.4 changed `LivingEntity#applyItemBlocking` and
+  `BlocksAttacks#resolveBlockedDamage` to return `Optional<Float>` (empty when the attack is
+  not blocked). Both wraps now preserve the `Optional` wrapper while applying custom shield
+  damage, durability and disable duration rules.
+- `GunSoundInstanceMixin`: 26.4 replaced `SoundInstance#getOrResolve` with
+  `resolveAndSelectSound`; the mono flag hook now targets TaCZ's overriding
+  `GunSoundInstance#resolveAndSelectSound` so first-person gun sounds keep mono conversion.
+- `BulletParticlesManager`: 26.4 removed `ParticleArgument.readParticle(reader, registries)`;
+  the same `<particle_id>{SNBT}` syntax is now parsed through the particle registry's
+  `ParticleType.codec()` with `RegistryOps`, preserving the existing error-log-and-skip
+  behaviour for malformed pack entries.
+- Replaced removed `Mth.clamp` calls with Java 21+ `Math.clamp` in crawl pitch and crawl
+  animation code, and added the explicit `T : Any` bounds required by Kotlin 2.5 for Mojang
+  `Codec<T>` APIs.
+- Inherited the 26.3 overload-safety work: mixin injectors bind overloaded target methods by
+  full descriptor, and `scripts/audit_port.py` rejects descriptor-less injectors when the
+  target name has multiple overloads.
+
+### Compatibility
+
+- Local `./gradlew build` (compile, unit tests, packaging) and `audit_port.py --strict` with
+  the real 26.4 Minecraft jar and real TaCZ `1.2.0+fabric.26.4.R2` jar report 0 errors.
+  Dedicated-server launch with the real TaCZ jar reaches `Done!` without mixin/injection
+  errors. Full in-world gameplay validation is **not** recorded yet.
 
 ## 2.14.2+fabric.26.3.Beta-1-hotfix4 - Unreleased
 

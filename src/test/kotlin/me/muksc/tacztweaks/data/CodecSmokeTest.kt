@@ -48,7 +48,7 @@ class CodecSmokeTest {
         assertFalse(ValueRange.CODEC.parse(JsonOps.INSTANCE, reversed).result().isPresent)
     }
 
-    private fun <T> assertFixtureDecodes(resourcePath: String, codec: Codec<T>) {
+    private fun <T : Any> assertFixtureDecodes(resourcePath: String, codec: Codec<T>) {
         val decoded = codec.parse(JsonOps.INSTANCE, JsonParser.parseString(readFixture(resourcePath)))
         assertTrue(decoded.result().isPresent)
     }

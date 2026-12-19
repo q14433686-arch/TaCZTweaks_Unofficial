@@ -11,7 +11,7 @@ abstract class SyncableCodecConfig<S : SyncableCodecConfig<S>> : CodecConfig<S>(
     override val syncableEntries: List<SyncableConfigEntry<*>>
         get() = _syncableEntries
 
-    override fun <T> registerSyncable(
+    override fun <T : Any> registerSyncable(
         fieldName: String,
         default: T,
         codec: Codec<T>,

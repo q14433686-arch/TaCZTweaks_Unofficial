@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Static audit for the Fabric 26.3 TaCZ Tweaks port.
+"""Static audit for the Fabric 26.4 TaCZ Tweaks port.
 
 The script deliberately uses only the Python standard library so it can run before
 Gradle in CI.  It catches the easy-to-miss failures that compilation alone does not:
@@ -38,7 +38,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE_ROOT = ROOT / "src/main"
 MIXIN_ROOT = SOURCE_ROOT / "java/me/muksc/tacztweaks/mixin"
 MIXIN_JSON = SOURCE_ROOT / "resources/tacztweaks.mixins.json"
-TA_CZ_JAR = ROOT / "libs/TACZ-Refabricated-26.3-1.2.0+fabric.26.3.R2-hotfix.jar"
+TA_CZ_JAR = ROOT / "libs/TACZ-Refabricated-26.4-1.2.0+fabric.26.4.R2.jar"
 CONFIG = SOURCE_ROOT / "kotlin/me/muksc/tacztweaks/config/Config.kt"
 
 # Any intentionally persisted but dormant legacy fields must be justified here. The
@@ -798,7 +798,7 @@ def audit_firstaid_shader_overrides() -> list[str]:
     for name, required_block in expected.items():
         path = shader_dir / name
         if not path.is_file():
-            errors.append(f"missing First Aid 26.3 shader compatibility override: {name}")
+            errors.append(f"missing First Aid shader compatibility override: {name}")
             continue
         text = path.read_text(encoding="utf-8")
         if "dynamictransforms.glsl" in text or "DynamicTransforms" in text:
@@ -841,13 +841,14 @@ def audit_versions(config: dict) -> list[str]:
     if not mod_version:
         errors.append("gradle.properties is missing mod_version")
         return errors
+    mc_version = properties.get("minecraft_version", "")
     version_pattern = (
-        r"\d+\.\d+\.\d+\+fabric\.26\.3\."
+        rf"\d+\.\d+\.\d+\+fabric\.{re.escape(mc_version)}\."
         r"(?:R\d+(?:-[0-9A-Za-z]+)*"
         r"|Beta-\d+(?:-[0-9A-Za-z]+)*)"
     )
     if not re.fullmatch(version_pattern, mod_version):
-        errors.append(f"mod_version has an unexpected 26.3 format: {mod_version}")
+        errors.append(f"mod_version has an unexpected {mc_version} format: {mod_version}")
 
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     documented = {
@@ -868,8 +869,8 @@ def audit_release_guards() -> list[str]:
     errors: list[str] = []
     metadata = json.loads((SOURCE_ROOT / "resources/fabric.mod.json").read_text(encoding="utf-8"))
     dependencies = metadata.get("depends", {})
-    if dependencies.get("tacz") != "=1.2.0+fabric.26.3.R2-hotfix":
-        errors.append("fabric.mod.json must require the exact TaCZ 1.2.0 R1 hook surface")
+    if dependencies.get("tacz") != "=1.2.0+fabric.26.4.R2":
+        errors.append("fabric.mod.json must require the exact TaCZ 1.2.0 26.4 R2 hook surface")
     if metadata.get("suggests", {}).get("firstaid") != ">=1.3.0 <1.4.0":
         errors.append("First Aid shader override is not constrained to the verified 1.3.x range")
     firstaid_breaks = set(metadata.get("breaks", {}).get("firstaid", []))
@@ -877,9 +878,9 @@ def audit_release_guards() -> list[str]:
         errors.append("unsupported First Aid versions are not blocked from shader override")
 
     wrapper = (ROOT / "gradle/wrapper/gradle-wrapper.properties").read_text(encoding="utf-8")
-    expected_gradle_sum = "bafc141b619ad6350fd975fc903156dd5c151998cc8b058e8c1044ab5f7b031f"
+    expected_gradle_sum = "971fcd7150ca4ba04852c0b2ca0d2d0ab9468e14b03473eab19528809914c76b"
     if f"distributionSha256Sum={expected_gradle_sum}" not in wrapper:
-        errors.append("Gradle 9.5.1 distribution checksum is missing or incorrect")
+        errors.append("Gradle 9.9.2 distribution checksum is missing or incorrect")
 
     required_support_files = {
         ".github/ISSUE_TEMPLATE/bug_report.yml",

@@ -3,7 +3,6 @@ package me.muksc.tacztweaks.client;
 import me.muksc.tacztweaks.TaCZTweaks;
 import me.muksc.tacztweaks.config.Config;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.BlockHitResult;
@@ -32,13 +31,14 @@ public final class CrawlPitchController {
             return;
         }
 
-        float upper = Mth.clamp(Config.Crawl.INSTANCE.pitchUpperLimit(), 0.0F, 90.0F);
-        float lower = Mth.clamp(getPitchLowerLimit(player), -90.0F, 0.0F);
+        // 26.4 removed Mth.clamp; Java 21+ Math.clamp has identical float/double overloads.
+        float upper = Math.clamp(Config.Crawl.INSTANCE.pitchUpperLimit(), 0.0F, 90.0F);
+        float lower = Math.clamp(getPitchLowerLimit(player), -90.0F, 0.0F);
         updateState(true, player, upper, lower);
 
         // Minecraft X rotation is positive down; the config uses positive-up pitch.
         float pitch = -player.getXRot();
-        float clampedPitch = Mth.clamp(pitch, lower, upper);
+        float clampedPitch = Math.clamp(pitch, lower, upper);
         if (Math.abs(clampedPitch - pitch) <= 1.0E-4F) return;
 
         player.setXRot(-clampedPitch);
@@ -93,7 +93,7 @@ public final class CrawlPitchController {
 
         double distance = result.getLocation().distanceTo(player.getEyePosition());
         if (distance >= 1.0) return lower;
-        return (float) (lower * Mth.clamp(distance, 0.0, 1.0));
+        return (float) (lower * Math.clamp(distance, 0.0, 1.0));
     }
 
     public static void reset() {

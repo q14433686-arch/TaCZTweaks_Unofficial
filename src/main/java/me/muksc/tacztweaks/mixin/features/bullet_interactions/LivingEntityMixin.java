@@ -23,15 +23,19 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import kotlin.jvm.functions.Function1;
 
+import java.util.Optional;
+
 /**
- * Applies data-driven shield rules through 26.2's {@link BlocksAttacks} component.
+ * Applies data-driven shield rules through 26.2+'s {@link BlocksAttacks} component.
  *
  * <p>Older Minecraft versions implemented shields in {@code Player#hurtCurrentlyUsedShield}
  * and {@code disableShield}. Both methods disappeared in 26.2. The exact replacement path is
  * {@code LivingEntity.applyItemBlocking}: resolve blocked damage, damage the blocking item,
  * then return the blocked amount to {@code hurtServer}. Hooking those two component calls
  * preserves vanilla angle/bypass checks while allowing the datapack to replace damage,
- * durability and cooldown values.</p>
+ * durability and cooldown values. In 26.4 both the method and the component call return
+ * {@code Optional<Float>} (empty when the attack is not blocked); the wraps below preserve
+ * that wrapper instead of collapsing it to a primitive.</p>
  *
  * <h2>Variant {@code hurtBlockingItem} call sites</h2>
  * Vanilla 26.2 calls {@code BlocksAttacks#hurtBlockingItem(Level, ItemStack, LivingEntity,
@@ -77,7 +81,7 @@ public abstract class LivingEntityMixin {
         ServerLevel level,
         DamageSource source,
         float amount,
-        CallbackInfoReturnable<Float> cir
+        CallbackInfoReturnable<Optional<Float>> cir
     ) {
         tacztweaks$shieldDurability = null;
         tacztweaks$shieldDisableTicks = 0;
@@ -88,30 +92,31 @@ public abstract class LivingEntityMixin {
         method = "applyItemBlocking",
         at = @At(
             value = "INVOKE",
-            target = "Lnet/minecraft/world/item/component/BlocksAttacks;resolveBlockedDamage(Lnet/minecraft/world/damagesource/DamageSource;FD)F"
+            target = "Lnet/minecraft/world/item/component/BlocksAttacks;resolveBlockedDamage(Lnet/minecraft/world/damagesource/DamageSource;FD)Ljava/util/Optional;"
         )
     )
-    private float tacztweaks$applyItemBlocking$customDamage(
+    private Optional<Float> tacztweaks$applyItemBlocking$customDamage(
         BlocksAttacks attacks,
         DamageSource source,
         float amount,
         double angle,
-        Operation<Float> original
+        Operation<Optional<Float>> original
     ) {
-        float vanillaBlocked = original.call(attacks, source, amount, angle);
-        if (vanillaBlocked <= 0.0F || !source.is(ModDamageTypes.BULLETS_TAG)) return vanillaBlocked;
-        if (!(source.getDirectEntity() instanceof EntityKineticBullet bullet)) return vanillaBlocked;
+        Optional<Float> vanillaResult = original.call(attacks, source, amount, angle);
+        float vanillaBlocked = vanillaResult.orElse(0.0F);
+        if (vanillaBlocked <= 0.0F || !source.is(ModDamageTypes.BULLETS_TAG)) return vanillaResult;
+        if (!(source.getDirectEntity() instanceof EntityKineticBullet bullet)) return vanillaResult;
 
         LivingEntity self = (LivingEntity) (Object) this;
         ItemStack shield = self.getItemBlockingWith();
-        if (shield == null || shield.isEmpty()) return vanillaBlocked;
+        if (shield == null || shield.isEmpty()) return vanillaResult;
 
         BulletInteractionManager.ShieldInteractionResult result =
             BulletInteractionManager.INSTANCE.handleShieldInteraction(bullet, bullet.position(), shield, amount);
-        if (result == null) return vanillaBlocked;
+        if (result == null) return vanillaResult;
         tacztweaks$shieldDurability = result.getDurabilityDamage();
         tacztweaks$shieldDisableTicks = Math.max(0, result.getDisableDuration());
-        return Math.clamp(result.getBlockedDamage(), 0.0F, amount);
+        return Optional.of(Math.clamp(result.getBlockedDamage(), 0.0F, amount));
     }
 
     /**
@@ -213,7 +218,7 @@ public abstract class LivingEntityMixin {
         ServerLevel level,
         DamageSource source,
         float amount,
-        CallbackInfoReturnable<Float> cir
+        CallbackInfoReturnable<Optional<Float>> cir
     ) {
         if (tacztweaks$shieldDurability != null && !tacztweaks$shieldDurabilityApplied
             && !tacztweaks$warnedMissingDurabilityHook) {

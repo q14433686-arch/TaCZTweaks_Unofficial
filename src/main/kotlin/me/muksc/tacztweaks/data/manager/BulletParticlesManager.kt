@@ -1,16 +1,22 @@
 package me.muksc.tacztweaks.data.manager
 
 import com.mojang.brigadier.StringReader
+import com.mojang.serialization.Codec
+import com.mojang.serialization.DynamicOps
 import com.tacz.guns.entity.EntityKineticBullet
 import me.muksc.tacztweaks.anyOrEmpty
 import me.muksc.tacztweaks.config.Config
 import me.muksc.tacztweaks.data.BulletParticles
 import me.muksc.tacztweaks.mixininterface.features.EntityKineticBulletExtension
 import me.muksc.tacztweaks.thenPrioritizeBy
-import net.minecraft.commands.arguments.ParticleArgument
 import net.minecraft.core.particles.ParticleOptions
+import net.minecraft.core.particles.ParticleType
 import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.nbt.NbtOps
+import net.minecraft.nbt.Tag
+import net.minecraft.nbt.TagParser
 import net.minecraft.resources.Identifier
+import net.minecraft.resources.RegistryOps
 import net.minecraft.server.MinecraftServer
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.entity.Entity
@@ -115,13 +121,14 @@ object BulletParticlesManager : BaseDataManager<BulletParticles>(
         // Only %s is a supported context token. String.format accepted arbitrary format
         // directives and could throw outside the parser's exception boundary.
         val particleString = if (context != null) particle.replace("%s", context) else particle
-        val reader = StringReader(particleString)
         val particleOptions: ParticleOptions = try {
-            ParticleArgument.readParticle(reader, entity.registryAccess())
+            parseParticle(particleString, entity)
         } catch (e: Exception) {
             // 26.2 把粒子参数改成了 SNBT/codec 格式（如 minecraft:block{block_state:"..."}），
             // 旧语法或第三方包的错误语法在这里解析失败。粒子只是视觉效果，解析失败
             // 绝不能拖垮实体 tick —— 记日志并跳过即可。
+            // 26.4 移除了 ParticleArgument.readParticle(reader, registries)，改为按
+            // 注册表里 ParticleType.codec() 解析同一个 "<id>{SNBT}" 语法（仍兼容无参数写法）。
             logger.error("Failed to parse bullet particle '{}': {}", particleString, e.message)
             return
         }
@@ -166,6 +173,27 @@ object BulletParticlesManager : BaseDataManager<BulletParticles>(
 
     private fun BulletParticles.Particle.Coordinates.hasFiniteComponents(): Boolean =
         x.isFinite() && y.isFinite() && z.isFinite()
+
+    private fun parseParticle(particleString: String, entity: EntityKineticBullet): ParticleOptions {
+        val reader = StringReader(particleString)
+        val id = Identifier.read(reader)
+        val type = BuiltInRegistries.PARTICLE_TYPE.getValue(id)
+            ?: throw IllegalArgumentException("Unknown particle type: $id")
+        val ops = NbtOps.INSTANCE
+        val tag: Tag = if (reader.canRead() && reader.peek() == '{') {
+            TagParser.create(ops).parseAsArgument(reader)
+        } else {
+            ops.emptyMap()
+        }
+        return parseParticleOptions(type, RegistryOps.create(ops, entity.registryAccess()), tag)
+    }
+
+    @Suppress("UNCHECKED_CAST")
+    private fun parseParticleOptions(type: ParticleType<*>, ops: RegistryOps<Tag>, tag: Tag): ParticleOptions {
+        val codec = type.codec().codec() as Codec<ParticleOptions>
+        return codec.parse(ops as DynamicOps<Tag>, tag)
+            .getOrThrow { message -> IllegalArgumentException(message) }
+    }
 
     private fun Vec3.hasFiniteComponents(): Boolean =
         x.isFinite() && y.isFinite() && z.isFinite()

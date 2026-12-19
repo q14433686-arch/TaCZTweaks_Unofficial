@@ -48,7 +48,8 @@ public abstract class AvatarRendererMixin {
         @Local(ordinal = 2) float swimAmount
     ) {
         if (!Config.Crawl.INSTANCE.visualTweak()) return;
-        float progress = Mth.clamp(swimAmount, 0.0F, 1.0F);
+        // 26.4 removed Mth.clamp; Java 21+ Math.clamp has identical float/double overloads.
+        float progress = Math.clamp(swimAmount, 0.0F, 1.0F);
         float y = args.get(1);
         float z = args.get(2);
         args.set(1, Mth.lerp(progress, 0.0F, y - 0.4F));

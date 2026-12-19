@@ -8,12 +8,12 @@ import com.mojang.serialization.MapCodec
  * Dispatch helper for the `"type": "..."` discriminator field used by all data-driven
  * bullet interaction / sound / particle files.
  */
-interface DispatchCodec<T> {
+interface DispatchCodec<T : Any> {
     val key: String
     val codecProvider: () -> Codec<out T>
 
     companion object {
-        fun <T : DispatchCodec<*>> getCodec(valueOf: (String) -> T): Codec<T> = Codec.STRING.comapFlatMap({
+        fun <T> getCodec(valueOf: (String) -> T): Codec<T> where T : DispatchCodec<*>, T : Any = Codec.STRING.comapFlatMap({
             try {
                 DataResult.success(valueOf(it))
             } catch (e: IllegalArgumentException) {
@@ -29,5 +29,5 @@ interface DispatchCodec<T> {
  * call shape (`dispatch(keyOf) { it.codecProvider() }`) by bridging through
  * [MapCodec.assumeMapUnsafe].
  */
-fun <E, K> Codec<K>.dispatchBy(getKey: (E) -> K, getCodec: (K) -> Codec<out E>): Codec<E> =
+fun <E : Any, K : Any> Codec<K>.dispatchBy(getKey: (E) -> K, getCodec: (K) -> Codec<out E>): Codec<E> =
     dispatch(getKey) { key -> MapCodec.assumeMapUnsafe(getCodec(key)) }
