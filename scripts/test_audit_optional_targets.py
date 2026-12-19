@@ -139,7 +139,10 @@ def _run_checks():
         "(src/main/java/me/muksc/tacztweaks/mixin/features/bullet_interactions/LivingEntityMixin.java)"
         " [remap=false: optional call-site variant]"
     )
-    if expected_warn not in warnings:
+    # Windows emits backslash separators in the source path; normalise before comparing
+    # so this assertion is meaningful on both platforms instead of CI-only.
+    normalised_warnings = [w.replace(chr(92), '/') for w in warnings]
+    if expected_warn not in normalised_warnings:
         ok = False
         failures.append("FAIL: expected the 6-arg optional target warning, not found in warnings")
     BA_SLASH = "net/minecraft/world/item/component/BlocksAttacks"

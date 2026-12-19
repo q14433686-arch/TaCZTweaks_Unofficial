@@ -4,6 +4,44 @@ All notable changes to the **`26.2(main)` Fabric 26.2** line are tracked here. O
 branches keep their own changelogs. Release entries should be user-facing and concise; keep
 detailed process notes in `docs/maintenance/` or the handoff/audit documents.
 
+## 2.14.2+fabric.26.2.Beta-1-hotfix3 - Unreleased
+
+### Changed
+
+- `InaccuracyTypeMixin` / `CameraSetupEventMixin` / `EntityBulletRendererMixin`: 1.2.0 added
+  overloads of `getInaccuracyType` and `initialCameraRecoil` (and 26.x exposes both the typed and
+  the wildcard `shouldRender`), so injectors that named the method without a descriptor failed to
+  apply at class load (`0/1 succeeded`) once the game actually started. Each injector now carries
+  the exact method descriptor; `scripts/audit_port.py` also flags descriptor-less injectors whose
+  target name has more than one overload.
+- Retargeted the line at TaCZ Refabricated **1.2.0** (`1.2.0+fabric.26.2.R1`). Upstream moved
+  its core version from `1.1.8` to `1.2.0` on every Minecraft line, so the previous
+  `=1.1.8+fabric.26.2.R2` declaration and the runtime gate both refused to load.
+  `fabric.mod.json`, `TaCZTweaks.java`, `RESOURCE_IMPORT_MANIFEST.tsv`, the audit pins and the
+  release-consistency pins were updated together.
+- The minimum revision dropped from R2 to **R1**: that floor belonged to the 1.1.8 line, whose
+  R1 predated the APIs this mod needs. 1.2.0 ships as R1 and has no R2 yet.
+- `SoundPlayManagerMixin`: 1.2.0 passes `SoundData` into `playClientSound` and reads
+  `GunDisplayInstance#getSoundData`, so the suppress / force-default / broadcast hooks use the
+  `SoundData` descriptors; broadcast packets still carry the concrete sound id.
+- `RPMModifierMixin` / `RPMModifierDiagramMixin`: the RPM diagram body was split, so the raw
+  and cached samples are hooked in `getDisplayRpm(...)`.
+- `GunSoundInstanceMixin`: 1.2.0 constructs gun sounds through the ten-argument constructor,
+  which the nine-argument hooks never saw; the mono flag is now stored on both paths. This
+  line still uses Minecraft 26.2, where the `SoundInstance` hook is named `resolve` (26.3
+  renamed it to `getOrResolve`) -- do not copy that rename here.
+
+### Removed
+
+- `RecoilModifierDiagramMixin`: the recoil diagram now samples the cache whose `initCache`
+  baseline already carries the configured recoil modifier, so the hook would double-apply it.
+
+### Compatibility
+
+- Verified locally against the real 1.2.0 jar: `./gradlew build` and
+  `audit_port.py --strict` with the real 26.2 Minecraft jar. Client / integrated-server /
+  dedicated-server gameplay validation is **not** recorded yet.
+
 ## 2.14.2+fabric.26.2.Beta-1-hotfix2 - Unreleased
 
 ### Fixed
@@ -67,7 +105,7 @@ detailed process notes in `docs/maintenance/` or the handoff/audit documents.
   call-site variants (vanilla 5-argument and the extra-`fixedDamage` variant used by patched
   builds), each handler passes exactly its own call site's argument count, and a future
   unknown variant degrades to a one-time logged warning instead of a hard failure.
-- TaCZ `1.1.8+fabric.26.2.R2-hotfix` is accepted alongside the pinned R2 build; the previous
+- TaCZ `1.2.0+fabric.26.2.R1-hotfix` is accepted alongside the pinned R2 build; the previous
   startup guard no longer rejects the official hotfix release.
 - Release metadata now includes homepage, source and issue links, plus a separate maintainer
   contributor entry.
@@ -80,7 +118,7 @@ detailed process notes in `docs/maintenance/` or the handoff/audit documents.
 - Fabric Loader: `>=0.19.3 <0.20.0`
 - Fabric API: `>=0.155.2+26.2 <0.157.0`
 - Java: `>=25`
-- TaCZ Refabricated Unofficial: `1.1.8+fabric.26.2.R2` and later `R<n>` builds in the same
+- TaCZ Refabricated Unofficial: `1.2.0+fabric.26.2.R1` and later `R<n>` builds in the same
   release family
 - Fabric Language Kotlin: `>=1.13.13 <1.14.0`
 - YetAnotherConfigLib: exactly `3.9.6+26.2-fabric`
