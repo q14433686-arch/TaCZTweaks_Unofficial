@@ -6,7 +6,7 @@
 ## 1. 事实来源顺序
 
 1. 当前源码调用链与 26.1.2 class descriptor；
-2. `libs/TACZ-Refabricated-26.1.2-1.1.8+fabric.26.1.2.R2.jar`；
+2. `libs/TACZ-Refabricated-26.1.2-1.2.0+fabric.26.1.2.R1.jar`；
 3. 目标仓库 `q14433686-arch/TaCZ_Refabricated_Unofficial` 的 `26.1.2` 当前源码/文档；
 4. 原版 MUKSC/TaCZTweaks v2.14.2；
 5. 注释和历史移植笔记只作线索，不能单独作为结论。

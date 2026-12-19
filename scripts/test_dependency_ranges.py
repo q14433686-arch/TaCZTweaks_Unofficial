@@ -131,7 +131,7 @@ def test_range_operators() -> None:
     # while still admitting everything published so far (hence: a preventive fix here).
     assert not _range_matches("0.157.0+26.1.2", OLD_CAPPED_RANGE)
     assert _range_matches("0.155.3+26.1.2", OLD_CAPPED_RANGE)
-    assert _range_matches("1.1.8+fabric.26.1.2.R2", "=1.1.8+fabric.26.1.2.R2")
+    assert _range_matches("1.2.0+fabric.26.1.2.R1", "=1.2.0+fabric.26.1.2.R1")
     assert _range_matches("9.9.9", "*")
 
 

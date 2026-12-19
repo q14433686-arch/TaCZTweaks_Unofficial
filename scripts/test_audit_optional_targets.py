@@ -257,15 +257,29 @@ def plan_stubs(vanilla_only: bool) -> dict[str, dict]:
     runs against the real TaCZ jar); otherwise every validated target is stubbed.
     """
     stubs: dict[str, dict] = {}
+    # A descriptor-less injector is stubbed with a placeholder ()V shape. When a real
+    # descriptor for the same name shows up later, drop the placeholder so the synthetic
+    # class does not invent an overload the simulated real class does not have (the audit
+    # flags descriptor-less injectors whose target name has more than one overload).
+    placeholder_methods: set[tuple[str, str]] = set()
 
     def stub_for(fqcn: str) -> dict:
         return stubs.setdefault(fqcn, {"methods": {}, "fields": set()})
 
     def declare_method(fqcn: str, name: str, descriptor: str) -> dict:
         methods = stub_for(fqcn)["methods"]
-        return methods.setdefault(
+        carried_refs: set = set()
+        if descriptor != "()V" and (fqcn, name) in placeholder_methods:
+            dropped = methods.pop((name, "()V"), None)
+            if dropped:
+                # Refs recorded for the placeholder still describe this method: a
+                # descriptor-less injector matches every overload of the name.
+                carried_refs.update(dropped["refs"])
+        spec = methods.setdefault(
             (name, descriptor), {"refs": set(), "client_only": False}
         )
+        spec["refs"].update(carried_refs)
+        return spec
 
     # The simulated vanilla build carries BlocksAttacks with the 5-parameter
     # shape only; the 6-parameter shape must stay absent (it arrives solely via
@@ -288,9 +302,18 @@ def plan_stubs(vanilla_only: bool) -> dict[str, dict]:
             continue
         constants = audit._string_constants(text)
         for name, descriptor in audit.injection_method_targets(text):
+            if descriptor is None:
+                placeholder_methods.add((target, name))
             declare_method(target, name, descriptor or "()V")
         # Ensure the class exists even for accessor-only mixins.
         stub_for(target)
+        # Accessor members are bound at class load, so a stub jar must declare them too;
+        # otherwise the accessor-existence check reports every one of them as missing.
+        for kind, member in sorted(audit.accessor_targets(text)):
+            if kind == "invoker":
+                declare_method(target, member, "()V")
+            else:
+                stub_for(target)["fields"].add((member, "Ljava/lang/Object;"))
         for annotation in re.finditer(rf"@({audit.INJECTOR_ANNOTATIONS})\s*\(", text):
             body = audit._annotation_body(text, text.index("(", annotation.start()))
             if body is None:
@@ -554,7 +577,7 @@ def self_contained_run(tmp: Path) -> None:
     print("== self-contained run (synthetic TaCZ + Minecraft jars) ==")
     stubs = plan_stubs(vanilla_only=False)
     print(f"planned {len(stubs)} stub classes")
-    tacz_jar = tmp / "TACZ-Refabricated-26.1.2-1.1.8+fabric.26.1.2.R2.jar"
+    tacz_jar = tmp / "TACZ-Refabricated-26.1.2-1.2.0+fabric.26.1.2.R1.jar"
     minecraft_jar = tmp / "fake-minecraft-26.1.2.jar"
     tacz_stubs = {
         name: spec for name, spec in stubs.items()
@@ -565,7 +588,7 @@ def self_contained_run(tmp: Path) -> None:
         if name.startswith("net.minecraft.")
     }
     fabric_mod = json.dumps(
-        {"schemaVersion": 1, "id": "tacz", "version": "1.1.8+fabric.26.1.2.R2"}
+        {"schemaVersion": 1, "id": "tacz", "version": "1.2.0+fabric.26.1.2.R1"}
     ).encode("utf-8")
     write_jar(tacz_jar, tacz_stubs, {"fabric.mod.json": fabric_mod})
     write_jar(minecraft_jar, minecraft_stubs)

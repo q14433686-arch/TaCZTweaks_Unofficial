@@ -39,7 +39,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE_ROOT = ROOT / "src/main"
 MIXIN_ROOT = SOURCE_ROOT / "java/me/muksc/tacztweaks/mixin"
 MIXIN_JSON = SOURCE_ROOT / "resources/tacztweaks.mixins.json"
-TA_CZ_JAR = ROOT / "libs/TACZ-Refabricated-26.1.2-1.1.8+fabric.26.1.2.R2.jar"
+TA_CZ_JAR = ROOT / "libs/TACZ-Refabricated-26.1.2-1.2.0+fabric.26.1.2.R1.jar"
 CONFIG = SOURCE_ROOT / "kotlin/me/muksc/tacztweaks/config/Config.kt"
 
 # Any intentionally persisted but dormant legacy fields must be justified here. The
@@ -55,7 +55,6 @@ CLIENT_ONLY_DIAGRAM_MIXINS = {
     "modifiers.DamageModifierDiagramMixin",
     "modifiers.HeadshotModifierDiagramMixin",
     "modifiers.RPMModifierDiagramMixin",
-    "modifiers.RecoilModifierDiagramMixin",
     "modifiers.InaccuracyModifierDiagramMixin",
 }
 
@@ -461,13 +460,24 @@ def injection_method_targets(text: str) -> set[tuple[str, str | None]]:
         body = _annotation_body(text, text.index("(", annotation.start()))
         if body is None:
             continue
-        assignment = re.search(r"\bmethod\s*=\s*(\{[^}}]*\}|\"[^\"]+\"|\w+)", body, re.S)
+        assignment = re.search(
+            r'\bmethod\s*=\s*(\{[^}]*\}|"[^"]+"(?:\s*\+\s*(?:"[^"]+"|\w+))*|\w+)', body, re.S
+        )
         if assignment is None:
             continue
         value = assignment.group(1)
-        raw_values = re.findall(r'\"([^\"]+)\"', value)
-        if not raw_values and value in constants:
-            raw_values = [constants[value]]
+        if re.search(r"\s\+\s", value):
+            # Constant concatenation such as "<init>" + INIT carries the full descriptor.
+            raw_values = [
+                "".join(
+                    literal or constants.get(identifier, "")
+                    for literal, identifier in re.findall(r'"([^"]+)"|(\w+)', value)
+                )
+            ]
+        else:
+            raw_values = re.findall(r'\"([^\"]+)\"', value)
+            if not raw_values and value in constants:
+                raw_values = [constants[value]]
         for raw in raw_values:
             name = raw.split("(", 1)[0]
             descriptor = "(" + raw.split("(", 1)[1] if "(" in raw else None
@@ -478,6 +488,42 @@ def injection_method_targets(text: str) -> set[tuple[str, str | None]]:
 
 def injection_method_names(text: str) -> set[str]:
     return {name for name, _ in injection_method_targets(text)}
+
+
+def accessor_targets(text: str) -> set[tuple[str, str]]:
+    """Resolve ``@Invoker`` / ``@Accessor`` members to (kind, member-name).
+
+    Mixin binds these names when the accessor mixin is applied, i.e. at class load, so a
+    stale name is a startup crash rather than a build error. Compilation cannot see it either:
+    the annotation processor cannot resolve remap=false TaCZ classes. TaCZ 1.2.0 renamed
+    ``InaccuracyType#isMove`` to ``#movement`` and every other gate stayed green, which is why
+    this check exists.
+    """
+    found: set[tuple[str, str]] = set()
+    # Anchored at line start so Javadoc mentions such as ``{@code @Invoker}`` are ignored.
+    for match in re.finditer(r"^\s*@(Invoker|Accessor)\b", text, re.M):
+        kind = "invoker" if match.group(1) == "Invoker" else "accessor"
+        tail = text[match.end():]
+        explicit = re.match(r"\s*\(\s*\"([^\"]+)\"", tail)
+        declaration = tail.split(";", 1)[0]
+        member = re.search(r"([A-Za-z_$][\w$]*)\s*\(", declaration)
+        if explicit:
+            name = explicit.group(1)
+        elif member:
+            name = member.group(1)
+            if kind == "accessor":
+                for prefix in ("get", "set", "is"):
+                    if name.startswith(prefix) and len(name) > len(prefix):
+                        name = name[len(prefix):]
+                        name = name[0].lower() + name[1:]
+                        break
+        else:
+            field = re.search(r"([A-Za-z_$][\w$]*)\s*$", declaration.strip())
+            if not field:
+                continue
+            name = field.group(1)
+        found.add((kind, name))
+    return found
 
 
 def audit_injection_references(
@@ -630,6 +676,38 @@ def audit_mixins(config: dict, jars: JarIndex, strict: bool) -> tuple[list[str],
         for method in sorted(injection_method_names(text) - info.methods):
             message = f"target method {target}#{method} is absent ({path.relative_to(ROOT)})"
             (errors if strict else warnings).append(message)
+        # A method reference without a descriptor matches every overload of that name.
+        # Mixin then applies the injector to all of them, so one overload lacking the @At
+        # target turns into a class-load crash ("0/1 succeeded") that name-only checks miss.
+        for method_name, method_descriptor in sorted(
+            injection_method_targets(text), key=lambda value: (value[0], value[1] or "")
+        ):
+            if method_descriptor is not None:
+                continue
+            overloads = sorted(
+                descriptor for name, descriptor in info.method_signatures if name == method_name
+            )
+            if len(overloads) < 2:
+                continue
+            message = (
+                f"target method {target}#{method_name} has {len(overloads)} overloads but is injected "
+                f"without a descriptor; add the descriptor so Mixin binds the intended one "
+                f"({path.relative_to(ROOT)})"
+            )
+            (errors if strict else warnings).append(message)
+        # A stub ClassInfo (self-test harness) carries no members at all; only a parsed jar
+        # can answer this question, so skip instead of reporting every accessor as missing.
+        # A stub ClassInfo (self-test harness) carries no members at all; only a parsed jar
+        # can answer this question, so skip instead of reporting every accessor as missing.
+        if info.methods or info.fields:
+            for kind, name in sorted(accessor_targets(text)):
+                present = name in (info.methods if kind == "invoker" else info.fields)
+                if present:
+                    continue
+                errors.append(
+                    f"@{kind} target {target}#{name} is absent ({path.relative_to(ROOT)}); "
+                    f"mixin resolves accessor members at class-load time, so this is a startup crash"
+                )
         for missing_reference in audit_injection_references(text, target, info):
             message = f"{missing_reference} ({path.relative_to(ROOT)})"
             (errors if strict else warnings).append(message)
@@ -798,7 +876,7 @@ def audit_release_guards() -> list[str]:
     errors: list[str] = []
     metadata = json.loads((SOURCE_ROOT / "resources/fabric.mod.json").read_text(encoding="utf-8"))
     dependencies = metadata.get("depends", {})
-    if dependencies.get("tacz") != "=1.1.8+fabric.26.1.2.R2":
+    if dependencies.get("tacz") != "=1.2.0+fabric.26.1.2.R1":
         errors.append("fabric.mod.json must require the exact TaCZ R2 hook surface")
     if metadata.get("suggests", {}).get("firstaid") != ">=1.2.8 <1.3.0":
         errors.append("First Aid compatibility is not constrained to the verified 1.2.8 range")
@@ -1003,8 +1081,8 @@ def find_minecraft_jars(explicit: list[str]) -> list[Path]:
 
 def audit_tacz_artifact(path: Path) -> list[str]:
     """Reject a similarly-shaped jar from another Minecraft branch or TaCZ revision."""
-    expected_name = "TACZ-Refabricated-26.1.2-1.1.8+fabric.26.1.2.R2.jar"
-    expected_version = "1.1.8+fabric.26.1.2.R2"
+    expected_name = "TACZ-Refabricated-26.1.2-1.2.0+fabric.26.1.2.R1.jar"
+    expected_version = "1.2.0+fabric.26.1.2.R1"
     errors: list[str] = []
     if not path.is_file():
         return [f"TaCZ audit artifact is missing: {path}"]
