@@ -21,19 +21,19 @@ import org.spongepowered.asm.mixin.injection.At;
  */
 @Mixin(value = CameraSetupEvent.class, remap = false)
 public abstract class CameraSetupEventMixin {
-    @WrapOperation(method = "initialCameraRecoil", at = @At(value = "INVOKE", target = "Lcom/tacz/guns/resource/pojo/data/gun/GunData;getCrawlRecoilMultiplier()F"))
+    @WrapOperation(method = "initialCameraRecoil(Lnet/minecraft/world/entity/LivingEntity;)V", at = @At(value = "INVOKE", target = "Lcom/tacz/guns/resource/pojo/data/gun/GunData;getCrawlRecoilMultiplier()F"))
     private static float tacztweaks$initialCameraRecoil$setCrawl(GunData instance, Operation<Float> original, @Share("crawl") LocalBooleanRef crawlRef) {
         crawlRef.set(true);
         return original.call(instance);
     }
 
-    @ModifyExpressionValue(method = "initialCameraRecoil", at = @At(value = "INVOKE", target = "Lcom/tacz/guns/api/client/gameplay/IClientPlayerGunOperator;getClientAimingProgress(F)F"))
+    @ModifyExpressionValue(method = "initialCameraRecoil(Lnet/minecraft/world/entity/LivingEntity;)V", at = @At(value = "INVOKE", target = "Lcom/tacz/guns/api/client/gameplay/IClientPlayerGunOperator;getClientAimingProgress(F)F"))
     private static float tacztweaks$initialCameraRecoil$storeAimingProgress(float original, @Share("aimingProgress") LocalFloatRef aimingProgressRef) {
         aimingProgressRef.set(original);
         return original;
     }
 
-    @WrapOperation(method = "initialCameraRecoil", at = @At(value = "INVOKE", target = "Lcom/tacz/guns/resource/pojo/data/gun/GunRecoil;genPitchSplineFunction(F)Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;"))
+    @WrapOperation(method = "initialCameraRecoil(Lnet/minecraft/world/entity/LivingEntity;)V", at = @At(value = "INVOKE", target = "Lcom/tacz/guns/resource/pojo/data/gun/GunRecoil;genPitchSplineFunction(F)Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;"))
     private static PolynomialSplineFunction tacztweaks$initialCameraRecoil$verticalRecoilModifier(
         GunRecoil instance,
         float modifier,
@@ -57,7 +57,7 @@ public abstract class CameraSetupEventMixin {
         }
     }
 
-    @WrapOperation(method = "initialCameraRecoil", at = @At(value = "INVOKE", target = "Lcom/tacz/guns/resource/pojo/data/gun/GunRecoil;genYawSplineFunction(F)Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;"))
+    @WrapOperation(method = "initialCameraRecoil(Lnet/minecraft/world/entity/LivingEntity;)V", at = @At(value = "INVOKE", target = "Lcom/tacz/guns/resource/pojo/data/gun/GunRecoil;genYawSplineFunction(F)Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;"))
     private static PolynomialSplineFunction tacztweaks$initialCameraRecoil$horizontalRecoilModifier(
         GunRecoil instance,
         float modifier,

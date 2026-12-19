@@ -8,6 +8,12 @@ detailed process notes in `docs/maintenance/` or the handoff/audit documents.
 
 ### Changed
 
+- `InaccuracyTypeMixin` / `CameraSetupEventMixin` / `EntityBulletRendererMixin`: 1.2.0 added
+  overloads of `getInaccuracyType` and `initialCameraRecoil` (and 26.x exposes both the typed and
+  the wildcard `shouldRender`), so injectors that named the method without a descriptor failed to
+  apply at class load (`0/1 succeeded`) once the game actually started. Each injector now carries
+  the exact method descriptor; `scripts/audit_port.py` also flags descriptor-less injectors whose
+  target name has more than one overload.
 - Retargeted the line at TaCZ Refabricated **1.2.0** (`1.2.0+fabric.26.2.R1`). Upstream moved
   its core version from `1.1.8` to `1.2.0` on every Minecraft line, so the previous
   `=1.1.8+fabric.26.2.R2` declaration and the runtime gate both refused to load.
