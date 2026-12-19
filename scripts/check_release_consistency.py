@@ -298,7 +298,7 @@ def check_metadata() -> tuple[dict[str, str], dict]:
     expected_depends = {
         "minecraft": f"={props['minecraft_version']}",
         "java": ">=21",
-        "tacz": "=1.1.8+fabric.1.21.11.R2",
+        "tacz": "=1.2.0+fabric.1.21.11.R2",
     }
     for key, value in expected_depends.items():
         if meta["depends"].get(key) != value:
@@ -328,9 +328,9 @@ def check_runtime_version_gate(meta: dict) -> None:
     packaging untouched, and then hard-crashes every user at startup.
 
     That is exactly what happened on the 26.3 line on 2026-09-22: the branch still gated on
-    "1.1.8+fabric.26.2.R2" and threw
+    "1.2.0+fabric.26.2.R1" and threw
 
-        TaCZ Tweaks requires TaCZ 1.1.8+fabric.26.2.R2 or a later R<n> build for
+        TaCZ Tweaks requires TaCZ 1.2.0+fabric.26.2.R1 or a later R<n> build for
         Minecraft 26.2, found 1.1.8+fabric.26.3.R1
 
     So: parse the constants out of the Java source and require that the version we declare

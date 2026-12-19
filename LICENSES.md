@@ -36,7 +36,7 @@ compatibility mods in the published jar.
 
 | Path | Upstream | Version | License | Build use | In this mod jar? |
 |---|---|---:|---|---|---|
-| `libs/TACZ-Refabricated-1.21.11-1.1.8+fabric.1.21.11.R2.jar` | `q14433686-arch/TaCZ_Refabricated_Unofficial` | `1.1.8+fabric.1.21.11.R2` | `GPL3 / CC BY-NC-ND 4.0` as declared by its `fabric.mod.json` | `modCompileOnly`, `testRuntimeOnly` target API/mixin surface | No |
+| `libs/TACZ-Refabricated-1.21.11-1.2.0+fabric.1.21.11.R2.jar` | `q14433686-arch/TaCZ_Refabricated_Unofficial` | `1.2.0+fabric.1.21.11.R2` | `GPL3 / CC BY-NC-ND 4.0` as declared by its `fabric.mod.json` | `modCompileOnly`, `testRuntimeOnly` target API/mixin surface | No |
 | `libs/yacl-fabric.jar` | `isXander/YetAnotherConfigLib` | `3.8.2+1.21.11-fabric` | `LGPL-3.0-or-later` | `modImplementation` runtime dependency expected to be installed separately | No |
 
 These jars make this checkout buildable and testable against the exact 1.21.11 targets used

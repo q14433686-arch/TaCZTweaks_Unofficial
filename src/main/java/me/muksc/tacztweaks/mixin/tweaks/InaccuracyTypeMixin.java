@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.At;
  */
 @Mixin(value = InaccuracyType.class, remap = false)
 public abstract class InaccuracyTypeMixin {
-    @WrapOperation(method = "getInaccuracyType", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;getPose()Lnet/minecraft/world/entity/Pose;", ordinal = 1, remap = true))
+    @WrapOperation(method = "getInaccuracyType(Lnet/minecraft/world/entity/LivingEntity;Ljava/util/function/DoubleSupplier;)Lcom/tacz/guns/resource/pojo/data/gun/InaccuracyType;", remap = true, at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;getPose()Lnet/minecraft/world/entity/Pose;", ordinal = 1, remap = true))
     private static Pose tacztweaks$getInaccuracyType$betterGunTilt(LivingEntity instance, Operation<Pose> original) {
         Pose pose = original.call(instance);
         if (!Config.Tweaks.INSTANCE.betterGunTilt()) return pose;

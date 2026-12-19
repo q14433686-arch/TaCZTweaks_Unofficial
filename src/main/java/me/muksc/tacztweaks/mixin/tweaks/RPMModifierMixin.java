@@ -12,13 +12,13 @@ import org.spongepowered.asm.mixin.injection.At;
  */
 @Mixin(value = RpmModifier.class, remap = false)
 public abstract class RPMModifierMixin {
-    @ModifyExpressionValue(method = "getPropertyDiagramsData", at = @At(value = "INVOKE", target = "Lcom/tacz/guns/resource/pojo/data/gun/GunData;getRoundsPerMinute(Lcom/tacz/guns/api/item/gun/FireMode;)I"))
-    private int tacztweaks$getPropertyDiagramsData$rps$original(int original) {
+    @ModifyExpressionValue(method = "getDisplayRpm", at = @At(value = "INVOKE", target = "Lcom/tacz/guns/resource/pojo/data/gun/GunData;getRoundsPerMinute(Lcom/tacz/guns/api/item/gun/FireMode;)I"))
+    private static int tacztweaks$getDisplayRpm$rps$original(int original) {
         return Config.Tweaks.INSTANCE.rps() ? original / 60 : original;
     }
 
-    @ModifyExpressionValue(method = "getPropertyDiagramsData", at = @At(value = "INVOKE", target = "Lcom/tacz/guns/resource/modifier/AttachmentCacheProperty;getCache(Ljava/lang/String;)Ljava/lang/Object;"))
-    private Object tacztweaks$getPropertyDiagramsData$rps$modified(Object original) {
+    @ModifyExpressionValue(method = "getDisplayRpm", at = @At(value = "INVOKE", target = "Lcom/tacz/guns/resource/modifier/AttachmentCacheProperty;getCache(Ljava/lang/String;)Ljava/lang/Object;"))
+    private static Object tacztweaks$getDisplayRpm$rps$modified(Object original) {
         if (!Config.Tweaks.INSTANCE.rps()) return original;
         if (original instanceof Integer i) return i / 60;
         return original;

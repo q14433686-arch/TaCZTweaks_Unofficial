@@ -37,9 +37,9 @@ against fixed Fabric 1.21.11 targets. Their source URLs, versions, checksums and
 inclusion status are pinned in [`RESOURCE_IMPORT_MANIFEST.tsv`](RESOURCE_IMPORT_MANIFEST.tsv).
 They are **not** nested into this project's published jar.
 
-### TaCZ Refabricated Unofficial 1.1.8+fabric.1.21.11.R2
+### TaCZ Refabricated Unofficial 1.2.0+fabric.1.21.11.R2
 
-- File: `libs/TACZ-Refabricated-1.21.11-1.1.8+fabric.1.21.11.R2.jar`
+- File: `libs/TACZ-Refabricated-1.21.11-1.2.0+fabric.1.21.11.R2.jar`
 - Project: <https://github.com/q14433686-arch/TaCZ_Refabricated_Unofficial>
 - Release: <https://github.com/q14433686-arch/TaCZ_Refabricated_Unofficial/releases/tag/1.21.11_R2>
 - License declared by its `fabric.mod.json`: `GPL3 / CC BY-NC-ND 4.0`

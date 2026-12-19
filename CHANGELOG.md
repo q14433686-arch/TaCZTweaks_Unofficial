@@ -1,5 +1,36 @@
 # Changelog
 
+本文件跟随 **1.21.11** 分支。其它 Minecraft 线各有自己的 CHANGELOG。
+
+## 2.14.2+fabric.1.21.11.Beta-1-hotfix4 - Unreleased
+
+### Changed
+
+- `InaccuracyTypeMixin` / `CameraSetupEventMixin` / `RefitKeyMixin`：1.2.0 的
+  `getInaccuracyType`、`initialCameraRecoil`、`onRefitPress` 都有重载，未写描述符的注入会在
+  类加载时失败（`0/1 succeeded`）；现补上精确描述符并显式 `remap = true` 生成 refmap 映射。
+  `scripts/audit_port.py` 新增对「无描述符且目标方法名有多个重载」注入点的检查。
+- 适配 TaCZ Refabricated **1.2.0**（`1.2.0+fabric.1.21.11.R2`）。上游把 Core 版本从 `1.1.8`
+  升到 `1.2.0`，导致 `depends.tacz` 精确 pin 与运行时闸门同时失效。
+- 最低修订 **R2 → R1**：R2 属于 1.1.8 线（其 R1 早于本模组所需 API），1.2.0 线以 R1 首发。
+- `SoundPlayManagerMixin`：1.2.0 改用 `SoundData`（id + 逐条 volume/pitch 覆盖）播放音效，
+  suppress / force-default / broadcast 三类注入全部换到 `SoundData` 描述符；
+  `playCompositeAnimationContainerSound` 的十参重载同样改为 `SoundData`。
+- `RPMModifierMixin`：RPM 图表采样被拆进 `getDisplayRpm(...)`，注入点跟随。
+- `GunSoundInstanceMixin`：补十参构造器（1.2.0 由它创建音效实例），否则 mono 标记恒为 false，
+  单声道转换会静默失效。本线 MC 1.21.11 的钩子名仍是 `resolve`。
+- `InaccuracyTypeAccessor`：1.2.0 把 `isMove(LivingEntity)` 换成
+  `movement(LivingEntity)`，`@Invoker("isMove")` 会在加载期崩；改为 invoke `movement`
+  并在调用点套用原有的 0.05 阈值。
+
+- `IMeleeWeaponMixin`：R2 给 `IMeleeWeapon#performAttack` 增加了 `int combo` 段序号
+  （`CombatData#getAttackInfo(MeleeAction, int)`），注入 handler 补上该参数并按段取攻击数据。
+
+### Removed
+
+- `RecoilModifierDiagramMixin`：后坐力图表改为直接读缓存基线，重复挂载会二次应用修饰器。
+
+
 All notable changes to this unofficial Fabric 1.21.11 port are tracked here. Release entries
 should be user-facing and concise; keep detailed process notes in `docs/maintenance/` or
 `PORTING_NOTES.md`.
@@ -145,7 +176,7 @@ lower-bound-only, with the same gates that reject the old shapes.
 - Fabric Loader: `>=0.19.3` (no upper cap, so the 2026-10-15 `0.20.0` release is accepted)
 - Fabric API: `>=0.141.6+1.21.11` (no upper cap)
 - Java: `>=21`
-- TaCZ Refabricated Unofficial runtime gate: `1.1.8+fabric.1.21.11.R<n>` with `n >= 2`
+- TaCZ Refabricated Unofficial runtime gate: `1.2.0+fabric.1.21.11.R<n>` with `n >= 2`
 - Fabric Language Kotlin: `>=1.13.13` (no upper cap; FLK 1.14.x itself needs Fabric Loader
   `>=0.19.5`, which is FLK's own constraint)
 - YetAnotherConfigLib: `>=3.8.2+1.21.11-fabric` (no longer an exact pin)
@@ -219,7 +250,7 @@ this tag and ships in `Beta-1-hotfix2`.
   a mistake and is removed in `Beta-1-hotfix2`; anyone on Fabric API `0.143.0+1.21.11` or newer
   will be rejected by the Loader with this build and should upgrade.
 - Java: `>=21`
-- TaCZ Refabricated Unofficial runtime gate: `1.1.8+fabric.1.21.11.R<n>` with `n >= 2`; the R2 jar remains the compile/test/static-audit baseline.
+- TaCZ Refabricated Unofficial runtime gate: `1.2.0+fabric.1.21.11.R<n>` with `n >= 2`; the R2 jar remains the compile/test/static-audit baseline.
 - Fabric Language Kotlin: `>=1.13.13 <1.14.0`
 - YetAnotherConfigLib: exactly `3.8.2+1.21.11-fabric`
 
