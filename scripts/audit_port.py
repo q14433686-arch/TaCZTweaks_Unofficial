@@ -464,13 +464,24 @@ def injection_method_targets(text: str) -> set[tuple[str, str | None]]:
         body = _annotation_body(text, text.index("(", annotation.start()))
         if body is None:
             continue
-        assignment = re.search(r"\bmethod\s*=\s*(\{[^}]*\}|\"[^\"]+\"|\w+)", body, re.S)
+        assignment = re.search(
+            r'\bmethod\s*=\s*(\{[^}]*\}|"[^"]+"(?:\s*\+\s*(?:"[^"]+"|\w+))*|\w+)', body, re.S
+        )
         if assignment is None:
             continue
         value = assignment.group(1)
-        raw_values = re.findall(r'\"([^\"]+)\"', value)
-        if not raw_values and value in constants:
-            raw_values = [constants[value]]
+        if re.search(r"\s\+\s", value):
+            # Constant concatenation such as "<init>" + INIT carries the full descriptor.
+            raw_values = [
+                "".join(
+                    literal or constants.get(identifier, "")
+                    for literal, identifier in re.findall(r'"([^"]+)"|(\w+)', value)
+                )
+            ]
+        else:
+            raw_values = re.findall(r'\"([^\"]+)\"', value)
+            if not raw_values and value in constants:
+                raw_values = [constants[value]]
         for raw in raw_values:
             name = raw.split("(", 1)[0]
             descriptor = "(" + raw.split("(", 1)[1] if "(" in raw else None
@@ -898,6 +909,18 @@ def audit_mixins(
             errors.append(f"common mixin targets an @Environment(CLIENT) class: {source.fqcn} -> {source.target}")
 
         for method_name, method_descriptor in sorted(injection_method_targets(source.text)):
+            # A method reference without a descriptor matches every overload of that name.
+            # Mixin then applies the injector to all of them, so one overload lacking the @At
+            # target turns into a class-load crash ("0/1 succeeded") that name-only checks miss.
+            if method_descriptor is None:
+                overloads = sorted(sig for sig in info.method_signatures if sig[0] == method_name)
+                if len(overloads) > 1:
+                    message = (
+                        f"target method {source.target}#{method_name} has {len(overloads)} overloads but is injected "
+                        f"without a descriptor; add the descriptor so Mixin binds the intended one "
+                        f"({source.path.relative_to(ROOT)})"
+                    )
+                    (errors if strict else warnings).append(message)
             exact = exact_methods(info, method_name, method_descriptor)
             if not exact:
                 message = f"target method absent: {source.target}#{method_name}{method_descriptor or ''} ({source.path.relative_to(ROOT)})"

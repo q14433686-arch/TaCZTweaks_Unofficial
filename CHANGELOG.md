@@ -6,6 +6,10 @@
 
 ### Changed
 
+- `InaccuracyTypeMixin` / `CameraSetupEventMixin` / `RefitKeyMixin`：1.2.0 的
+  `getInaccuracyType`、`initialCameraRecoil`、`onRefitPress` 都有重载，未写描述符的注入会在
+  类加载时失败（`0/1 succeeded`）；现补上精确描述符并显式 `remap = true` 生成 refmap 映射。
+  `scripts/audit_port.py` 新增对「无描述符且目标方法名有多个重载」注入点的检查。
 - 适配 TaCZ Refabricated **1.2.0**（`1.2.0+fabric.1.21.11.R2`）。上游把 Core 版本从 `1.1.8`
   升到 `1.2.0`，导致 `depends.tacz` 精确 pin 与运行时闸门同时失效。
 - 最低修订 **R2 → R1**：R2 属于 1.1.8 线（其 R1 早于本模组所需 API），1.2.0 线以 R1 首发。
