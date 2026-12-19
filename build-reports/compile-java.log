@@ -1,4 +1,4 @@
-commit: 9eaa3ef66118bd78c06eaf568fed36e9e77342c1
+commit: c68dcd5243f0210d9d675f8fb0db215c8594d14b
 ref: arena/tacz-1.2.0-compat
 Fetching distribution.
 Downloading https://services.gradle.org/distributions/gradle-9.5.1-bin.zip
@@ -36,9 +36,9 @@ AUDIT(minecraft): OK
 > Task :checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :compileKotlin
 > Task :compileJava
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797676684728.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797678366375.json
 
-BUILD SUCCESSFUL in 1m 45s
+BUILD SUCCESSFUL in 1m 50s
 4 actionable tasks: 4 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.1/userguide/configuration_cache_enabling.html
 
