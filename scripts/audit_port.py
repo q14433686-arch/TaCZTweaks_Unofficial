@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Static audit for the Fabric 26.4 TaCZ Tweaks port.
+"""Static audit for the Fabric 26.4.1 TaCZ Tweaks port.
 
 The script deliberately uses only the Python standard library so it can run before
 Gradle in CI.  It catches the easy-to-miss failures that compilation alone does not:
@@ -38,7 +38,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE_ROOT = ROOT / "src/main"
 MIXIN_ROOT = SOURCE_ROOT / "java/me/muksc/tacztweaks/mixin"
 MIXIN_JSON = SOURCE_ROOT / "resources/tacztweaks.mixins.json"
-TA_CZ_JAR = ROOT / "libs/TACZ-Refabricated-26.4-1.2.0+fabric.26.4.R2.jar"
+TA_CZ_JAR = ROOT / "libs/TACZ-Refabricated-26.4.1-1.2.0+fabric.26.4.1.R1.jar"
 CONFIG = SOURCE_ROOT / "kotlin/me/muksc/tacztweaks/config/Config.kt"
 
 # Any intentionally persisted but dormant legacy fields must be justified here. The
@@ -869,8 +869,8 @@ def audit_release_guards() -> list[str]:
     errors: list[str] = []
     metadata = json.loads((SOURCE_ROOT / "resources/fabric.mod.json").read_text(encoding="utf-8"))
     dependencies = metadata.get("depends", {})
-    if dependencies.get("tacz") != "=1.2.0+fabric.26.4.R2":
-        errors.append("fabric.mod.json must require the exact TaCZ 1.2.0 26.4 R2 hook surface")
+    if dependencies.get("tacz") != "=1.2.0+fabric.26.4.1.R1":
+        errors.append("fabric.mod.json must require the exact TaCZ 1.2.0 26.4.1 R1 hook surface")
     if metadata.get("suggests", {}).get("firstaid") != ">=1.3.0 <1.4.0":
         errors.append("First Aid shader override is not constrained to the verified 1.3.x range")
     firstaid_breaks = set(metadata.get("breaks", {}).get("firstaid", []))

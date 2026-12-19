@@ -1,8 +1,35 @@
 # Changelog
 
-All notable changes to the **`26.4` Fabric 26.4** line are tracked here. Other Git
+All notable changes to the **`26.4.1` Fabric 26.4.1** line are tracked here. Other Git
 branches keep their own changelogs. Release entries should be user-facing and concise; keep
 detailed process notes in `docs/maintenance/` or the handoff/audit documents.
+
+## 2.14.2+fabric.26.4.1.Beta-1 - Unreleased
+
+### Changed
+
+- New **Minecraft 26.4.1** line, branched from the 26.4 line and retargeted at TaCZ
+  Refabricated `1.2.0+fabric.26.4.1.R1`. Updated Minecraft 26.4.1, Fabric API
+  `0.170.0+26.4.1` and the runtime/dependency metadata to the 26.4.1 R1 release family;
+  Loader 0.20.1, FLK `1.14.4+kotlin.2.5.0`, YACL `3.9.12+26.4-fabric`, Mod Menu
+  `22.0.0-rc.3`, Kotlin 2.5.0, Loom 1.19.7 and Gradle 9.9.2 are inherited unchanged.
+  TaCZ 26.4.1 R1 adds seven LRTactical-side mixins but leaves the mixin targets used by
+  this mod unchanged.
+- `scripts/check_dependency_availability.py` now verifies YACL against the explicitly
+  allow-listed 26.4 build when a patch line has no separately tagged release, because
+  YACL's `~26.4` mod predicate covers 26.4.1; all other dependencies still require their
+  own 26.4.1 publications.
+- Carries the 26.4 API adaptations unchanged: `Optional<Float>` shield blocking
+  (`applyItemBlocking` / `resolveBlockedDamage`), `GunSoundInstance#resolveAndSelectSound`,
+  `ParticleType.codec()` particle parsing, `Math.clamp`, Kotlin 2.5 `Codec<T : Any>`
+  bounds, and the 26.3 overload-descriptor injection/audit hardening.
+
+### Compatibility
+
+- Local `./gradlew build` (compile, unit tests, packaging) and `audit_port.py --strict` with
+  the real 26.4.1 Minecraft jar and real TaCZ `1.2.0+fabric.26.4.1.R1` jar report 0 errors.
+  Dedicated-server launch with the real TaCZ jar reaches `Done!` without mixin/injection
+  errors. Full in-world gameplay validation is **not** recorded yet.
 
 ## 2.14.2+fabric.26.4.Beta-1 - Unreleased
 

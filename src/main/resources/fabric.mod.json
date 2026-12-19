@@ -3,7 +3,7 @@
   "id": "tacztweaks",
   "version": "${version}",
   "name": "TaCZ Tweaks (Refabricated)",
-  "description": "A Fabric port of TaCZ Tweaks (by MUKSC) for the unofficial TaCZ Fabric port (TaCZ_Refabricated_Unofficial), Minecraft 26.4 line. Adds configurable gameplay, gun movement, balance and QoL tweaks to Timeless & Classics: Zero.",
+  "description": "A Fabric port of TaCZ Tweaks (by MUKSC) for the unofficial TaCZ Fabric port (TaCZ_Refabricated_Unofficial), Minecraft 26.4.1 line. Adds configurable gameplay, gun movement, balance and QoL tweaks to Timeless & Classics: Zero.",
   "authors": [
     "MUKSC"
   ],
@@ -34,10 +34,10 @@
   ],
   "depends": {
     "fabricloader": ">=0.20.1",
-    "fabric-api": ">=0.169.3+26.4",
-    "minecraft": "=26.4",
+    "fabric-api": ">=0.170.0+26.4.1",
+    "minecraft": "=26.4.1",
     "java": ">=25",
-    "tacz": "=1.2.0+fabric.26.4.R2",
+    "tacz": "=1.2.0+fabric.26.4.1.R1",
     "fabric-language-kotlin": ">=1.14.4+kotlin.2.5.0",
     "yet_another_config_lib_v3": ">=3.9.12+26.4-fabric"
   },

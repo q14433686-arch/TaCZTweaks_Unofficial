@@ -1,12 +1,12 @@
 name: GitHub Release
 
-# Only a deliberately pushed 26.4 release tag can publish a GitHub Release.
+# Only a deliberately pushed 26.4.1 release tag can publish a GitHub Release.
 # PRs and ordinary branch pushes never publish anything.
 
 on:
   push:
     tags:
-      - '26.4_*'
+      - '26.4.1_*'
 
 permissions:
   contents: write
@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   release:
-    name: Build and publish the 26.4 release
+    name: Build and publish the 26.4.1 release
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -35,10 +35,10 @@ jobs:
         run: |
           set -euo pipefail
           python3 scripts/validate_release_tag.py "$RELEASE_TAG"
-          git fetch --no-tags origin +refs/heads/26.4:refs/remotes/origin/26.4
+          git fetch --no-tags origin +refs/heads/26.4.1:refs/remotes/origin/26.4.1
           TAG_SHA="$(git rev-list -n 1 "$RELEASE_TAG")"
-          if ! git merge-base --is-ancestor "$TAG_SHA" refs/remotes/origin/26.4; then
-            echo "::error::Release tag '$RELEASE_TAG' is not on the 26.4 branch"
+          if ! git merge-base --is-ancestor "$TAG_SHA" refs/remotes/origin/26.4.1; then
+            echo "::error::Release tag '$RELEASE_TAG' is not on the 26.4.1 branch"
             exit 1
           fi
 

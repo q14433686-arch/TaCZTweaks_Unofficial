@@ -53,6 +53,16 @@ CHECKABLE = {
     "yet_another_config_lib_v3": "yacl",
 }
 
+# Some mods publish a build for the x.y release whose own mod metadata uses a semver
+# range such as `~26.4`, which Fabric Loader accepts on 26.4.1 as well. Such projects
+# have no separate Modrinth release tagged 26.4.1, so when a patch line has no builds
+# of its own, fall back to the nearest published base release for that project only.
+# Keep this deliberately narrow and explicit: a fallback never proves compatibility for
+# arbitrary mods, it only describes a dependency whose predicate we verified.
+COMPATIBLE_GAME_VERSION_FALLBACKS = {
+    "yacl": {"26.4.1": "26.4"},
+}
+
 
 def read_properties(path: Path) -> dict[str, str]:
     values: dict[str, str] = {}
@@ -106,8 +116,13 @@ def main(argv: list[str]) -> int:
         declared = depends.get(depend_key)
         if not declared:
             continue
+        fallback_game_version = COMPATIBLE_GAME_VERSION_FALLBACKS.get(slug, {}).get(game_version)
         try:
             versions = fetch_versions(slug, game_version)
+            queried_game_version = game_version
+            if not versions and fallback_game_version:
+                versions = fetch_versions(slug, fallback_game_version)
+                queried_game_version = fallback_game_version
         except (urllib.error.URLError, TimeoutError, OSError) as error:
             unreachable.append(f"{slug}: {error}")
             continue
@@ -115,6 +130,11 @@ def main(argv: list[str]) -> int:
         if not versions:
             problems.append(
                 f"{depend_key}: upstream publishes NO Fabric build for Minecraft {game_version}"
+                + (
+                    f" (also checked fallback {fallback_game_version})"
+                    if fallback_game_version
+                    else ""
+                )
             )
             continue
 
@@ -123,11 +143,17 @@ def main(argv: list[str]) -> int:
             v for v in published if all(_satisfies(v, part) for part in str(declared).split())
         ]
         if matching:
-            print(f"OK   {depend_key}: '{declared}' matches {matching}")
+            note = (
+                ""
+                if queried_game_version == game_version
+                else f" (no {game_version} build published; verified against the "
+                f"{queried_game_version} build whose metadata covers {game_version})"
+            )
+            print(f"OK   {depend_key}: '{declared}' matches {matching}{note}")
         else:
             problems.append(
                 f"{depend_key}: declared range '{declared}' matches NONE of the builds "
-                f"published for Minecraft {game_version} ({published}). "
+                f"published for Minecraft {queried_game_version} ({published}). "
                 f"Users would get 'Incompatible mods found' at launch."
             )
 
