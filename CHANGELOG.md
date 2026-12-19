@@ -2,7 +2,17 @@
 
 本文件跟随 **1.21.11** 分支。其它 Minecraft 线各有自己的 CHANGELOG。
 
-## 2.14.2+fabric.1.21.11.Beta-1-hotfix4 - Unreleased
+## 2.14.2+fabric.1.21.11.Beta-1-hotfix5 - Unreleased
+
+### Fixed
+
+- `RPMModifierDiagramMixin`：TaCZ 1.2.0 R2 已把 RPM 原始取值移动至
+  `RpmModifier#getDisplayRpm(GunData, FireMode, AttachmentCacheProperty, boolean)`，
+  本线仍指向旧的 `getPropertyDiagramsData` 内 `getRoundsPerMinute` 调用，导致客户端在
+  TaCZ 注册 `RpmModifier` 时 Mixin 注入失败并崩溃。现已与 26.3 线同步改指向
+  `getDisplayRpm`（客户端探测通过，71 个 Mixin 中 69 个生效、2 个可选兼容跳过）。
+
+## 2.14.2+fabric.1.21.11.Beta-1-hotfix4 - Released
 
 ### Changed
 

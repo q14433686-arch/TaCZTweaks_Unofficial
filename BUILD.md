@@ -6,7 +6,7 @@
 
 > 其余分支（26.3 / 26.2 / 26.1.2，未混淆版）用 **JDK 25**；**本 1.21.11 分支必须用 JDK 21**。
 >
-> 当前测试版本统一对齐为 **Beta-1-hotfix4**：`2.14.2+fabric.1.21.11.Beta-1-hotfix4`
+> 当前测试版本统一对齐为 **Beta-1-hotfix5**：`2.14.2+fabric.1.21.11.Beta-1-hotfix5`
 
 ---
 
@@ -51,7 +51,7 @@ gradlew.bat build -Ptacztweaks.python=C:\Python312\python.exe
 
 ## 2. 拿到源码
 
-- **下载 zip**：从 Release 页下载 `tacztweaks-2.14.2+fabric.1.21.11.Beta-1-hotfix4-src.zip`，解压；
+- **下载 zip**：从 Release 页下载 `tacztweaks-2.14.2+fabric.1.21.11.Beta-1-hotfix5-src.zip`，解压；
 - **git clone**：
   ```powershell
   git clone https://github.com/q14433686-arch/TaCZTweaks_Unofficial.git
@@ -116,8 +116,8 @@ gradlew.bat build
 成功后产物：
 
 ```text
-build/libs/tacztweaks-2.14.2+fabric.1.21.11.Beta-1-hotfix4.jar
-build/distributions/tacz-tweaks-example-pack-2.14.2+fabric.1.21.11.Beta-1-hotfix4.zip
+build/libs/tacztweaks-2.14.2+fabric.1.21.11.Beta-1-hotfix5.jar
+build/distributions/tacz-tweaks-example-pack-2.14.2+fabric.1.21.11.Beta-1-hotfix5.zip
 ```
 
 本分支使用 `fabric-loom-remap`，上面的 jar 是 **remapJar** 发布产物。
@@ -313,14 +313,14 @@ gh api "repos/q14433686-arch/TaCZTweaks_Unofficial/contents/build-reports/compil
 ### 通过 tag 自动发布 GitHub Release
 
 PR 合并到 `1.21.11`、验证通过并准备好发布版本后，只需创建并推送一个与 `mod_version`
-对应的 tag。当前版本 `2.14.2+fabric.1.21.11.Beta-1-hotfix4` 对应 tag
-`1.21.11_BETA_1_HOTFIX2`（规则：取 `+fabric.1.21.11.` 之后的后缀，转大写，`.`/`-` 换成 `_`）：
+对应的 tag。当前版本 `2.14.2+fabric.1.21.11.Beta-1-hotfix5` 对应 tag
+`1.21.11_BETA_1_HOTFIX5`（规则：取 `+fabric.1.21.11.` 之后的后缀，转大写，`.`/`-` 换成 `_`）：
 
 ```bash
 git checkout 1.21.11
 git pull --ff-only origin 1.21.11
-git tag -a 1.21.11_BETA_1_HOTFIX2 -m "Release 2.14.2+fabric.1.21.11.Beta-1-hotfix4"
-git push origin 1.21.11_BETA_1_HOTFIX2
+git tag -a 1.21.11_BETA_1_HOTFIX5 -m "Release 2.14.2+fabric.1.21.11.Beta-1-hotfix5"
+git push origin 1.21.11_BETA_1_HOTFIX5
 ```
 
 CI 会检查 tag 与 `gradle.properties` 的版本后缀一致、且 tag 指向 `1.21.11` 分支上的提交；
