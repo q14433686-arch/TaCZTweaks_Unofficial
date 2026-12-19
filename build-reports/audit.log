@@ -1,4 +1,4 @@
-commit: f6cb11a21e5d470caa742221f78ee300a4b2475a
+commit: 296d5a3c41ddc5923c718a3933d72593bf3249dc
 ref: arena/tacz-1.2.0-compat-1211
 mode: non-strict (strict needs the named/intermediary jars + generated refmap)
 
