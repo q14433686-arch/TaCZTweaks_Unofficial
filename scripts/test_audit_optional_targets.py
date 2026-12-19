@@ -257,15 +257,29 @@ def plan_stubs(vanilla_only: bool) -> dict[str, dict]:
     runs against the real TaCZ jar); otherwise every validated target is stubbed.
     """
     stubs: dict[str, dict] = {}
+    # A descriptor-less injector is stubbed with a placeholder ()V shape. When a real
+    # descriptor for the same name shows up later, drop the placeholder so the synthetic
+    # class does not invent an overload the simulated real class does not have (the audit
+    # flags descriptor-less injectors whose target name has more than one overload).
+    placeholder_methods: set[tuple[str, str]] = set()
 
     def stub_for(fqcn: str) -> dict:
         return stubs.setdefault(fqcn, {"methods": {}, "fields": set()})
 
     def declare_method(fqcn: str, name: str, descriptor: str) -> dict:
         methods = stub_for(fqcn)["methods"]
-        return methods.setdefault(
+        carried_refs: set = set()
+        if descriptor != "()V" and (fqcn, name) in placeholder_methods:
+            dropped = methods.pop((name, "()V"), None)
+            if dropped:
+                # Refs recorded for the placeholder still describe this method: a
+                # descriptor-less injector matches every overload of the name.
+                carried_refs.update(dropped["refs"])
+        spec = methods.setdefault(
             (name, descriptor), {"refs": set(), "client_only": False}
         )
+        spec["refs"].update(carried_refs)
+        return spec
 
     # The simulated vanilla build carries BlocksAttacks with the 5-parameter
     # shape only; the 6-parameter shape must stay absent (it arrives solely via
@@ -288,6 +302,8 @@ def plan_stubs(vanilla_only: bool) -> dict[str, dict]:
             continue
         constants = audit._string_constants(text)
         for name, descriptor in audit.injection_method_targets(text):
+            if descriptor is None:
+                placeholder_methods.add((target, name))
             declare_method(target, name, descriptor or "()V")
         # Ensure the class exists even for accessor-only mixins.
         stub_for(target)
