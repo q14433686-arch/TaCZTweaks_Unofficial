@@ -1,4 +1,4 @@
-commit: 296d5a3c41ddc5923c718a3933d72593bf3249dc
+commit: 6327868ec8ae5a5939e784e6d49260afe47bdc3b
 ref: arena/tacz-1.2.0-compat-1211
 Fetching distribution.
 Downloading https://services.gradle.org/distributions/gradle-9.5.1-bin.zip
@@ -58,24 +58,36 @@ w: file:///home/runner/work/TaCZTweaks_Unofficial/TaCZTweaks_Unofficial/src/main
 /home/runner/work/TaCZTweaks_Unofficial/TaCZTweaks_Unofficial/src/main/java/me/muksc/tacztweaks/mixin/tweaks/SoundPlayManagerMixin.java:74: warning: Unable to locate method mapping for @At(INVOKE.<target>) 'Lcom/tacz/guns/client/resource/GunDisplayInstance;getSoundData(Ljava/lang/String;)Lcom/tacz/guns/client/resource/pojo/display/SoundData;'
     @ModifyExpressionValue(method = "playKillSound", at = @At(value = "INVOKE", target = GET_SOUND_DATA, remap = true))
                                                           ^
+/home/runner/work/TaCZTweaks_Unofficial/TaCZTweaks_Unofficial/src/main/java/me/muksc/tacztweaks/mixin/modifiers/CameraSetupEventMixin.java:30: warning: Unable to locate method mapping for @At(INVOKE.<target>) 'Lcom/tacz/guns/api/client/gameplay/IClientPlayerGunOperator;getClientAimingProgress(F)F'
+    @ModifyExpressionValue(method = "initialCameraRecoil(Lnet/minecraft/world/entity/LivingEntity;)V", remap = true, at = @At(value = "INVOKE", target = "Lcom/tacz/guns/api/client/gameplay/IClientPlayerGunOperator;getClientAimingProgress(F)F"))
+                                                                                                                          ^
 /home/runner/work/TaCZTweaks_Unofficial/TaCZTweaks_Unofficial/src/main/java/me/muksc/tacztweaks/mixin/modifiers/EntityKineticBulletMixin.java:24: warning: Cannot find target method "<init>(Lnet/minecraft/class_1299;Lnet/minecraft/class_1937;Lnet/minecraft/class_1309;Lnet/minecraft/class_1799;Lnet/minecraft/class_2960;Lnet/minecraft/class_2960;Lnet/minecraft/class_2960;ZLcom/tacz/guns/resource/pojo/data/gun/GunData;Lcom/tacz/guns/resource/pojo/data/gun/BulletData;)V" for @ModifyExpressionValue.method="<init>(Lnet/minecraft/class_1299;Lnet/minecraft/class_1937;Lnet/minecraft/class_1309;Lnet/minecraft/class_1799;Lnet/minecraft/class_2960;Lnet/minecraft/class_2960;Lnet/minecraft/class_2960;ZLcom/tacz/guns/resource/pojo/data/gun/GunData;Lcom/tacz/guns/resource/pojo/data/gun/BulletData;)V" in com.tacz.guns.entity.EntityKineticBullet
     @ModifyExpressionValue(method = "<init>" + INIT, at = @At(value = "INVOKE", target = "Lcom/tacz/guns/resource/pojo/data/gun/BulletData;getGravity()F"))
     ^
 /home/runner/work/TaCZTweaks_Unofficial/TaCZTweaks_Unofficial/src/main/java/me/muksc/tacztweaks/mixin/modifiers/EntityKineticBulletMixin.java:29: warning: Cannot find target method "<init>(Lnet/minecraft/class_1299;Lnet/minecraft/class_1937;Lnet/minecraft/class_1309;Lnet/minecraft/class_1799;Lnet/minecraft/class_2960;Lnet/minecraft/class_2960;Lnet/minecraft/class_2960;ZLcom/tacz/guns/resource/pojo/data/gun/GunData;Lcom/tacz/guns/resource/pojo/data/gun/BulletData;)V" for @ModifyExpressionValue.method="<init>(Lnet/minecraft/class_1299;Lnet/minecraft/class_1937;Lnet/minecraft/class_1309;Lnet/minecraft/class_1799;Lnet/minecraft/class_2960;Lnet/minecraft/class_2960;Lnet/minecraft/class_2960;ZLcom/tacz/guns/resource/pojo/data/gun/GunData;Lcom/tacz/guns/resource/pojo/data/gun/BulletData;)V" in com.tacz.guns.entity.EntityKineticBullet
     @ModifyExpressionValue(method = "<init>" + INIT, at = @At(value = "INVOKE", target = "Lcom/tacz/guns/resource/pojo/data/gun/BulletData;getFriction()F"))
     ^
-9 warnings
+/home/runner/work/TaCZTweaks_Unofficial/TaCZTweaks_Unofficial/src/main/java/me/muksc/tacztweaks/mixin/modifiers/CameraSetupEventMixin.java:24: warning: Unable to locate method mapping for @At(INVOKE.<target>) 'Lcom/tacz/guns/resource/pojo/data/gun/GunData;getCrawlRecoilMultiplier()F'
+    @WrapOperation(method = "initialCameraRecoil(Lnet/minecraft/world/entity/LivingEntity;)V", remap = true, at = @At(value = "INVOKE", target = "Lcom/tacz/guns/resource/pojo/data/gun/GunData;getCrawlRecoilMultiplier()F"))
+                                                                                                                  ^
+/home/runner/work/TaCZTweaks_Unofficial/TaCZTweaks_Unofficial/src/main/java/me/muksc/tacztweaks/mixin/modifiers/CameraSetupEventMixin.java:36: warning: Unable to locate method mapping for @At(INVOKE.<target>) 'Lcom/tacz/guns/resource/pojo/data/gun/GunRecoil;genPitchSplineFunction(F)Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;'
+    @WrapOperation(method = "initialCameraRecoil(Lnet/minecraft/world/entity/LivingEntity;)V", remap = true, at = @At(value = "INVOKE", target = "Lcom/tacz/guns/resource/pojo/data/gun/GunRecoil;genPitchSplineFunction(F)Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;"))
+                                                                                                                  ^
+/home/runner/work/TaCZTweaks_Unofficial/TaCZTweaks_Unofficial/src/main/java/me/muksc/tacztweaks/mixin/modifiers/CameraSetupEventMixin.java:60: warning: Unable to locate method mapping for @At(INVOKE.<target>) 'Lcom/tacz/guns/resource/pojo/data/gun/GunRecoil;genYawSplineFunction(F)Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;'
+    @WrapOperation(method = "initialCameraRecoil(Lnet/minecraft/world/entity/LivingEntity;)V", remap = true, at = @At(value = "INVOKE", target = "Lcom/tacz/guns/resource/pojo/data/gun/GunRecoil;genYawSplineFunction(F)Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;"))
+                                                                                                                  ^
+13 warnings
 
 > Task :processResources
 > Task :classes
 > Task :jar
 > Task :compileTestKotlin
 > Task :compileTestJava NO-SOURCE
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797676693764.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797678398972.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/TaCZTweaks_Unofficial/TaCZTweaks_Unofficial/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 2m 44s
+BUILD SUCCESSFUL in 2m 43s
 7 actionable tasks: 7 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.1/userguide/configuration_cache_enabling.html
 
