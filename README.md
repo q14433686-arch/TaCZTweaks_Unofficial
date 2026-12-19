@@ -27,8 +27,9 @@ filing issues.
 > 上游把枪械音效从裸 `Identifier` 改成 `SoundData`、把改装界面 RPM 采样拆进 `getDisplayRpm`，
 > 后坐力图表改为直接读缓存基线；对应注入点已随之改写，`depends`、运行时版本闸门、
 > 依赖清单和全部版本号同步到 `1.2.0+fabric.26.3.R2-hotfix`。
-> 本地 `./gradlew build`（含编译、单元测试、打包）、静态审计（含真实 26.3 Minecraft jar）
-> 均已通过；**尚未**做客户端/集成服/独立服实机验证，因此暂不发版。
+> 本地 `./gradlew build`（含编译、单元测试、打包）、静态审计（含真实 26.3 Minecraft jar）、
+> 独立服务端实机启动（真实 TaCZ `1.2.0+fabric.26.3.R2-hotfix`）与客户端启动（全部 mixin
+> 目标类通过 Mixin 变换）均已通过；进世界完整游玩流程尚未逐一验证，因此暂不发版。
 >
 > 上一版 hotfix2 移植的依赖范围政策保持不变：Loader、Fabric API、FLK 与 YACL 只有下界，
 > Minecraft 与 TaCZ 保持精确约束。
