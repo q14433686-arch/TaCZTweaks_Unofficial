@@ -5,11 +5,12 @@ The binary dependencies are not committed to Git; a developer machine downloads 
 hand or with scripts/download_dependencies.py. GitHub Actions runners cannot do either,
 so this script resolves each required manifest row automatically:
 
-  * rows whose ``source_url`` is a direct download (GitHub release assets, Maven Central)
-    are fetched from that URL;
-  * Modrinth-published rows (YACL, Sound Physics Remastered) are resolved through the
-    Modrinth v2 API for game version 26.4 + loader neoforge, and the picked file is saved
-    under the manifest path so build.gradle's name-pattern matching keeps working;
+  * every required row carries a pinned direct ``source_url`` (GitHub release asset,
+    Modrinth CDN version URL, or Maven Central), so the exact artifact recorded in
+    the manifest is fetched and verified against its recorded SHA-256.  Do not query
+    Modrinth for the "newest file for game version X": a newer build published for
+    the same MC version (for example SPR 1.5.5+26.4.1, which also lists 26.4)
+    would silently replace the pinned jar and fail the digest check;
   * optional rows without a confirmed 26.4 artifact (First Aid, Pillager's Gun) are
     skipped with a notice — they are not compile requirements.
 
@@ -22,14 +23,12 @@ from __future__ import annotations
 
 import csv
 import hashlib
-import json
 import os
 import sys
 import tempfile
 import time
 import traceback
 import urllib.error
-import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -38,14 +37,6 @@ MANIFEST = ROOT / "RESOURCE_IMPORT_MANIFEST.tsv"
 LIBS = ROOT / "libs"
 
 GAME_VERSION = "26.4"
-LOADER = "neoforge"
-
-# Manifest path token -> Modrinth project slug. Rows not listed here and not optional are
-# downloaded directly from their manifest source_url.
-MODRINTH_PROJECTS = {
-    "yet_another_config_lib": "yacl",
-    "sound-physics-remastered": "sound-physics-remastered",
-}
 
 # Manifest path tokens for rows that are optional and may legitimately have no 26.4 build.
 OPTIONAL_TOKENS = ("firstaid", "pillagers_gun")
@@ -147,26 +138,6 @@ def download_to(url: str, target: Path) -> None:
     tmp_path.replace(target)
 
 
-def modrinth_pick_file(slug: str) -> str:
-    """Return the download URL of the newest 26.4/neoforge file for a Modrinth project."""
-    query = urllib.parse.urlencode({
-        "game_versions": json.dumps([GAME_VERSION]),
-        "loaders": json.dumps([LOADER]),
-    })
-    url = f"https://api.modrinth.com/v2/project/{slug}/version?{query}"
-    versions = json.loads(http_get(url))
-    if not versions:
-        raise SystemExit(f"Modrinth project {slug} has no {GAME_VERSION}/{LOADER} versions")
-    # The API returns versions newest-first; take the first one with a primary file.
-    for version in versions:
-        files = version.get("files") or []
-        primary = next((f for f in files if f.get("primary")), files[0] if files else None)
-        if primary:
-            print(f"Modrinth {slug}: {version.get('version_number')} ({version.get('name')})")
-            return primary["url"]
-    raise SystemExit(f"Modrinth project {slug} returned versions without files")
-
-
 def fetch_row(row: dict[str, str]) -> None:
     path = ROOT / row["path"]
     name = path.name.lower()
@@ -180,10 +151,11 @@ def fetch_row(row: dict[str, str]) -> None:
         print(f"SKIP optional dependency without a confirmed {GAME_VERSION} artifact: {row['path']}")
         return
 
-    slug = next((project for token, project in MODRINTH_PROJECTS.items() if token in name), None)
-    if slug is not None:
-        download_to(modrinth_pick_file(slug), path)
-    elif row["source_url"].startswith(("https://github.com/", "https://repo1.maven.org/")):
+    if row["source_url"].startswith((
+        "https://github.com/",
+        "https://cdn.modrinth.com/",
+        "https://repo1.maven.org/",
+    )):
         download_to(row["source_url"], path)
     else:
         raise SystemExit(
