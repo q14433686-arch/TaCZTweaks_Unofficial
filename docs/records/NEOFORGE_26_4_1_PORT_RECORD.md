@@ -89,8 +89,10 @@
   `TACZ_VERSION_PATTERN` 要求 `1.2.0+neoforge.26.4.1.R<n>`、`neo_version` 期望
   `26.4.1.5-beta`、YACL/SPR 范围断言同步；`26.4` → `26.4.1` 的普通与正则转义写法均已修正。
 - `scripts/check_release_consistency.py`：与 `gradle.properties`、`mods.toml` 对齐的 26.4.1 期望值。
-- `scripts/fetch_ci_dependencies.py`：`GAME_VERSION="26.4.1"`；YACL 走 Modrinth 26.4.1 查询
-  （RtfTksv4 的 game_versions 含 26.4.1）落盘为 manifest 的 `+26.4-neoforge` 文件名。
+- `scripts/fetch_ci_dependencies.py`：直接从 manifest 的固定 `source_url`（GitHub release /
+  Modrinth CDN 版本 URL / Maven Central）下载并校验 SHA-256，不再查询 Modrinth “同游戏版本最新文件”，
+  避免把同时列入 26.4/26.4.1 的新版 SPR（1.5.5+26.4.1）误塞给 26.4 文件名导致摘要不匹配；
+  26.4/26.4.1 两线已同步该修复。
 - `.github/workflows/{build,compile-check,consistency,release}.yml` 与 `docs/ci/` 副本：
   26.4.1 分支/产物/发布 tag 正则 `^\(NEO\)26\.4\.1...`；`RESOURCE_IMPORT_MANIFEST.tsv`
   必选 4 行回填真实 26.4.1 大小/URL/SHA-256 与说明，可选 First Aid/Pillager 保持 pending。
@@ -112,6 +114,9 @@
   （仅两个未出现的可选件 manifest NOTE）；`check_mod_icon.py`：OK。
 - 纯 JDK Kotlin 单测（`TaczVersionSupportTest` 等，沿用 `run_tests.py` 流程）：11 found /
   11 succeeded / 0 failed。
+- GitHub Actions（远端 `q14433686-arch/TaCZTweaks_Unofficial` 的 `26.4.1-neoforge` 分支）：
+  `consistency`、`compile-check`、`build` 三条工作流在本轮 push 后均通过（首次依赖拉取用的是
+  当时的 Modrinth API 选版逻辑，已按 §5.7 改为 manifest 固定 URL 并重新推送验证）。
 - 未执行：`./gradlew --offline test` 在 26.4 线已因 `:createMinecraftArtifacts` 解析
   `maven.neoforged.net` 失败；26.4.1 本机同样无 NeoForge 26.4.1 运行时与 patched jar，完整
   Gradle/CI 四条工作流、26.4.1 客户端启动、26.4.1 专服启动、实机玩法测试均未执行。本记录不把
@@ -143,10 +148,12 @@
    NeoForge 依赖集/universal jar。它能抓住原版 API 差异，但不能替代真实 NeoForge 26.4.1
    patched jar 的 mixin 字节码审计；记录里必须如实写明，不能写成已用 26.4.1.5-beta
    patched jar 跑过 0/0。
-7. **CI 依赖抓取对 Modrinth 的查询**：`fetch_ci_dependencies.py` 用 `GAME_VERSION="26.4.1"` 查
-   Modrinth，YACL RtfTksv4 与 SPR XFq40QNM 的 `game_versions` 都包含 `26.4.1`；若上游后续
-   给 YACL 发布更新的 3.9.x/3.10 并排到 26.4.1 列表前面，脚本取“最新”可能拿到与 manifest
-   SHA 不符的文件，届时需要按 manifest 固定版本/直链或调整选版本逻辑。
+7. **CI 依赖抓取必须钉 manifest URL，不能取 Modrinth“最新”**：`fetch_ci_dependencies.py` 原先
+   按 `GAME_VERSION` 查 Modrinth 取最新文件；Modrinth 的 `game_versions` 交集会把 SPR
+   `1.5.5+26.4.1`（`XFq40QNM`）也列在 `26.4` 下并排到 `1.5.4+26.4`（`Dzwk42Bd`）前面，导致
+   26.4 线 CI 把它落到 `1.5.4+26.4` 文件名后 SHA-256 不匹配而失败。现改为直接下载 manifest
+   中每个必选行的固定 `source_url` 并校验摘要（GitHub / `cdn.modrinth.com` / Maven Central），
+   两线同步；以后新增/升级依赖时必须保证 manifest URL 与 SHA-256 成对更新。
 8. **新分支版本号命名**：本线是新建的 `26.4.1-neoforge`，`mod_version` 写
    `2.14.2+neoforge.26.4.1.Beta-1` 只是分支后缀命名，不是发版；没有打 tag、没有发布 release，
    也不要改 26.4/26.3 等其他既有线的 `mod_version`。
