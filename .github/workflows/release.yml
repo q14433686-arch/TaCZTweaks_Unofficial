@@ -1,18 +1,18 @@
-# 发布 workflow（26.3 线；布局对齐 TaCZ_Renovated 移植仓的 release）：
+# 发布 workflow（26.4 线；布局对齐 TaCZ_Renovated 移植仓的 release）：
 #   校验 tag 名 → checkout 指定 tag → fetch libs/ → gradle build → L0 静态自检（发布门）
 #   → GitHub Release 挂 jar。jar 只在 GitHub 侧构建与上传。
-# 用法：先 push tag（本线命名延续 (NEO)26.3_*，如 (NEO)26.3_BETA_1），再
+# 用法：先 push tag（本线命名延续 (NEO)26.4_*，如 (NEO)26.4_BETA_1），再
 #   gh workflow run release.yml -f tag='<tag>' -f title='<标题>'
 # 正文取 docs/publish/RELEASE_NOTES.md（存在时；每次发版更新）。
-# 26.3 是编译级移植线：公开（非草稿）发布前必须完成
-# docs/records/NEOFORGE_26_3_PORT_RECORD.md §7 的实机验收。
+# 26.4 是编译级移植线：公开（非草稿）发布前必须完成
+# docs/records/NEOFORGE_26_4_PORT_RECORD.md §7 的实机验收。
 
 name: release
 
 # 上线方式：沙箱 Agent 的 token 无 `workflows` 权限（push 会被 remote 拒收），
 # 与 TaCZ_Renovated 各线一致，请走 GitHub 网页：仓库 → Add file → Create new file →
-# 路径 `.github/workflows/{name}.yml` → 粘贴本文件全文 → commit 到 26.3-neoforge 分支。
-# 上线后 push/PR 会自动触发；本文件在上线前沿 `26.3-neoforge` 的工作树随移植记录保留。
+# 路径 `.github/workflows/{name}.yml` → 粘贴本文件全文 → commit 到 26.4-neoforge 分支。
+# 上线后 push/PR 会自动触发；本文件在上线前沿 `26.4-neoforge` 的工作树随移植记录保留。
 
 permissions:
   contents: write
@@ -21,7 +21,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: '已存在的本线 tag（例如 (NEO)26.3_BETA_1），须与发布纪律一致'
+        description: '已存在的本线 tag（例如 (NEO)26.4_BETA_1），须与发布纪律一致'
         required: true
         type: string
       title:
@@ -48,11 +48,11 @@ jobs:
     env:
       TAG: ${{ inputs.tag }}
     steps:
-      - name: Only accept 26.3 NeoForge release tags
+      - name: Only accept 26.4 NeoForge release tags
         run: |
           set -euo pipefail
-          [[ "$TAG" =~ ^\(NEO\)26\.3[A-Za-z0-9_.+-]*$ ]] || {
-            echo '::error::Expected a (NEO)26.3... tag, not a branch/SHA/other Minecraft version'
+          [[ "$TAG" =~ ^\(NEO\)26\.4[A-Za-z0-9_.+-]*$ ]] || {
+            echo '::error::Expected a (NEO)26.4... tag, not a branch/SHA/other Minecraft version'
             exit 1
           }
 

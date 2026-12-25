@@ -16,10 +16,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
  * Remembers the {@code mono} flag from TaCZ's gun-sound constructors and copies it onto
- * the inner {@code TaczSound} created in {@code getOrResolve()}. Combined with
+ * the inner {@code TaczSound} created in {@code resolveAndSelectSound()}. Combined with
  * {@link SoundBufferLibraryMixin} this is the NeoForge-port replacement for marking
- * {@code Identifier} itself. 26.3 renamed the vanilla override {@code resolve} to
- * {@code getOrResolve} (TaCZ's GunSoundInstance followed the rename).
+ * {@code Identifier} itself. 26.4 renamed the vanilla override {@code resolve} to
+ * {@code getOrResolve}; 26.4 renamed it again to {@code resolveAndSelectSound}
+ * (TaCZ's GunSoundInstance followed both renames).
  */
 @Mixin(value = GunSoundInstance.class, remap = false)
 public abstract class GunSoundInstanceMixin {
@@ -46,8 +47,11 @@ public abstract class GunSoundInstanceMixin {
         tacztweaks$mono = mono;
     }
 
-    @ModifyExpressionValue(method = "getOrResolve", at = @At(value = "NEW", target = "com/tacz/guns/client/sound/GunSoundInstance$TaczSound", remap = false), remap = true)
-    private @Coerce Object tacztweaks$resolve$setMono(@Coerce Object original) {
+    // 26.4: SoundInstance#getOrResolve was renamed to resolveAndSelectSound and TaCZ's
+    // override followed (GunSoundInstance.java). The old name would fail to apply at class
+    // load through the mixin JSON's defaultRequire=1.
+    @ModifyExpressionValue(method = "resolveAndSelectSound", at = @At(value = "NEW", target = "com/tacz/guns/client/sound/GunSoundInstance$TaczSound", remap = false), remap = true)
+    private @Coerce Object tacztweaks$resolveAndSelectSound$setMono(@Coerce Object original) {
         ((MonoTaczSound) original).tacztweaks$setMono(tacztweaks$mono);
         return original;
     }

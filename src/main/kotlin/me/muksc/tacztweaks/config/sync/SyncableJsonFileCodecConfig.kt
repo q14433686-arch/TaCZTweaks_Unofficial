@@ -14,7 +14,7 @@ abstract class SyncableJsonFileCodecConfig<T : SyncableJsonFileCodecConfig<T>>(
     override val syncableEntries: List<SyncableConfigEntry<*>>
         get() = _syncableEntries
 
-    override fun <T> registerSyncable(
+    override fun <T : Any> registerSyncable(
         fieldName: String,
         default: T,
         codec: Codec<T>,

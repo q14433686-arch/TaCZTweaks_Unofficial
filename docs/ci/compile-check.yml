@@ -2,18 +2,18 @@ name: compile-check
 
 # 上线方式：沙箱 Agent 的 token 无 `workflows` 权限（push 会被 remote 拒收），
 # 与 TaCZ_Renovated 各线一致，请走 GitHub 网页：仓库 → Add file → Create new file →
-# 路径 `.github/workflows/{name}.yml` → 粘贴本文件全文 → commit 到 26.3-neoforge 分支。
-# 上线后 push/PR 会自动触发；本文件在上线前沿 `26.3-neoforge` 的工作树随移植记录保留。
+# 路径 `.github/workflows/{name}.yml` → 粘贴本文件全文 → commit 到 26.4-neoforge 分支。
+# 上线后 push/PR 会自动触发；本文件在上线前沿 `26.4-neoforge` 的工作树随移植记录保留。
 
 # ---------------------------------------------------------------------------
-# 26.3 线快速编译门禁（布局对齐 TaCZ_Renovated 移植仓的 compile-check）：
+# 26.4 线快速编译门禁（布局对齐 TaCZ_Renovated 移植仓的 compile-check）：
 #   1) scripts/fetch_ci_dependencies.py 重建 libs/（TaCZ R1 走 GitHub release，
 #      commons-math3 走 Maven Central，YACL / Sound Physics 走 Modrinth API）；
 #   2) 只跑 compileJava，日志回推仅在 arena/** 分支（长期分支不被 ci-log 污染）；
 #   3) concurrency 取消同分支过期 run。
 # 与 build.yml 的分工：这里 2~3 分钟给出「编译是否红」，build 才做完整门禁与产物。
-# 本线为编译级移植（见 docs/records/NEOFORGE_26_3_PORT_RECORD.md），首跑结果
-# 就是 26.3 适配的第一个硬证据。
+# 本线为编译级移植（见 docs/records/NEOFORGE_26_4_PORT_RECORD.md），首跑结果
+# 就是 26.4 适配的第一个硬证据。
 # ---------------------------------------------------------------------------
 
 permissions:
@@ -23,7 +23,7 @@ on:
   push:
     branches:
       - 'arena/**'
-      - '26.3*'
+      - '26.4*'
     # 防止“日志回推 commit”再次触发本流程造成死循环；文档改动由 consistency 流程守着
     paths-ignore:
       - 'build-reports/**'

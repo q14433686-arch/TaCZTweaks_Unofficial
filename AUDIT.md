@@ -1,9 +1,9 @@
 # “不能做”与完整性审计（2026-08-18）
 
-> 2026-10-10 备注：本审计按 Fabric 26.2 基线做出，其「功能可做/不能做」结论被
-> NeoForge 26.3 线继承（26.3 移植未引入任何新的业务语义改动，见
-> `docs/records/NEOFORGE_26_3_PORT_RECORD.md`）。其中引用的类/字节码事实若涉及
-> 26.3 变动点，以该记录的逐项核对为准。
+> 2026-10-10 备注：本审计按 Fabric 26.2 基线做出，其「功能可做/不能做」结论由
+> NeoForge 26.4 线继承；随后 2026-12-26 的本线适配（TaCZ: Renovated 1.2.0 R1、
+> Minecraft/NeoForge 26.4 API 变动）与逐项静态审计结果见
+> `docs/records/NEOFORGE_26_4_PORT_RECORD.md`，冲突处以该记录为准。
 
 ## 审计基线
 
@@ -54,7 +54,7 @@ R<n> 构建完成游戏内矩阵实测，版本单测覆盖了解析边界。
 | predicates | “26.2 已删除” | 移到 `net.minecraft.advancements.predicates.*` | 恢复 Target/BlockTarget/EntityTarget predicate |
 | tier | 无 Forge TierSortingRegistry | `ToolMaterial.incorrectBlocksForDrops` 是原版替代语义 | 恢复 wood/stone/copper/iron/diamond/gold/netherite codec 和规则 |
 | burst/pellet | 合成 lambda 不稳定 | R2 提供 `runShootCycle` / `spawnProjectiles` | 恢复实体字段和选择器 |
-| airspace | “SPR Forge 独占” | SPR 1.5.1+26.2 有 Fabric 发行版 | 可选 mixin，使用 SPR 实际 ray count/bounce count、occlusion、reflectivity |
+| airspace | “SPR Forge 独占” | SPR 1.5.4+26.2 有 Fabric 发行版 | 可选 mixin，使用 SPR 实际 ray count/bounce count、occlusion、reflectivity |
 | First Aid | “无 Fabric 26.2” | First Aid New 1.3.0 已发布 Fabric 26.2 | 记录 TaCZ 命中点；只在查询 `IS_PROJECTILE` 时扩展 bullets 标签 |
 | Pillager’s Gun | “无 Fabric 26.2” | 非官方 3.3.5 已发布 Fabric 26.2 | 在 TaCZ 选最近目标前过滤友方袭击者并尊重 friendlyFire |
 | 3P render fix | 需移植 | R2 已原生修复 | 不重复 patch，删除无效开关 |
@@ -64,7 +64,7 @@ R<n> 构建完成游戏内矩阵实测，版本单测覆盖了解析边界。
 
 - Sound Physics Remastered：
   <https://www.curseforge.com/minecraft/mc-mods/sound-physics-remastered/files/all>，
-  `1.5.1+26.2` Fabric，2026-06-18；源码 `henkelmax/sound-physics-remastered` 当前
+  `1.5.4+26.2` Fabric，2026-06-18；源码 `henkelmax/sound-physics-remastered` 当前
   `minecraft_version=26.2`。
 - First Aid New：<https://modrinth.com/project/yNbhkSj2> /
   <https://www.curseforge.com/minecraft/mc-mods/first-aid-new>；源码

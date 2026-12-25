@@ -80,8 +80,8 @@ object ClientMessagePlayerUnload : CustomPacketPayload {
             val returnedStacks = chunks.map { count ->
                 AmmoItemBuilder.create().setId(ammoId).setCount(count).build()
             }
-            // 26.3: NeoForge 移除了 ItemHandlerHelper#giveItemToPlayer；改用 vanilla 的
-            // Inventory#placeItemBackInInventory(ItemStack, Prediction)（TaCZ_Renovated 26.3 同款）。
+            // 26.4: NeoForge 移除了 ItemHandlerHelper#giveItemToPlayer；改用 vanilla 的
+            // Inventory#placeItemBackInInventory(ItemStack, Prediction)（TaCZ_Renovated 26.4 同款）。
             returnedStacks.forEach { player.getInventory().placeItemBackInInventory(it, Prediction.SERVER_ONLY) }
             if (!inventoryFeed && ammoCount > 0) gun.setCurrentAmmoCount(gunStack, 0)
             if (unloadChamber) gun.setBulletInBarrel(gunStack, false)

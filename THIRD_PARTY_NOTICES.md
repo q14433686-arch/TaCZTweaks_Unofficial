@@ -32,16 +32,16 @@ The repository includes the complete GPL-3.0 text in [`LICENSE`](LICENSE).
 The Kotlin standard library license and notices remain part of the nested artifact. No local
 `libs/*.jar` dependency is intentionally nested into this mod jar.
 
-## Local NeoForge 26.3 build/runtime inputs
+## Local NeoForge 26.4 build/runtime inputs
 
 Exact file paths, download URLs, checksums, licenses and inclusion flags are maintained in
 [`RESOURCE_IMPORT_MANIFEST.tsv`](RESOURCE_IMPORT_MANIFEST.tsv). The inputs are:
 
-- TaCZ: Renovated `1.1.8+neoforge.26.3.R1` — GPL-3.0;
-- YetAnotherConfigLib 3.9.x for 26.3 (upstream `port/26.3`, `modVersion=3.9.4`) — LGPL-3.0;
-- Sound Physics Remastered `1.5.1+26.3` NeoForge — GPL-3.0;
-- First Aid New (26.3 artifact unconfirmed; 26.2 line used `1.3.0-patched+neoforge26.2`) — GPL-3.0;
-- Pillager’s Gun (Unofficial Port) (26.3 artifact unconfirmed; 26.2 line used `3.3.5` NeoForge 26.2) — GPL-3.0;
+- TaCZ: Renovated `1.2.0+neoforge.26.4.R1` — GPL-3.0;
+- YetAnotherConfigLib `3.9.12+26.4-neoforge` — LGPL-3.0;
+- Sound Physics Remastered `1.5.4+26.4` NeoForge — GPL-3.0;
+- First Aid New (26.4 artifact unconfirmed; 26.2 line used `1.3.0-patched+neoforge26.2`) — GPL-3.0;
+- Pillager’s Gun (Unofficial Port) (26.4 artifact unconfirmed; 26.2 line used `3.3.5` NeoForge 26.2) — GPL-3.0;
 - Apache Commons Math `3.6.1` — Apache-2.0.
 
 These jars are ignored by Git and not redistributed inside TaCZ Tweaks. Users install required

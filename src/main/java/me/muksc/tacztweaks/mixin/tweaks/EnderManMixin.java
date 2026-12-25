@@ -14,10 +14,10 @@ import org.spongepowered.asm.mixin.injection.At;
 /**
  * Makes endermen treat gun bullets as projectiles, so they teleport away from them.
  * The first {@code DamageSource#is(TagKey)} call in {@code hurtServer} is the
- * {@code IS_PROJECTILE} check (re-verified against 26.3 decompiled sources;
+ * {@code IS_PROJECTILE} check (re-verified against 26.4 decompiled sources;
  * {@code hurtServer(ServerLevel, DamageSource, float)} is unchanged).
  *
- * <p>26.3 renamed the class {@code EnderMan} → {@code Enderman} (package unchanged);
+ * <p>26.4 renamed the class {@code EnderMan} → {@code Enderman} (package unchanged);
  * the mixin class name below is kept as registered in {@code tacztweaks.mixins.json}.</p>
  */
 @Mixin(Enderman.class)

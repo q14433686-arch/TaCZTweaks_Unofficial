@@ -54,8 +54,8 @@ object Config : SyncableJsonFileCodecConfig<Config>(
         val reloadDiscardsMagazineExclusions by registerSyncable(
             default = listOf("tacz:m870", "tacz:db_short", "tacz:db_long"),
             codec = Codec.list(STRING),
-            // 26.3: FriendlyByteBuf#writeCollection/readCollection 已随 readMap/writeMap 同批移除
-            // （TaCZ_Renovated 26.3 的 BufMapCodec 注释可证）。线格式保持不变：
+            // 26.4: FriendlyByteBuf#writeCollection/readCollection 已随 readMap/writeMap 同批移除
+            // （TaCZ_Renovated 26.4 的 BufMapCodec 注释可证）。线格式保持不变：
             // varint 长度 + 逐元素 writeUtf，与 26.2 的 writeCollection/readCollection 完全一致。
             encoder = { buf, value ->
                 buf.writeVarInt(value.size)

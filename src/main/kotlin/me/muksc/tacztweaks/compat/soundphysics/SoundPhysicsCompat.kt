@@ -10,7 +10,7 @@ import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.ConcurrentLinkedDeque
 
-/** Client-side bridge to Sound Physics Remastered 1.5.1+26.3. */
+/** Client-side bridge to Sound Physics Remastered 1.5.4+26.4. */
 object SoundPhysicsCompat {
     private val enabled = ModList.get().isLoaded("sound_physics_remastered")
     private val triggerId = Identifier.fromNamespaceAndPath(TaCZTweaks.MOD_ID, "sound_physics_trigger")
@@ -96,7 +96,7 @@ object SoundPhysicsCompat {
         val bounces = (bounceEntry.javaClass.getMethod("get").invoke(bounceEntry) as Number).toInt()
         (count * bounces).coerceAtLeast(1).toFloat()
     } catch (error: ReflectiveOperationException) {
-        TaCZTweaks.LOGGER.warn("Could not read Sound Physics ray settings; using 1.5.1 defaults", error)
+        TaCZTweaks.LOGGER.warn("Could not read Sound Physics ray settings; using 1.5.4 defaults", error)
         128.0F // 32 rays * 4 bounces
     }
 

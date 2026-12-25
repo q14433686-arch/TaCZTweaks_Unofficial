@@ -4,7 +4,7 @@
   {"glob":"java/me/muksc/tacztweaks/mixin/compat/lrtactical/MeleeItemMixin$*.java","reason":"R2 bundles one known LRTactical version; replaced by IMeleeWeaponMixin on its stable performAttack hook."},
   {"glob":"java/me/muksc/tacztweaks/mixin/compat/lso/**","reason":"No Fabric 26.2 Legendary Survival Overhaul target exists."},
   {"glob":"java/me/muksc/tacztweaks/mixin/compat/mts/**","reason":"No Fabric 26.2 MTS target exists."},
-  {"glob":"java/me/muksc/tacztweaks/mixin/compat/soundphysics/**","reason":"Version-split 1.1/1.5 and SoundEngine hooks are replaced by one gated SPR 1.5.1 evaluateEnvironment mixin."},
+  {"glob":"java/me/muksc/tacztweaks/mixin/compat/soundphysics/**","reason":"Version-split 1.1/1.5 and SoundEngine hooks are replaced by one gated SPR 1.5.4 evaluateEnvironment mixin."},
   {"glob":"java/me/muksc/tacztweaks/mixin/compat/vs/**","reason":"No Fabric 26.2 Valkyrien Skies target exists."},
   {"glob":"java/me/muksc/tacztweaks/mixin/compat/vs_addition/**","reason":"No Fabric 26.2 VS Addition target exists."},
   {"glob":"java/me/muksc/tacztweaks/mixininterface/compat/vs/**","reason":"Only used by absent Valkyrien Skies compatibility mixins."},
