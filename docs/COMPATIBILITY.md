@@ -8,7 +8,7 @@ runtime validation.
 |---|---|---|---|---|
 | Minecraft | hard platform | exactly `26.2` | compile/test/build PASS; maintainer client/core gameplay smoke | No other Minecraft version is declared. |
 | NeoForge | hard dependency | `[26.2.0.64,)` | 26.2.x patches checked; build PASS; maintainer client/core gameplay smoke | Dedicated-server startup is still pending. |
-| TaCZ: Renovated | hard dependency | `1.1.8+neoforge.26.2.R<n>`, n >= 1 | actual R1 jar used for successful build and maintainer client/core gameplay smoke | The gameplay report is non-exhaustive; wrong core/loader/MC family remains rejected at startup. |
+| TaCZ: Renovated | hard dependency | `1.2.0+neoforge.26.2.R<n>`, n >= 1 | actual R1 jar used for successful build and maintainer client/core gameplay smoke | The gameplay report is non-exhaustive; wrong core/loader/MC family remains rejected at startup. |
 | YetAnotherConfigLib | hard dependency (both physical sides) | `[3.9.5,3.10.0)`; maintainer used 3.9.6 NeoForge 26.2 | compile/build and general client startup PASS | Config-screen behavior was not itemized; dedicated servers also need the jar. |
 | Kotlin stdlib | embedded | `2.4.10` via `jarJar` | jar-content build gate and general client startup PASS | Coexistence with arbitrary other Kotlin embedders is untested. |
 | Sound Physics Remastered | optional | `[1.5.1,1.6.0)` NeoForge 26.2 | 1.5.1+26.2 source call sites checked | Shipped jar and airspace behavior untested. |

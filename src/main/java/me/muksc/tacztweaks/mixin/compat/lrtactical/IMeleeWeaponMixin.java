@@ -17,26 +17,27 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import java.util.Optional;
 
 /**
- * LRTactical 26.2 moved the swing onto the {@link IMeleeWeapon} default
- * {@code performAttack} (return value = entities hit). A miss goes to the
- * data-driven block-break rules.
+ * LRTactical routes a melee swing through the six-argument combo overload of
+ * {@link IMeleeWeapon#performAttack}; the five-argument overload only delegates with combo 0.
+ * A miss goes to the data-driven block-break rules.
  */
 @Mixin(value = IMeleeWeapon.class, remap = false)
 public interface IMeleeWeaponMixin {
-    @Inject(method = "performAttack", at = @At("RETURN"))
+    @Inject(method = "performAttack(Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/world/item/ItemStack;Lme/xjqsh/lrtactical/api/melee/MeleeAction;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;I)I", at = @At("RETURN"))
     default void tacztweaks$performAttack$handleBlock(
         ServerPlayer player,
         ItemStack stack,
         MeleeAction action,
         Vec3 from,
         Vec3 to,
+        int combo,
         CallbackInfoReturnable<Integer> cir
     ) {
         if (cir.getReturnValueI() > 0) return;
         IMeleeWeapon self = (IMeleeWeapon) this;
         Optional<? extends MeleeWeaponIndex<?>> index = self.getMeleeIndex(stack);
         if (index.isEmpty()) return;
-        CombatData.MeleeAttackInfo info = index.get().getData().getAttackInfo().getAttackInfo(action);
+        CombatData.MeleeAttackInfo info = index.get().getData().getAttackInfo().getAttackInfo(action, combo);
         if (info == null || info.getHitbox() == null) return;
         float damage = (float) (player.getAttributeValue(Attributes.ATTACK_DAMAGE) * info.getFactor());
         MeleeInteractionManager.INSTANCE.handleBlockInteraction(player, info.getHitbox().getMaxRange(), damage);

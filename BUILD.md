@@ -1,7 +1,7 @@
 # 构建指南
 
 目标：Minecraft 26.2、NeoForge 26.2.0.64、Java 25、
-TaCZ: Renovated `1.1.8+neoforge.26.2.R1`。当前产物版本：
+TaCZ: Renovated `1.2.0+neoforge.26.2.R1`。当前产物版本：
 `2.14.2+neoforge.26.2.Beta-1`。
 
 > 当前沙箱没有 JDK 25，无法本地复跑；维护者已在 Windows / JDK 25 上报告
@@ -35,7 +35,7 @@ jar 不提交到 Git。来源、用途、许可证和 SHA-256 见
 ### 编译必需
 
 ```text
-libs/tacz-1.1.8+neoforge.26.2.R1.jar
+libs/tacz-1.2.0+neoforge.26.2.R1.jar
 libs/yet_another_config_lib_v3-3.9.6+26.2-neoforge.jar
 libs/sound-physics-remastered-neoforge-1.5.1+26.2.jar
 libs/commons-math3-3.6.1.jar
@@ -136,6 +136,6 @@ python3 scripts/check_server_log.py run/logs/latest.log
 | `Missing required compile dependencies` | 按第 3 节补齐 26.2 NeoForge jar；检查文件名是否含 `26.2`，且不含 `fabric` |
 | `Unresolved reference: tacz / dev / com.sonicether` | 本地依赖未识别；先看 `checkRequiredDependencies` 列出的文件名 |
 | `invalid source release 25` / `UnsupportedClassVersionError` | Gradle daemon 使用了旧 JDK；`./gradlew --stop` 后修正 `JAVA_HOME` |
-| 启动拒绝 TaCZ 版本 | 只接受 `1.1.8+neoforge.26.2.R1` 及同家族后续 R<n> |
+| 启动拒绝 TaCZ 版本 | 只接受 `1.2.0+neoforge.26.2.R1` 及同家族后续 R<n> |
 | Vineflower OOM | 默认已 `disableRecompilation = true`；IDE 反编译只应在大内存机器启用 |
 | `BlocksAttacks#hurtBlockingItem` 注入为 0 | 核对 NeoForge 26.2.x patches；当前主路径必须是 6 参 `(Level, ItemStack, LivingEntity, InteractionHand, float, int)` |

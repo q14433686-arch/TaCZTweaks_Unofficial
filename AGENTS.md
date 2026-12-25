@@ -1,7 +1,7 @@
 # AGENTS.md — TaCZ Tweaks NeoForge 26.2 维护规则
 
 供 AI 编码助手和人类协作者使用。当前目标是 Minecraft 26.2 / NeoForge 26.2.0.64 / Java 25 /
-未混淆 / 依赖 `q14433686-arch/TaCZ_Renovated` 的 `1.1.8+neoforge.26.2.R1`（modId 仍是 `tacz`）。
+未混淆 / 依赖 `q14433686-arch/TaCZ_Renovated` 的 `1.2.0+neoforge.26.2.R1`（modId 仍是 `tacz`）。
 
 当前执行记录：`docs/records/NEOFORGE_26_2_PORT_RECORD.md`。历史加载器翻译依据：
 `docs/records/NEOFORGE_26_1_2_PORT_PLAN.md`、`docs/records/NEOFORGE_26_1_2_PORT_RECORD.md`。
@@ -11,7 +11,7 @@
 ## 1. 事实来源顺序
 
 1. 当前源码调用链与 26.2 class descriptor；
-2. `libs/tacz-1.1.8+neoforge.26.2.R1.jar`（以及 NeoForge/Minecraft 26.2 jar）；
+2. `libs/tacz-1.2.0+neoforge.26.2.R1.jar`（以及 NeoForge/Minecraft 26.2 jar）；
 3. 目标仓库 `q14433686-arch/TaCZ_Renovated` 的 `26.2` 当前源码/文档；
 4. 本仓库 `26.2(main)` Fabric 分支（游戏语义），只抄语义不抄加载器表面；
 5. 原版 MUKSC/TaCZTweaks v2.14.2；

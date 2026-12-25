@@ -39,7 +39,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE_ROOT = ROOT / "src/main"
 MIXIN_ROOT = SOURCE_ROOT / "java/me/muksc/tacztweaks/mixin"
 MIXIN_JSON = SOURCE_ROOT / "resources/tacztweaks.mixins.json"
-TA_CZ_JAR = ROOT / "libs/tacz-1.1.8+neoforge.26.2.R1.jar"
+TA_CZ_JAR = ROOT / "libs/tacz-1.2.0+neoforge.26.2.R1.jar"
 MOD_METADATA = ROOT / "src/main/templates/META-INF/neoforge.mods.toml"
 CONFIG = SOURCE_ROOT / "kotlin/me/muksc/tacztweaks/config/Config.kt"
 
@@ -56,7 +56,6 @@ CLIENT_ONLY_DIAGRAM_MIXINS = {
     "modifiers.DamageModifierDiagramMixin",
     "modifiers.HeadshotModifierDiagramMixin",
     "modifiers.RPMModifierDiagramMixin",
-    "modifiers.RecoilModifierDiagramMixin",
     "modifiers.InaccuracyModifierDiagramMixin",
 }
 
@@ -798,8 +797,8 @@ def audit_release_guards() -> list[str]:
     # The exact TaCZ release family gate cannot be expressed in the toml range; it lives in
     # TaczVersionSupport and must stay in sync with the shipped dependency.
     gate = (SOURCE_ROOT / "java/me/muksc/tacztweaks/TaczVersionSupport.java").read_text(encoding="utf-8")
-    if 'EXPECTED_FAMILY = "neoforge.26.2"' not in gate or "MIN_REVISION = 1" not in gate:
-        errors.append("TaczVersionSupport no longer pins the NeoForge 26.2 R1+ release family")
+    if 'EXPECTED_CORE_VERSION = "1.2.0"' not in gate or 'EXPECTED_FAMILY = "neoforge.26.2"' not in gate or "MIN_REVISION = 1" not in gate:
+        errors.append("TaczVersionSupport no longer pins the TaCZ 1.2.0 / NeoForge 26.2 R1+ release family")
 
     wrapper = (ROOT / "gradle/wrapper/gradle-wrapper.properties").read_text(encoding="utf-8")
     expected_gradle_sum = "bafc141b619ad6350fd975fc903156dd5c151998cc8b058e8c1044ab5f7b031f"
@@ -980,7 +979,7 @@ def find_minecraft_jars(explicit: list[str]) -> list[Path]:
 
 
 TACZ_VERSION_PATTERN = re.compile(
-    r"^1\.1\.8\+neoforge\.26\.2\.[rR][1-9][0-9]*(?:-[A-Za-z0-9]+(?:\.[A-Za-z0-9]+)*)*$"
+    r"^1\.2\.0\+neoforge\.26\.2\.[rR][1-9][0-9]*(?:-[A-Za-z0-9]+(?:\.[A-Za-z0-9]+)*)*$"
 )
 
 
@@ -1009,7 +1008,7 @@ def audit_tacz_artifact(path: Path) -> list[str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--strict", action="store_true", help="fail on target-class/method mismatches")
-    parser.add_argument("--tacz-jar", type=Path, default=TA_CZ_JAR, help="exact TaCZ R2 jar to inspect")
+    parser.add_argument("--tacz-jar", type=Path, default=TA_CZ_JAR, help="exact TaCZ 1.2.0 R1 jar to inspect")
     parser.add_argument("--minecraft-jar", action="append", default=[], help="Loom Minecraft jar to inspect")
     parser.add_argument("--upstream-root", type=Path, help="optional MUKSC/TaCZTweaks v2.14.2 checkout")
     args = parser.parse_args()

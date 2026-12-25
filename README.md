@@ -57,14 +57,14 @@ NeoForge 骨架，再针对 26.2 API、依赖和 mixin 目标更新。
 |---|---|---|
 | 必需 | Minecraft | `26.2` |
 | 必需 | NeoForge | `26.2.0.64` 或同 Minecraft 线的后续版本 |
-| 必需 | TaCZ: Renovated | `1.1.8+neoforge.26.2.R<n>`，`n >= 1` |
+| 必需 | TaCZ: Renovated | `1.2.0+neoforge.26.2.R<n>`，`n >= 1` |
 | 必需（双端） | YetAnotherConfigLib | `3.9.5+26.2-neoforge` 起，低于 3.10 |
 | 可选 | Sound Physics Remastered | `1.5.1+26.2` NeoForge |
 | 可选 | First Aid New | `>=1.3.0、<1.4.0` 的 NeoForge 26.2 构建 |
 | 可选 | Pillager’s Gun (Unofficial Port) | `>=3.3.5、<3.4.0` 的 NeoForge 26.2 构建 |
 | 运行环境 | Java | 25 |
 
-TaCZ 版本门由 `TaczVersionSupport` 严格检查：仅接受 `1.1.8+neoforge.26.2.R<n>`
+TaCZ 版本门由 `TaczVersionSupport` 严格检查：仅接受 `1.2.0+neoforge.26.2.R<n>`
 （R1 起，revision 数值比较，可带规范后缀），拒绝 Fabric、26.1.2、1.21.11、r0、错误核心版本和
 畸形字符串。不要照抄 Fabric 26.2 的 R2 门槛；Renovated 26.2 首发就是 R1。
 
