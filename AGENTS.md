@@ -2,7 +2,7 @@
 
 供 AI 编码助手和人类协作者使用。当前目标是 Minecraft 26.3 / NeoForge 26.3.0.51-beta（26.3 仅
 beta 通道，与 TaCZ_Renovated 26.3 钉选一致）/ Java 25 / 未混淆 / 依赖
-`q14433686-arch/TaCZ_Renovated` 的 `1.1.8+neoforge.26.3.R1`（modId 仍是 `tacz`）。
+`q14433686-arch/TaCZ_Renovated` 的 `1.2.0+neoforge.26.3.R1`（modId 仍是 `tacz`）。
 
 当前执行记录：`docs/records/NEOFORGE_26_3_PORT_RECORD.md`（本轮为编译级移植，未实测）。
 历史依据：`docs/records/NEOFORGE_26_2_PORT_RECORD.md`、
@@ -13,7 +13,7 @@ beta 通道，与 TaCZ_Renovated 26.3 钉选一致）/ Java 25 / 未混淆 / 依
 ## 1. 事实来源顺序
 
 1. 当前源码调用链与 26.3 class descriptor；
-2. `libs/tacz-1.1.8+neoforge.26.3.R1.jar`（以及 NeoForge/Minecraft 26.3 jar）；
+2. `libs/tacz-1.2.0+neoforge.26.3.R1.jar`（以及 NeoForge/Minecraft 26.3 jar）；
 3. 目标仓库 `q14433686-arch/TaCZ_Renovated` 的 `26.3` 当前源码/文档；
 4. 本仓库 `26.3` Fabric 姊妹分支（游戏语义），只抄语义不抄加载器表面；
 5. 原版 MUKSC/TaCZTweaks v2.14.2；
@@ -63,7 +63,7 @@ python3 scripts/audit_port.py --strict --minecraft-jar /path/to/minecraft-26.3.j
 修改 `gradle.properties` 的 `mod_version`、Minecraft/NeoForge/Kotlin 版本时，必须在同一
 工作分支同步 README、BUILD、CHANGELOG 和依赖表。`scripts/audit_port.py` 与
 `scripts/check_release_consistency.py` 会校验当前版本标识唯一一致。
-TaCZ 版本门禁常量在 `TaczVersionSupport`（family `neoforge.26.3`，最低 revision R1）。
+TaCZ 版本门禁常量在 `TaczVersionSupport`（core `1.2.0`，family `neoforge.26.3`，最低 revision R1）。
 
 ## 4. 不得夸大
 

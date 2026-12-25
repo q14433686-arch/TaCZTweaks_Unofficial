@@ -19,7 +19,7 @@ sound, bullet interactions and data-driven systems for TaCZ.
 THIS IS UNOFFICIAL. Do not report bugs here to MUKSC, the TACZ Dev Team, or the authors of
 any optional compatibility mod.
 
-Requires TaCZ: Renovated (modId "tacz") 1.1.8+neoforge.26.3.R1 or a later R<n> build of the
+Requires TaCZ: Renovated (modId "tacz") 1.2.0+neoforge.26.3.R1 or a later R<n> build of the
 same release family, on Minecraft 26.3 + NeoForge 26.3.x (beta channel). Also requires
 YetAnotherConfigLib 3.9.x for 26.3 (3.9.4 or later) on both physical sides.
 Optional: Sound Physics Remastered, First Aid New, Pillager's Gun (Unofficial Port).
@@ -46,7 +46,7 @@ config="tacztweaks.mixins.json"
 [[dependencies.${mod_id}]]
     modId="tacz"
     type="required"
-    versionRange="[1.1.8,)"
+    versionRange="[1.2.0,)"
     ordering="AFTER"
     side="BOTH"
 

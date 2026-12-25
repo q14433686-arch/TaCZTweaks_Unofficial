@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class EntityBulletRendererMixin {
     // 26.3: EntityRenderer#shouldRender gained a trailing float partialTicks parameter
     // (TaCZ's override was updated the same way); the handler signature must match.
-    @Inject(method = "shouldRender", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "shouldRender(Lcom/tacz/guns/entity/EntityKineticBullet;Lnet/minecraft/client/renderer/culling/Frustum;DDDF)Z", at = @At("HEAD"), cancellable = true)
     private void tacztweaks$shouldRender$always(EntityKineticBullet bullet, Frustum camera, double pCamX, double pCamY, double pCamZ, float partialTicks, CallbackInfoReturnable<Boolean> cir) {
         if (!Config.Gun.INSTANCE.disableBulletCulling()) return;
         cir.setReturnValue(true);

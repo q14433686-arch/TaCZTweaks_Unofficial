@@ -9,7 +9,7 @@ TaCZ Tweaks v2.14.2 的**非官方 NeoForge 26.3 社区移植**，目标依赖�
 [`MUKSC/TaCZTweaks`](https://github.com/MUKSC/TaCZTweaks)（Forge 1.20.1）。
 本项目与 MUKSC、TACZ Dev Team 及可选兼容模组作者无从属或背书关系。
 
-当前产物版本：**`2.14.2+neoforge.26.3.Beta-1`**。
+当前产物版本：**`2.14.2+neoforge.26.3.Beta-1`**（2026-12-26 已适配 TaCZ: Renovated 1.2.0 R1；未改版本号、未发版）。
 游戏语义来自本仓库 Fabric `26.3` 姊妹线；加载器实现继承已通过 26.2 实机验证的
 NeoForge 骨架，再针对 26.3 API、依赖和 mixin 目标更新。
 
@@ -57,16 +57,16 @@ NeoForge 骨架，再针对 26.3 API、依赖和 mixin 目标更新。
 |---|---|---|
 | 必需 | Minecraft | `26.3` |
 | 必需 | NeoForge | `26.3.0.51-beta`（26.3 仅 beta 通道；与 TaCZ_Renovated 26.3 钉选一致，转 release 后重钉） |
-| 必需 | TaCZ: Renovated | `1.1.8+neoforge.26.3.R<n>`，`n >= 1` |
+| 必需 | TaCZ: Renovated | `1.2.0+neoforge.26.3.R<n>`，`n >= 1` |
 | 必需（双端） | YetAnotherConfigLib | 26.3 的 3.9.x（上游 port/26.3 线 modVersion=3.9.4），低于 3.10 |
 | 可选 | Sound Physics Remastered | `1.5.1+26.3` NeoForge |
 | 可选 | First Aid New | `>=1.3.0、<1.4.0` 的 NeoForge 26.3 构建（26.3 发行物未核实） |
 | 可选 | Pillager’s Gun (Unofficial Port) | `>=3.3.5、<3.4.0` 的 NeoForge 26.3 构建（26.3 发行物未核实） |
 | 运行环境 | Java | 25 |
 
-TaCZ 版本门由 `TaczVersionSupport` 严格检查：仅接受 `1.1.8+neoforge.26.3.R<n>`
+TaCZ 版本门由 `TaczVersionSupport` 严格检查：仅接受 `1.2.0+neoforge.26.3.R<n>`
 （R1 起，revision 数值比较，可带规范后缀），拒绝 Fabric、26.2、26.1.2、1.21.11、r0、错误核心版本和
-畸形字符串。Renovated 26.3 首发是 `26.3的mod文件_R1`（产物 `tacz-1.1.8+neoforge.26.3.R1.jar`）。
+畸形字符串。Renovated 26.3 的 1.2.0 重发是 `26.3的mod文件_1.2.0_R1`（产物 `tacz-1.2.0+neoforge.26.3.R1.jar`）。
 
 ## 可选兼容状态
 
@@ -75,7 +75,7 @@ TaCZ 版本门由 `TaczVersionSupport` 严格检查：仅接受 `1.1.8+neoforge.
 | Sound Physics Remastered | 上游 master 已钉 26.3（`mod_version=1.5.1+26.3`，2026-10-10 实查）；发布渠道文件名待取件确认 | 26.2 源码中的 `SoundPhysics#evaluateEnvironment(...)` 调用点已静态核对；26.3 侧目标签名未变（类未改动者按 26.2 结论承继），未对发布 jar/实机验证。 |
 | First Aid New | 未核实 | 26.2 源码中的 `EventHandler#handleCustomPlayerDamage(...)` 已核对；26.3 发行物与实机均未验证。 |
 | Pillager’s Gun (Unofficial Port) | 未核实 | 源码中的 `PillagersGunConfig#values()` / `Values#friendlyFire()` 已按 26.2 核对；26.3 发行物与实机均未验证。 |
-| LRTactical | 由 TaCZ: Renovated 内置 | 目标类在 Renovated 26.3 源码中存在（`IMeleeWeapon#performAttack` 未变）；未实测。 |
+| LRTactical | 由 TaCZ: Renovated 内置 | 目标类在 Renovated 26.3 1.2.0 源码中存在；`IMeleeWeapon#performAttack(..., int combo)` 重载已由 mixin 显式绑定并传入 combo 解析攻击数据；未实测。 |
 | Legendary Survival Overhaul / Valkyrien Skies / MTS | 本轮未确认可用目标 | 暂不支持，不提供空开关。 |
 
 “已静态核对”只表示类/方法和调用点存在，不等于兼容性 PASS。

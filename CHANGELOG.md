@@ -3,6 +3,34 @@
 All notable changes to this unofficial port are tracked here. Detailed evidence belongs in
 `docs/records/`; this file does not upgrade unperformed tests into support claims.
 
+## Unreleased - TaCZ: Renovated 1.2.0 compatibility (2026-12-26)
+
+The 26.3 NeoForge line is adapted to the reissued TaCZ: Renovated `1.2.0+neoforge.26.3.R1`
+target without changing this mod's `mod_version`, tagging, or publishing a release.
+
+### Changed
+
+- Version gate: `TaczVersionSupport` now requires core `1.2.0` and still accepts only
+  `1.2.0+neoforge.26.3.R<n>` (`n >= 1`); the old `1.1.8+neoforge.26.3.*` builds are rejected.
+- `InaccuracyTypeAccessor` / `TaCZTweaks#getInaccuracyTypes`: follow TaCZ 1.2.0's
+  `InaccuracyType#isMove` -> `movement` rename and test `movement(entity) > 0.05`, matching the
+  Fabric sister line.
+- `IMeleeWeaponMixin`: LRTactical combo support in 1.2.0 adds the
+  `performAttack(..., int combo)` overload and routes gameplay through it; bind that exact
+  descriptor (the old 5-arg overload only delegates with combo 0) and resolve
+  `getAttackInfo(action, combo)`.
+- `CameraSetupEventMixin`, `InaccuracyTypeMixin`, `EntityBulletRendererMixin`, `RefitKeyMixin`:
+  bind overloaded target methods by full descriptor, preventing Mixin target ambiguity at runtime.
+- `RPMModifierDiagramMixin`: follow the raw RPM sample moved from `getPropertyDiagramsData` to
+  `RpmModifier#getDisplayRpm(GunData, FireMode, AttachmentCacheProperty, boolean)` (static handler).
+- Dependency metadata, manifests, audit/consistency guards and docs now point at the
+  `26.3的mod文件_1.2.0_R1` asset (`tacz-1.2.0+neoforge.26.3.R1.jar`).
+
+### Still open
+
+- Client / dedicated-server gameplay re-test against TaCZ: Renovated 1.2.0 R1 (including the
+  LRTactical melee block-break path and the RPM refit diagram).
+
 ## 2.14.2+neoforge.26.3.Beta-1 - Unreleased (compile-level port; NOT build- or gameplay-verified)
 
 NeoForge 26.3 loader port of the 26.2 NeoForge line (itself the client-load-tested skeleton),

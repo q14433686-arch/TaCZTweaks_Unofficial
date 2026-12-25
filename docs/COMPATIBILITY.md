@@ -9,13 +9,13 @@ not count as 26.3 runtime validation.
 |---|---|---|---|---|
 | Minecraft | hard platform | exactly `26.3` | static target re-check against 26.3 sources only | No build/run yet; no other Minecraft version is declared. |
 | NeoForge | hard dependency | `[26.3.0.51-beta,)` | 26.3.x patches checked (blocking hunk identical to 26.2.x) | Beta channel only; build and dedicated-server startup pending. |
-| TaCZ: Renovated | hard dependency | `1.1.8+neoforge.26.3.R<n>`, n >= 1 | R1 release located; all 7 changed target classes diffed, others byte-identical to 26.2 | Jar not yet compiled against; wrong core/loader/MC family remains rejected at startup. |
+| TaCZ: Renovated | hard dependency | `1.2.0+neoforge.26.3.R<n>`, n >= 1 | 2026-12-26 adapted to Renovated 1.2.0 R1 (LRTactical combo overload, `InaccuracyType#movement`, overload descriptors, RPM `getDisplayRpm`); static audit + compile-level check | Jar compiled against the 1.2.0 R1 target; gameplay not yet re-tested. |
 | YetAnotherConfigLib | hard dependency (both physical sides) | `[3.9.4,3.10.0)`; upstream `port/26.3` declares `modVersion=3.9.4` | upstream branch existence only | Exact published 26.3 filename and API surface unconfirmed until jar is fetched. |
 | Kotlin stdlib | embedded | `2.4.10` via `jarJar` | unchanged from 26.2 | jar-content gate runs on first CI build. |
 | Sound Physics Remastered | optional | `[1.5.1,1.6.0)` NeoForge 26.3 | upstream master pins 26.3 / `mod_version=1.5.1+26.3`; target class unchanged vs 26.2 source check | Shipped jar and airspace behavior untested. |
 | First Aid New | optional | `[1.3.0,1.4.0)` NeoForge | no 26.3 artifact confirmed | 26.2 source surface was checked previously; 26.3 status open. |
 | Pillager’s Gun (Unofficial Port) | optional | `[3.3.5,3.4.0)` NeoForge | no 26.3 artifact confirmed | 26.2 source surface was checked previously; 26.3 status open. |
-| LRTactical | bundled in TaCZ: Renovated | target dependency's built-in version | `IMeleeWeapon#performAttack` unchanged in Renovated 26.3 source | Melee scenario untested. |
+| LRTactical | bundled in TaCZ: Renovated | target dependency's built-in version | Renovated 26.3 1.2.0 adds combo overload `IMeleeWeapon#performAttack(..., int combo)`; mixin binds it explicitly and passes combo to `getAttackInfo(action, combo)` | Melee scenario untested. |
 | Legendary Survival Overhaul / Valkyrien Skies / MTS | unsupported in this port | none | not re-verified for NeoForge 26.3 | No dormant/no-op switches are shipped. |
 
 ## Evidence categories

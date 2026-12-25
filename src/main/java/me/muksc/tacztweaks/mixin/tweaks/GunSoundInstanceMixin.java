@@ -31,6 +31,16 @@ public abstract class GunSoundInstanceMixin {
         tacztweaks$mono = mono;
     }
 
+    // 1.2.0: SoundPlayManager constructs the ten-argument form directly
+    // (..., mono, relative, useTaczSound), so the shorter constructor hooks above would
+    // never run for actual gun sounds. Injecting here as well keeps the flag correct on
+    // both paths; the shorter constructors delegate to this one, so the value is
+    // identical either way.
+    @Inject(method = "<init>(Lnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FFLnet/minecraft/world/entity/Entity;ILnet/minecraft/resources/Identifier;ZZZ)V", at = @At("TAIL"))
+    private void tacztweaks$init$storeMonoTaczSound(SoundEvent soundEvent, SoundSource source, float volume, float pitch, Entity entity, int soundDistance, Identifier registryName, boolean mono, boolean relative, boolean useTaczSound, CallbackInfo ci) {
+        tacztweaks$mono = mono;
+    }
+
     @Inject(method = "<init>(Lnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FFLnet/minecraft/world/entity/Entity;ILnet/minecraft/resources/Identifier;Z)V", at = @At("TAIL"))
     private void tacztweaks$init$storeMonoShort(SoundEvent soundEvent, SoundSource source, float volume, float pitch, Entity entity, int soundDistance, Identifier registryName, boolean mono, CallbackInfo ci) {
         tacztweaks$mono = mono;

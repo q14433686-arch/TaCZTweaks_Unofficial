@@ -8,14 +8,14 @@ import java.util.regex.Pattern;
  *
  * <p>The target dependency is
  * <a href="https://github.com/q14433686-arch/TaCZ_Renovated">TaCZ: Renovated</a>.
- * Its {@code 26.3} branch first publishes
- * {@code mod_version=1.1.8+neoforge.26.3.R1}. A prefix check would accept malformed suffixes
+ * Its {@code 26.3} branch publishes 1.2.0 as
+ * {@code mod_version=1.2.0+neoforge.26.3.R1}. A prefix check would accept malformed suffixes
  * and could not distinguish Fabric, 1.21.11, or 26.1.2 builds, so this validator matches the
  * complete friendly version and compares the revision numerically.</p>
  *
  * <p>Accepted form (case-insensitive on the {@code r} marker):</p>
  * <pre>
- *     1.1.8+neoforge.26.3.&lt;r|R&gt;&lt;digits&gt;[-&lt;alphanumeric/dot suffix&gt;]...
+ *     1.2.0+neoforge.26.3.&lt;r|R&gt;&lt;digits&gt;[-&lt;alphanumeric/dot suffix&gt;]...
  * </pre>
  *
  * <p>The minimum is R1. This is deliberately different from the Fabric 26.2 sibling's R2
@@ -24,7 +24,7 @@ import java.util.regex.Pattern;
 public final class TaczVersionSupport {
 
     /** Core TaCZ version this port is built against. */
-    public static final String EXPECTED_CORE_VERSION = "1.1.8";
+    public static final String EXPECTED_CORE_VERSION = "1.2.0";
 
     /** Platform and Minecraft release-family token after the '+'. */
     public static final String EXPECTED_FAMILY = "neoforge.26.3";
@@ -44,7 +44,7 @@ public final class TaczVersionSupport {
     }
 
     /**
-     * @return {@code true} only for core 1.1.8, NeoForge 26.3, a well-formed revision at least
+     * @return {@code true} only for core 1.2.0, NeoForge 26.3, a well-formed revision at least
      *         R1, and an optional well-formed suffix.
      */
     public static boolean isSupportedTaczVersion(String version) {
