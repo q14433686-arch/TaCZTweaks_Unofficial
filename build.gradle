@@ -70,12 +70,12 @@ neoForge {
 dependencies {
     jarJar "org.jetbrains.kotlin:kotlin-stdlib:2.4.10"
 
-    compileOnly files("libs/tacz-1.1.8+neoforge.1.21.11.r0.jar")
+    compileOnly files("libs/tacz-1.2.0+neoforge.1.21.11.R1.jar")
     compileOnly files("libs/yet-another-config-lib-v3-3.8.2+1.21.11-neoforge.jar")
     compileOnly files("libs/sound-physics-remastered-neoforge-1.21.11-1.5.1.jar")
     compileOnly files("libs/commons-math3-3.6.1.jar")
 
-    localRuntime files("libs/tacz-1.1.8+neoforge.1.21.11.r0.jar")
+    localRuntime files("libs/tacz-1.2.0+neoforge.1.21.11.R1.jar")
     localRuntime files("libs/yet-another-config-lib-v3-3.8.2+1.21.11-neoforge.jar")
     localRuntime files("libs/sound-physics-remastered-neoforge-1.21.11-1.5.1.jar")
 

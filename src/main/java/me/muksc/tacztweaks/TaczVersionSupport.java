@@ -6,37 +6,35 @@ import java.util.regex.Pattern;
 /**
  * Strict TaCZ NeoForge 1.21.11 release-family validator.
  * <p>
- * Replaces the previous {@code String.startsWith} prefix check which would happily accept
- * any garbage text after the prefix (e.g. {@code 1.1.8+neoforge.1.21.11EVIL}) and could
- * not reliably distinguish the correct release family from Fabric builds, wrong MC lines
- * or malformed revision tags.
+ * The target dependency is TaCZ: Renovated, whose 1.21.11 line starts at
+ * {@code 1.2.0+neoforge.1.21.11.R1}. A prefix check would accept malformed suffixes and could
+ * not distinguish Fabric, wrong MC lines or malformed revision tags, so this validator matches
+ * the complete friendly version and compares the revision numerically.
  * <p>
  * Accepted form (case-insensitive on the {@code r} marker):
  * <pre>
- *     1.1.8+neoforge.1.21.11.&lt;r|R&gt;&lt;digits&gt;[ -&lt;alphanum/dot pre-release&gt; ]...
+ *     1.2.0+neoforge.1.21.11.&lt;r|R&gt;&lt;digits&gt;[ -&lt;alphanum/dot pre-release&gt; ]...
  * </pre>
  * Examples:
  * <ul>
- *   <li>{@code 1.1.8+neoforge.1.21.11.r0}  — current shipped dependency</li>
- *   <li>{@code 1.1.8+neoforge.1.21.11.R1}  — forward-compatible with later revisions</li>
- *   <li>{@code 1.1.8+neoforge.1.21.11.R2}  — same release line</li>
- *   <li>{@code 1.1.8+neoforge.1.21.11.r10} — numeric compare, R10 &gt; R2 (no lex. trap)</li>
- *   <li>{@code 1.1.8+neoforge.1.21.11.R2-hotfix.1} — allowed pre-release/build suffix</li>
+ *   <li>{@code 1.2.0+neoforge.1.21.11.R1}  — first 1.2.0 release on this line</li>
+ *   <li>{@code 1.2.0+neoforge.1.21.11.R2}  — same release line</li>
+ *   <li>{@code 1.2.0+neoforge.1.21.11.r10} — numeric compare, R10 &gt; R2 (no lex. trap)</li>
+ *   <li>{@code 1.2.0+neoforge.1.21.11.R2-hotfix.1} — allowed pre-release/build suffix</li>
  * </ul>
- * Rejected: wrong core version (1.1.9), wrong platform/mc family (fabric, neoforge.26.2),
- * missing or malformed revision ({@code .r}, {@code .rx}, {@code .r-1}), Fabric builds,
+ * Rejected: wrong core version (1.1.8 / 1.1.9), wrong platform/mc family (fabric, neoforge.26.2),
+ * missing or malformed revision ({@code .r}, {@code .rx}, {@code .r-1}, {@code .r0}), Fabric builds,
  * null, and any "prefix + arbitrary junk" string.
  * <p>
- * This is intentionally <b>not</b> the Fabric-side rule of "revision &ge; R2":
- * the NeoForge 1.21.11 release line ships {@code r0} as the baseline, so any non-negative
- * revision in the matching core/platform/mc family is accepted.
+ * The minimum is R1: unlike the old 1.1.8 NeoForge line (which shipped r0), Renovated 1.2.0 on
+ * NeoForge 1.21.11 first shipped as R1.
  */
 public final class TaczVersionSupport {
 
     /** Core TaCZ version this port is built against. */
-    public static final String EXPECTED_CORE_VERSION = "1.1.8";
+    public static final String EXPECTED_CORE_VERSION = "1.2.0";
 
-    /** Platform + Minecraft release family token after the '+', e.g. {@code neoforge.1.21.11}. */
+    /** Platform + Minecraft release file family token after the '+', e.g. {@code neoforge.1.21.11}. */
     public static final String EXPECTED_FAMILY = "neoforge.1.21.11";
 
     /**
@@ -51,17 +49,16 @@ public final class TaczVersionSupport {
                     + "$"
     );
 
-    /** Minimum accepted revision on the NeoForge 1.21.11 line. The shipped jar is r0. */
-    private static final int MIN_REVISION = 0;
+    /** Minimum accepted revision on the NeoForge 1.21.11 1.2.0 line. The first release is R1. */
+    private static final int MIN_REVISION = 1;
 
     private TaczVersionSupport() {
     }
 
     /**
      * @param version the raw {@code ModInfo.getVersion().toString()} for the {@code tacz} mod.
-     * @return {@code true} iff the version belongs to the supported NeoForge 1.21.11 release family
-     *         (core {@code 1.1.8}, platform {@code neoforge}, MC {@code 1.21.11}, well-formed revision
-     *         &ge; r0, and an optional sane pre-release suffix).
+     * @return {@code true} iff the version belongs to the supported NeoForge 1.21.11 1.2.0
+     *         release family (well-formed revision &ge; R1, and an optional sane suffix).
      */
     public static boolean isSupportedTaczVersion(String version) {
         if (version == null) return false;
@@ -78,6 +75,6 @@ public final class TaczVersionSupport {
 
     /** Human-readable expected version range, for error messages. */
     public static String expectedDisplay() {
-        return EXPECTED_CORE_VERSION + "+" + EXPECTED_FAMILY + ".r<n>  (r0, R1, R2, ...; numeric compare)";
+        return EXPECTED_CORE_VERSION + "+" + EXPECTED_FAMILY + ".R<n>  (R1 or later; numeric compare)";
     }
 }

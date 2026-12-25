@@ -21,22 +21,20 @@
 Mod 启动时执行严格校验,仅接受下列 release family 内的 TaCZ NeoForge 构建:
 
 ```
-1.1.8+neoforge.1.21.11.r<n>
+1.2.0+neoforge.1.21.11.<r|R><n>
 ```
 
 其中:
 
-- 核心版本 `1.1.8`、平台 `neoforge`、MC 版本 `1.21.11` 必须严格匹配;
-- revision 标记大小写均可(`r` / `R`),后接非负整数(`r0`、`R1`、`R2`、`r10` …);
+- 核心版本 `1.2.0`、平台 `neoforge`、MC 版本 `1.21.11` 必须严格匹配;
+- 这是 TaCZ: Renovated 1.2.0 的 1.21.11 线,首个发布为 `R1`,因此最低 revision 为 `R1`;
+- revision 标记大小写均可(`r` / `R`),后接整数(`R1`、`R2`、`r10` …);
 - revision 以**数值**比较,故 `R10` 正确大于 `R2`(无字典序陷阱);
-- 允许同 release family 的合理 hotfix/preview 后缀(例如 `r0-hotfix.1`);
-- 不接受 Fabric 版本字符串(如 `1.1.8+fabric.1.21.11.R2`)、
-  错误核心版本(如 `1.1.9+…`)、错误 MC 家族(如 `1.1.8+neoforge.26.2.R2`)、
-  缺失/畸形 revision(如 `…r`、`…rx`、`…r-1`),
+- 允许同 release family 的合理 hotfix/preview 后缀(例如 `R2-hotfix.1`);
+- 不接受旧 1.1.8 线、Fabric 版本字符串(如 `1.2.0+fabric.1.21.11.R2`)、
+  错误核心版本(如 `1.1.9+…`)、错误 MC 家族(如 `1.2.0+neoforge.26.2.R1`)、
+  缺失/畸形或低于 R1 的 revision(如 `…r0`、`…r`、`…rx`、`…r-1`),
   以及任何“正确前缀 + 任意垃圾文本”的拼接串。
-
-> 注意:NeoForge 线**不**使用 Fabric 侧的 “revision ≥ R2” 规则——NeoForge 1.21.11 线的基线 jar
-> 就是 `1.1.8+neoforge.1.21.11.r0`,因此 r0 起全部同 release family 版本均被接受。
 
 版本校验为单元测试覆盖,执行 `./gradlew test` 可回归。
 
@@ -95,7 +93,7 @@ build.bat --no-daemon
 
 `mods/` 放入:
 
-1. `tacz-1.1.8+neoforge.1.21.11.r0.jar`(TaCZ-Renovated 1.21.11;同 release family 的
+1. `tacz-1.2.0+neoforge.1.21.11.R1.jar`(TaCZ-Renovated 1.21.11 1.2.0;同 release family 的
    R1/R2/…/hotfix 亦受支持)
 2. `tacztweaks-2.14.2+neoforge.1.21.11.Beta-1-hotfix.jar`(本 mod)
 3. `yet_another_config_lib_v3-3.8.2+1.21.11-neoforge.jar`(必需,配置界面)

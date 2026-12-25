@@ -76,37 +76,25 @@ public abstract class SoundPlayManagerMixin {
         return tacztweaks$broadcastSound(entity, name, volume, pitch, distance, original);
     }
 
-    // 1.21.11 note: playReloadSound / playInspectSound no longer call the 5-arg
-    // playClientSound directly — they route through the private helper
-    // playCompositeAnimationContainerSound(entity, id), which in turn calls the 10-arg
-    // playClientSound(Entity, Identifier, F, F, I, Z, I, Z, Z, Z). Wrap that single
-    // choke point so reload & inspect sounds still broadcast with their real
-    // volume/pitch/distance. (Verified against TACZ 1.21.11 bytecode: exactly two call
-    // sites — playReloadSound and playInspectSound.)
-    private static final String PC10 = "Lcom/tacz/guns/client/sound/SoundPlayManager;playClientSound(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/resources/Identifier;FFIZIZZZ)Lcom/tacz/guns/client/sound/GunSoundInstance;";
-
-    @WrapOperation(method = "playCompositeAnimationContainerSound", at = @At(value = "INVOKE", target = PC10, remap = true), require = 0)
-    private static GunSoundInstance tacztweaks$playCompositeAnimationContainerSound$broadcast(Entity entity, Identifier name, float volume, float pitch, int distance, boolean mono, int concurrencyLimit, boolean trackEntity, boolean relative, boolean repeat, Operation<GunSoundInstance> original) {
-        if (Config.Tweaks.INSTANCE.audibleFirstPersonGunSounds() && name != null) NetworkHandler.INSTANCE.sendC2S(new ClientMessageBroadcastSound(name, volume, pitch, distance));
-        return original.call(entity, name, volume, pitch, distance, mono, concurrencyLimit, trackEntity, relative, repeat);
-    }
-
-    @WrapOperation(method = "playReloadSound", at = @At(value = "INVOKE", target = PC5, ordinal = 0, remap = true), require = 0)
+    // TaCZ 1.2.0's 1.21.11 build keeps the old Identifier-based sound API: playReloadSound and
+    // playInspectSound each call the 5-arg playClientSound(Entity, Identifier, F, F, I) twice
+    // directly (there is no SoundData / playCompositeAnimationContainerSound / 10-arg overload).
+    @WrapOperation(method = "playReloadSound", at = @At(value = "INVOKE", target = PC5, ordinal = 0, remap = true))
     private static GunSoundInstance tacztweaks$playReloadSound$broadcastEmpty(Entity entity, Identifier name, float volume, float pitch, int distance, Operation<GunSoundInstance> original) {
         return tacztweaks$broadcastSound(entity, name, volume, pitch, distance, original);
     }
 
-    @WrapOperation(method = "playReloadSound", at = @At(value = "INVOKE", target = PC5, ordinal = 1, remap = true), require = 0)
+    @WrapOperation(method = "playReloadSound", at = @At(value = "INVOKE", target = PC5, ordinal = 1, remap = true))
     private static GunSoundInstance tacztweaks$playReloadSound$broadcastTactical(Entity entity, Identifier name, float volume, float pitch, int distance, Operation<GunSoundInstance> original) {
         return tacztweaks$broadcastSound(entity, name, volume, pitch, distance, original);
     }
 
-    @WrapOperation(method = "playInspectSound", at = @At(value = "INVOKE", target = PC5, ordinal = 0, remap = true), require = 0)
+    @WrapOperation(method = "playInspectSound", at = @At(value = "INVOKE", target = PC5, ordinal = 0, remap = true))
     private static GunSoundInstance tacztweaks$playInspectSound$broadcastEmpty(Entity entity, Identifier name, float volume, float pitch, int distance, Operation<GunSoundInstance> original) {
         return tacztweaks$broadcastSound(entity, name, volume, pitch, distance, original);
     }
 
-    @WrapOperation(method = "playInspectSound", at = @At(value = "INVOKE", target = PC5, ordinal = 1, remap = true), require = 0)
+    @WrapOperation(method = "playInspectSound", at = @At(value = "INVOKE", target = PC5, ordinal = 1, remap = true))
     private static GunSoundInstance tacztweaks$playInspectSound$broadcastTactical(Entity entity, Identifier name, float volume, float pitch, int distance, Operation<GunSoundInstance> original) {
         return tacztweaks$broadcastSound(entity, name, volume, pitch, distance, original);
     }
