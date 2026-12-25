@@ -4,7 +4,7 @@
 # 用法：先 push tag（本线命名延续 (NEO)26.4_*，如 (NEO)26.4_BETA_1），再
 #   gh workflow run release.yml -f tag='<tag>' -f title='<标题>'
 # 正文取 docs/publish/RELEASE_NOTES.md（存在时；每次发版更新）。
-# 26.4 是编译级移植线：公开（非草稿）发布前必须完成
+# 26.4 已有离线编译/静态审计证据：公开（非草稿）发布前必须完成
 # docs/records/NEOFORGE_26_4_PORT_RECORD.md §7 的实机验收。
 
 name: release

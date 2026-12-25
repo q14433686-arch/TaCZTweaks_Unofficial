@@ -12,7 +12,7 @@ name: compile-check
 #   2) 只跑 compileJava，日志回推仅在 arena/** 分支（长期分支不被 ci-log 污染）；
 #   3) concurrency 取消同分支过期 run。
 # 与 build.yml 的分工：这里 2~3 分钟给出「编译是否红」，build 才做完整门禁与产物。
-# 本线为编译级移植（见 docs/records/NEOFORGE_26_4_PORT_RECORD.md），首跑结果
+# 本线已完成离线编译/静态审计（见 docs/records/NEOFORGE_26_4_PORT_RECORD.md），CI 首跑结果
 # 就是 26.4 适配的第一个硬证据。
 # ---------------------------------------------------------------------------
 

@@ -17,7 +17,7 @@ name: build
 #   * 版本一致性：与 consistency.yml 同一脚本（scripts/check_release_consistency.py）；
 #   * mod 图标：scripts/check_mod_icon.py。
 # 依赖获取：scripts/fetch_ci_dependencies.py（GitHub release / Modrinth / Maven Central）。
-# 26.4 为编译级移植线：本流程全绿 = 第一个编译证据，实机验证另行记录
+# 26.4 已完成离线编译/静态审计与单测；本流程全绿 = 首个完整 Gradle/CI 编译证据，实机验证另行记录
 # （docs/records/NEOFORGE_26_4_PORT_RECORD.md §7）。
 # ---------------------------------------------------------------------------
 
