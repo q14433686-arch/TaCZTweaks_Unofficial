@@ -7,22 +7,22 @@ import java.util.regex.Pattern;
  * Strict TaCZ NeoForge 26.1.2 release-family validator.
  * <p>
  * The target dependency is <a href="https://github.com/q14433686-arch/TaCZ_Renovated">TaCZ:
- * Renovated</a>, whose {@code 26.1.2} branch publishes {@code mod_version=1.1.8+neoforge.26.1.2.R1}.
+ * Renovated</a>, whose {@code 26.1.2} branch publishes {@code mod_version=1.2.0+neoforge.26.1.2.R1}.
  * A plain {@code String.startsWith} prefix check would accept any garbage suffix
- * (e.g. {@code 1.1.8+neoforge.26.1.2EVIL}) and could not distinguish Fabric builds, the
+ * (e.g. {@code 1.2.0+neoforge.26.1.2EVIL}) and could not distinguish Fabric builds, the
  * 1.21.11 / 26.2 lines, or malformed revision tags, so the check is a full regex plus a
  * numeric revision comparison.
  * <p>
  * Accepted form (case-insensitive on the {@code r} marker):
  * <pre>
- *     1.1.8+neoforge.26.1.2.&lt;r|R&gt;&lt;digits&gt;[ -&lt;alphanum/dot suffix&gt; ]...
+ *     1.2.0+neoforge.26.1.2.&lt;r|R&gt;&lt;digits&gt;[ -&lt;alphanum/dot suffix&gt; ]...
  * </pre>
  * Examples:
  * <ul>
- *   <li>{@code 1.1.8+neoforge.26.1.2.R1}  — current shipped dependency</li>
- *   <li>{@code 1.1.8+neoforge.26.1.2.R2}  — later revision, same line</li>
- *   <li>{@code 1.1.8+neoforge.26.1.2.r10} — numeric compare, R10 &gt; R2 (no lexicographic trap)</li>
- *   <li>{@code 1.1.8+neoforge.26.1.2.R1-hotfix.1} — allowed suffix</li>
+ *   <li>{@code 1.2.0+neoforge.26.1.2.R1}  — current shipped dependency</li>
+ *   <li>{@code 1.2.0+neoforge.26.1.2.R2}  — later revision, same line</li>
+ *   <li>{@code 1.2.0+neoforge.26.1.2.r10} — numeric compare, R10 &gt; R2 (no lexicographic trap)</li>
+ *   <li>{@code 1.2.0+neoforge.26.1.2.R1-hotfix.1} — allowed suffix</li>
  * </ul>
  * Rejected: {@code null}, empty, wrong core version ({@code 1.1.9}), wrong platform
  * ({@code fabric}), wrong Minecraft family ({@code 1.21.11}, {@code 26.2}), pre-R1
@@ -37,7 +37,7 @@ import java.util.regex.Pattern;
 public final class TaczVersionSupport {
 
     /** Core TaCZ version this port is built against. */
-    public static final String EXPECTED_CORE_VERSION = "1.1.8";
+    public static final String EXPECTED_CORE_VERSION = "1.2.0";
 
     /** Platform + Minecraft release family token after the '+', e.g. {@code neoforge.26.1.2}. */
     public static final String EXPECTED_FAMILY = "neoforge.26.1.2";
@@ -63,7 +63,7 @@ public final class TaczVersionSupport {
     /**
      * @param version the raw {@code ModInfo.getVersion().toString()} for the {@code tacz} mod.
      * @return {@code true} iff the version belongs to the supported NeoForge 26.1.2 release family
-     *         (core {@code 1.1.8}, platform {@code neoforge}, MC {@code 26.1.2}, well-formed
+     *         (core {@code 1.2.0}, platform {@code neoforge}, MC {@code 26.1.2}, well-formed
      *         revision &ge; R1, plus an optional sane suffix).
      */
     public static boolean isSupportedTaczVersion(String version) {

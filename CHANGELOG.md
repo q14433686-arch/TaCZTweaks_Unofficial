@@ -4,6 +4,12 @@ All notable changes to this unofficial port are tracked here. Release entries sh
 be user-facing and concise; keep detailed process notes in `docs/records/`,
 `docs/maintenance/` or the handoff/audit documents.
 
+## Unreleased - TaCZ: Renovated 1.2.0 compatibility (2026-12-26)
+
+- Retargeted the NeoForge 26.1.2 port at `TaCZ: Renovated 1.2.0+neoforge.26.1.2.R1`; the strict release-family gate and metadata now require core `1.2.0` and reject `1.1.8`.
+- Followed TaCZ 1.2.0 API changes: `InaccuracyType#movement`, `SoundData`-based `SoundPlayManager` mixins, 10-argument `GunSoundInstance` mono flag, six-argument combo `IMeleeWeapon#performAttack`, explicit overload descriptors for `CameraSetupEvent` / `EntityBulletRenderer` / `InaccuracyType`, and cache-based `RecoilModifier` diagrams (removed obsolete `RecoilModifierDiagramMixin`).
+- Kept the `RpmModifier` diagram hooks on `getPropertyDiagramsData` because the Renovated 26.1.2 jar still has the pre-`getDisplayRpm` structure.
+
 ## 2.14.2+neoforge.26.1.2.Beta-1 - Unreleased (source port, not yet built or tested)
 
 Loader port of the Fabric `26.1.2` branch (`2.14.2+fabric.26.1.2.Beta-1-hotfix`) to

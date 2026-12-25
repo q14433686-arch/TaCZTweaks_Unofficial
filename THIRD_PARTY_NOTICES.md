@@ -30,15 +30,16 @@ The following dependencies are used by this checkout to build and test against f
 26.1.2 targets. Checksums and download URLs for local binary inputs are pinned in
 [`RESOURCE_IMPORT_MANIFEST.tsv`](RESOURCE_IMPORT_MANIFEST.tsv).
 
-### TaCZ Refabricated Unofficial 1.1.8+fabric.26.1.2.R2
+### TaCZ: Renovated 1.2.0+neoforge.26.1.2.R1
 
-- File: `libs/TACZ-Refabricated-26.1.2-1.1.8+fabric.26.1.2.R2.jar`
-- Project: <https://github.com/q14433686-arch/TaCZ_Refabricated_Unofficial>
-- Release: <https://github.com/q14433686-arch/TaCZ_Refabricated_Unofficial/releases/tag/26.1.2_R2>
-- License declared by its `fabric.mod.json`: `GPL3 / CC BY-NC-ND 4.0`
-- SHA-256: `fcfdfe6e6356ae5f33c7a6a439ed656f2b9f1034d09cd850a2666c7399febf6f`
-- Use here: compile-only and test-runtime API/mixin target dependency. It is not nested into
-  this project's published jar; users must install the TaCZ Refabricated mod separately.
+- File: `libs/tacz-1.2.0+neoforge.26.1.2.R1.jar`
+- Project: <https://github.com/q14433686-arch/TaCZ_Renovated>
+- Release: <https://github.com/q14433686-arch/TaCZ_Renovated/releases/tag/26.1.2%E7%9A%84mod%E6%96%87%E4%BB%B6_1.2.0_R1>
+- License: GPL-3.0-only
+- SHA-256: `fb9b85553921dabd629eb5578d0d4745caf8784633c5df70bb50dbb1569c3016`
+- Use here: compile-only API/mixin target dependency. It is not nested into
+  this project's published jar; users must install TaCZ: Renovated separately.
+
 
 ### YetAnotherConfigLib 3.9.6+26.1-fabric
 

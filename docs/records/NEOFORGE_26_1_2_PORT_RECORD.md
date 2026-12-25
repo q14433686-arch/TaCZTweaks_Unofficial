@@ -199,3 +199,11 @@ python3 scripts/audit_port.py                -> 1 error / 63 warning
 2. `docs/` 下 `CONFIGURATION.md`、`SUPPORT.md`、`docs/data/*`、`docs/publish/*`、`AUDIT.md`、
    `PORTING_NOTES.md` 仍以 Fabric 口径书写，属于 WP-NF8 剩余工作。
 3. CI（`.github/workflows`）本分支尚无 workflow，需要按 NeoForge 构建重建。
+
+## TaCZ: Renovated 1.2.0 适配记录（2026-12-26）
+
+- 基线切到 `1.2.0+neoforge.26.1.2.R1`；`TaczVersionSupport`、单元测试、TOML、manifest、文档与 `audit_port.py` 的版本/产物校验改为核心 1.2.0 并拒绝 1.1.8。
+- 对照 Renovated 26.1.2 R1 产物字节码适配：`InaccuracyType#isMove` → `movement`（accessor + 调用点阈值 0.05）；`RecoilModifier` 1.2.0 直接读取 `ParameterizedCachePair` 缓存，移除 `RecoilModifierDiagramMixin` 并由共同 `RecoilModifierMixin#initCache` 负责加减后坐力；`SoundPlayManager` 使用 `SoundData` 重载，`GunDisplayInstance#getSoundData` 取代 `getSounds`，`GunSoundInstance` 额外记录 10 参构造器的 mono 标记；`IMeleeWeaponMixin` 改注入六参 combo 重载并调用 `getAttackInfo(action, combo)`；CameraSetupEvent/EntityBulletRenderer/InaccuracyType 等重载目标均写显式描述符。
+- 本线差异（坑）：Renovated 26.1.2 的 `RpmModifier` 仍把 `getRoundsPerMinute` / `AttachmentCacheProperty#getCache` 采样放在 `getPropertyDiagramsData` 内，没有 26.3+ 的 `getDisplayRpm`，所以 RPM 图表/RPS 两个 mixin 继续挂旧方法，不能照抄 26.3 的 `getDisplayRpm` 改法。
+- 本线差异（坑）：26.2/26.1.2 的 `playReloadSound`/`playInspectSound` 不直接调用 5 参 `playClientSound`，而是统一经过私有 `playCompositeAnimationContainerSound` → 10 参 `playClientSound(Entity, SoundData, FFIZIZZZ)`；`SoundPlayManagerMixin` 的换弹/检视广播必须包这个复合入口（与 Fabric 1.21.11 的 SD10 写法一致），不能再包 reload/inspect 内的 SD5 调用。
+- 验证：`scripts/audit_port.py --strict` 0 error / 0 warning；`scripts/check_release_consistency.py`、`check_mod_icon.py` 通过；12 项 JUnit 单测全部通过；本机当时无法连通 `maven.neoforged.net` 拉取 NeoForm，未能在本地跑完整 Gradle 构建，改用已安装的 NeoForge 26.1.2.130 运行时与全部依赖 jar 对全部 Kotlin/Java 源码做了离线编译校验并通过。

@@ -97,8 +97,9 @@ def check_metadata() -> tuple[dict[str, str], str]:
             fail(f"neoforge.mods.toml is missing {fragment}")
 
     gate = (ROOT / "src/main/java/me/muksc/tacztweaks/TaczVersionSupport.java").read_text(encoding="utf-8")
-    if 'EXPECTED_FAMILY = "neoforge.26.1.2"' not in gate:
-        fail("TaczVersionSupport no longer targets the neoforge.26.1.2 release family")
+    if ('EXPECTED_CORE_VERSION = "1.2.0"' not in gate
+            or 'EXPECTED_FAMILY = "neoforge.26.1.2"' not in gate):
+        fail("TaczVersionSupport no longer targets the TaCZ 1.2.0 / neoforge.26.1.2 release family")
     return props, meta
 
 

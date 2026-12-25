@@ -195,7 +195,7 @@ def sha256Of = { File f ->
 /** Required compile-time jars: resolved file (may be null), what to look for, where to get it. */
 ext.requiredLocalDependencies = [
         [jar: taczJar, what: 'TaCZ: Renovated (name must contain "tacz" and "neoforge")',
-         source: 'https://github.com/q14433686-arch/TaCZ_Renovated/releases/tag/26.1.2_R1'],
+         source: 'https://github.com/q14433686-arch/TaCZ_Renovated/releases/tag/26.1.2的mod文件_1.2.0_R1'],
         [jar: yaclJar, what: 'YetAnotherConfigLib (name must contain "config lib" or "yacl"; separators ignored)',
          source: 'CurseForge/Modrinth: YetAnotherConfigLib "3.9.6 for neoforge 26.1"'],
         [jar: soundPhysicsJar, what: 'Sound Physics Remastered (name must contain "sound physics" and "neoforge")',

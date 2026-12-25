@@ -53,7 +53,7 @@ git checkout 26.1.2-neoforge
 而不是抛出几百条 `Unresolved reference: tacz / dev / com.sonicether`）：
 
 ```
-libs/tacz-1.1.8+neoforge.26.1.2.R1.jar                  # https://github.com/q14433686-arch/TaCZ_Renovated/releases/tag/26.1.2_R1
+libs/tacz-1.2.0+neoforge.26.1.2.R1.jar                  # https://github.com/q14433686-arch/TaCZ_Renovated/releases/tag/26.1.2_R1
 libs/yet-another-config-lib-v3-3.9.6+26.1-neoforge.jar  # CurseForge YACL «3.9.6 for neoforge 26.1»（配置屏 dev.isxander.yacl3.*）
 libs/sound-physics-remastered-neoforge-1.5.1+26.1.2.jar # CurseForge «[NEOFORGE][26.1.2] 1.5.1+26.1.2»（运行期可选，但兼容层直接引用 com.sonicether.*，编译必需）
 libs/commons-math3-3.6.1.jar                            # https://repo1.maven.org/maven2/org/apache/commons/commons-math3/3.6.1/commons-math3-3.6.1.jar
@@ -144,7 +144,7 @@ python scripts/check_server_log.py run/logs/latest.log
 |---|---|
 | `Missing required compile dependencies ...` | 依赖未放好或文件名不对，见第 3 步 |
 | 大量 `Unresolved reference 'tacz' / 'dev' / 'xjqsh'` | 同上：`libs/` 里缺 jar；补齐后重新构建 |
-| 启动即抛 `TaCZ Tweaks requires TaCZ 1.1.8+neoforge.26.1.2.R<n>` | 安装的 TaCZ 不是 NeoForge 26.1.2 线（可能是 Fabric 版或 1.21.11/26.2 版） |
+| 启动即抛 `TaCZ Tweaks requires TaCZ 1.2.0+neoforge.26.1.2.R<n>` | 安装的 TaCZ 不是 NeoForge 26.1.2 线（可能是 Fabric 版或 1.21.11/26.2 版） |
 | `invalid source release 25` / `UnsupportedClassVersionError` | Gradle daemon 用了旧 JDK：`gradlew --stop`，确认 `gradlew --version` 的 JVM 为 25 |
 | Vineflower/反编译 OOM | 构建脚本已 `disableRecompilation = true`；如需 IDE 源码请在大内存机器上改回 false |
 | Daemon 内存不足 | 调大 `gradle.properties` 的 `org.gradle.jvmargs` |

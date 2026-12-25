@@ -11,7 +11,7 @@ run for the stated versions.
 |---|---|---|---:|---|---|
 | Minecraft | hard platform | `26.1.2` | yes | source/static | No other Minecraft versions are declared. |
 | NeoForge | hard dependency | `[26.1.2.97,)` | yes | source/static | Built against the same NeoForge build as TaCZ: Renovated 26.1.2. |
-| TaCZ: Renovated | hard dependency | `1.1.8+neoforge.26.1.2.R<n>` with `n >= 1` | required | source/static (all 75 mixin target classes and 56 TaCZ-owned `@At` targets located in the R1 source tree) | Descriptor-level verification against the shipped jar is still outstanding. |
+| TaCZ: Renovated | hard dependency | `1.2.0+neoforge.26.1.2.R<n>` with `n >= 1` | required | source/static (all 75 mixin target classes and 56 TaCZ-owned `@At` targets located in the R1 source tree) | Descriptor-level verification against the shipped jar is still outstanding. |
 | YetAnotherConfigLib | hard dependency (client) | `3.9.6 for neoforge 26.1` | required | source/static | Runtime mod is not nested; users must install it. |
 | Kotlin stdlib | embedded | `2.4.10` via `jarJar` | yes | source/static | NeoForge has no Fabric Language Kotlin; conflicts with other embedders are untested. |
 | Sound Physics Remastered | optional compat | `>=1.5.1 <1.6.0` NeoForge 26.1.2 | when present | source/static | Class names were not re-checked against the NeoForge build. |

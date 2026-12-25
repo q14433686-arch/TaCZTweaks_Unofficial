@@ -73,7 +73,7 @@ authors. Install the exact dependencies listed below before filing issues. Start
 |---|---|---|
 | 必需 | Minecraft | 26.1.2 |
 | 必需 | NeoForge | 26.1.2.97 或更高的 26.1.2.x |
-| 必需 | [UNOFFICIAL] TaCZ: Renovated | `1.1.8+neoforge.26.1.2.R<n>`，n >= 1（接受 R1 及同发布系列的后续 revision；Minecraft 版本、TaCZ 核心版本和 neoforge release family 严格匹配） |
+| 必需 | [UNOFFICIAL] TaCZ: Renovated | `1.2.0+neoforge.26.1.2.R<n>`，n >= 1（接受 R1 及同发布系列的后续 revision；Minecraft 版本、TaCZ 核心版本和 neoforge release family 严格匹配） |
 | 必需（客户端） | YetAnotherConfigLib | 3.9.6 for neoforge 26.1 |
 | 可选 | Sound Physics Remastered | 1.5.1+26.1.2 NeoForge |
 | 可选 | First Aid New | >=1.2.8、<1.3.0 NeoForge 26.1 |
@@ -81,7 +81,7 @@ authors. Install the exact dependencies listed below before filing issues. Start
 | 运行环境 | Java | >=25 |
 
 > TaCZ 版本门禁由 `TaczVersionSupport` 在模组构造期执行：接受
-> `1.1.8+neoforge.26.1.2.R<n>`（`n >= 1`，revision 数值比较，允许 `-hotfix.1` 之类后缀），
+> `1.2.0+neoforge.26.1.2.R<n>`（`n >= 1`，revision 数值比较，允许 `-hotfix.1` 之类后缀），
 > 拒绝 Fabric 版本串、1.21.11 / 26.2 家族、错误核心版本与畸形 revision。
 > 注意与 Fabric 分支（`>= R2`）和 NeoForge 1.21.11 分支（`>= r0`）的阈值不同：
 > NeoForge 26.1.2 线的首个发行版就是 R1。
