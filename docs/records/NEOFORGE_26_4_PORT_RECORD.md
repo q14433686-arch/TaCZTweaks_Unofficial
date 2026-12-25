@@ -117,10 +117,16 @@
   （仅提示两个未出现的可选件 manifest 行）；`check_mod_icon.py`：OK（512x512，SHA-256
   `c8591fdd552d0bbad05cd8a60136faf89d5e9fd6d0dab08eb96fa04439c6db9d`）。
 - 纯 JDK Kotlin 单测（`TaczVersionSupportTest` 等）：11 found / 11 succeeded / 0 failed。
-- 完整 `./gradlew --offline test` 已尝试，但在 `:createMinecraftArtifacts` 因
+- 完整 `./gradlew --offline test` 在本地已尝试，但在 `:createMinecraftArtifacts` 因
   `java.net.ConnectException` / `UnresolvedAddressException`（解析不到
-  `maven.neoforged.net`）失败，属于网络不可达而非源码错误；GitHub Actions 四条工作流、
-  26.4 客户端启动、26.4 专服启动、实机玩法测试同样未执行。本记录不把这些写成已通过。
+  `maven.neoforged.net`）失败，属于网络不可达而非源码错误。
+- GitHub Actions（远端 `q14433686-arch/TaCZTweaks_Unofficial` 的 `26.4-neoforge` 分支）：
+  首次 `build` / `compile-check` 在 “Fetch binary dependencies into libs/” 失败——脚本按
+  Modrinth API 取 26.4 最新文件时选中了同时列入 26.4 的 SPR `1.5.5+26.4.1`，落到
+  `1.5.4+26.4` 文件名后 SHA-256 不匹配。把 `fetch_ci_dependencies.py` 改为直接下载 manifest
+  固定 URL 并校验摘要后，`consistency`、`compile-check` 与完整 `build` 均通过
+  （提交 `92ceb2f`）。26.4.1 线已同步同一修复（提交 `5f3c360`）。
+- 26.4 客户端启动、26.4 专服启动、实机玩法测试仍未执行；本记录不把这些写成已通过。
 
 ## 5. 26.4 独有坑点速查（以后移植先看这里）
 
@@ -153,11 +159,19 @@
     `^\(NEO\)26\.3` 不会中的普通 `26.3` 替换；改完必须全仓 `git grep -F '26\.3'` 与
     `git grep -F 26.3` 双重检查，并单独审计 `RESOURCE_IMPORT_MANIFEST.tsv`（旧模板里常有
     pending 占位，需用实际下载件回填）。
+11. **CI 依赖抓取不要按 Modrinth “游戏版本最新”选版**：Modrinth 的 `game_versions` 是集合，
+   SPR `1.5.5+26.4.1`（`XFq40QNM`）同时列出 `26.4` 与 `26.4.1`，会排在 `1.5.4+26.4`
+   （`Dzwk42Bd`）前面；按“最新”下载会把它塞进 `1.5.4+26.4` 文件名并触发 SHA-256 不匹配。
+   现 `fetch_ci_dependencies.py` 直接下载 manifest 的固定 `source_url`（GitHub /
+   `cdn.modrinth.com` / Maven Central）并校验摘要；升级依赖时 URL 与 SHA 必须成对更新。
+12. **CI 触发提示**：`build`/`compile-check` 的 `paths-ignore` 忽略 `docs/**` 与 `**/*.md`；
+   只改文档不会重跑编译门禁，需改源码/脚本或改 `.github/workflows/*.yml` 才能触发。
 
 ## 6. 后续验收清单（尚未完成项）
 
-1. 完整 `./gradlew test build`（或 CI 四条工作流）通过，确认 `checkModIcon` /
-   `checkVendoredDependencies` / `checkJarContents` 全绿。
+1. ~~完整 `./gradlew test build`（或 CI 四条工作流）通过~~：已由本地离线编译/单测与
+   GitHub Actions `build` / `compile-check` / `consistency` 全绿完成，确认 `checkModIcon` /
+   `checkVendoredDependencies` / `checkJarContents` 随 `build` 全绿。
 2. 26.4 客户端启动日志无 `MixinApplyError` / `InvalidInjectionException` /
    `Scanned 0 target(s)`；专服到 `Done (...)!`。
 3. 实机回归：开枪/换弹/开镜/卸弹、盾牌格挡耐久与禁用、子弹粒子（含 SNBT 粒子）、

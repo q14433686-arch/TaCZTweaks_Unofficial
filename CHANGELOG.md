@@ -69,12 +69,16 @@ publishing a release. Detailed pitfalls are recorded in `docs/records/NEOFORGE_2
   `AUDIT: 0 error(s), 0 warning(s)`.
 - `python scripts/check_release_consistency.py`: `RELEASE CONSISTENCY: OK`; icon gate OK.
 - Pure-JDK Kotlin unit tests (version gate etc.): 11 found, 11 succeeded, 0 failed.
+- GitHub Actions on `26.4-neoforge`: `consistency`, `compile-check` and full `build` all green
+  (first run failed in dependency fetch because the Modrinth API picked SPR `1.5.5+26.4.1` under
+  game version 26.4; `fetch_ci_dependencies.py` now downloads the pinned manifest URLs and
+  verifies SHA-256, after which all three workflows passed).
 
 ### Still open
 
-- Full `./gradlew build` / CI four workflows, 26.4 client launch, dedicated-server boot, and
-  gameplay re-test against TaCZ: Renovated 1.2.0 R1 (including LRTactical melee, shield
-  durability, RPM refit diagram and optional compat runtime).
+- 26.4 client launch, dedicated-server boot, and gameplay re-test against TaCZ: Renovated 1.2.0
+  R1 (including LRTactical melee, shield durability, RPM refit diagram and optional compat
+  runtime).
 
 ## 2.14.2+neoforge.26.2.Beta-1 - Unreleased (build PASS; client gameplay smoke-tested)
 

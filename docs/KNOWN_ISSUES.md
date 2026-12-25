@@ -1,16 +1,15 @@
 # Known issues and validation gaps
 
-## Compile-level port; nothing has run on 26.4 yet
+## Offline/CI-verified port; nothing has run on a 26.4 client yet
 
-The 26.4 line is a compile-level port produced in a sandbox without JDK or outbound build network.
-No `gradlew build`, no client launch, no dedicated-server start and no gameplay scenario has been
-executed for this line. The 26.2 line's build/smoke results do not carry over. Everything below is
-a gap to close, not a regression that was observed.
+On 2026-12-26 the 26.4 line passed offline Kotlin/Java compilation, the strict audit against the
+26.4.0.34-beta patched jar, the consistency/icon gates, 11 pure-JDK unit tests, and the GitHub
+Actions `compile-check`, `build` and `consistency` workflows. No client launch, dedicated-server
+start and gameplay scenario has been executed for this line. The 26.2 line's smoke results do not
+carry over. Everything below is a gap to close, not a regression that was observed.
 
 Outstanding (in dependency order):
 
-- first green CI `build` (`.github/workflows/build.yml`) including unit tests and release gates;
-- `scripts/audit_port.py --strict` against the real 26.4 jars (currently WARN-downgraded without jars);
 - dedicated-server startup and `scripts/check_server_log.py` showing `Done (...)!`;
 - a per-scenario record for gun / ADS / reload / unload / config screen / datapack reload;
 - runtime matrices for Sound Physics, First Aid, Pillager's Gun and protection mods.
@@ -63,7 +62,7 @@ from a dedicated server is unsupported.
 ## Kotlin runtime is embedded
 
 NeoForge has no Fabric Language Kotlin equivalent here. The release jar uses `jarJar` for
-`kotlin-stdlib 2.4.10`; the Gradle jar-content gate will run on the first CI build. Coexistence with
+`kotlin-stdlib 2.4.10`; the Gradle jar-content gate passed in CI. Coexistence with
 arbitrary other mods embedding different Kotlin versions is untested on this line.
 
 ## Removed legacy switches

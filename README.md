@@ -13,13 +13,14 @@ TaCZ Tweaks v2.14.2 的**非官方 NeoForge 26.4 社区移植**，目标依赖�
 游戏语义来自本仓库 Fabric `26.4` 姊妹线；加载器实现继承已通过 26.2 实机验证的
 NeoForge 骨架，再针对 26.4 API、依赖和 mixin 目标更新。
 
-> **26.4 验证状态：已完成离线编译、严格静态审计与纯 JDK 单测，尚未实机。**
+> **26.4 验证状态：离线编译、严格静态审计、纯 JDK 单测与 GitHub Actions CI（build / compile-check / consistency）均已通过；尚未实机。**
 > 2026-12-26 已按 TaCZ: Renovated 26.4 R1（1.2.0）与 26.4 的 Minecraft/NeoForge API
-> 逐项适配，并用维护者机器上的 26.4 依赖实际跑通：离线 Kotlin+Java 主源码编译
+> 逐项适配，并在维护者机器与 GitHub Actions CI 上跑通：离线 Kotlin+Java 主源码编译
 > （exit 0）、`audit_port.py --strict` 对 26.4.0.34-beta patched jar 0 error/0 warning、
-> `check_release_consistency.py` OK、图标门禁 OK、11 项版本门单测全部通过。
-> 完整 `gradlew build`/CI、26.4 客户端与专服、游戏内验证仍由 CI 与维护者补做；26.2 线的
-> 构建/实机证据不适用于 26.4。执行记录（含 26.4 独有坑点）见
+> `check_release_consistency.py` OK、图标门禁 OK、11 项版本门单测全部通过； CI 的
+> `compile-check` 与完整 `build` 产物的工作流均为绿色。
+> 26.4 客户端与专服、游戏内验证仍由维护者补做；26.2 线的构建/实机证据不适用于 26.4。
+> 执行记录（含 26.4 独有坑点）见
 > [`docs/records/NEOFORGE_26_4_PORT_RECORD.md`](docs/records/NEOFORGE_26_4_PORT_RECORD.md)。
 
 [文档索引](docs/README.md) · [安装与构建](BUILD.md) ·
@@ -94,11 +95,7 @@ python3 scripts/audit_port.py --strict
 ./gradlew build
 ```
 
-26.4 线当前到「离线编译 + 严格静态审计 + 单测通过」一级：本轮已用实际 libs 依赖跑通
-离线 Kotlin/Java 编译、`audit_port.py --strict`（含 26.4 patched Minecraft jar）、
-`check_release_consistency.py` 与版本门单测；完整 `gradlew build`/CI 四条流程
-（`.github/workflows/`，与 TaCZ 移植仓同款 compile-check / build / consistency / release）
-与游戏内验证由 CI 与维护者按 `docs/records/NEOFORGE_26_4_PORT_RECORD.md` 清单补做。
+26.4 线当前到「离线编译 + 严格静态审计 + 一致性/图标门禁 + 11 项单测 + GitHub Actions `build` / `compile-check` / `consistency` 全绿」一级：完整 `gradlew build` 已在 CI 通过；26.4 客户端与专服、游戏内验证仍由维护者按 `docs/records/NEOFORGE_26_4_PORT_RECORD.md` 清单补做。
 详细步骤与产物位置见 [`BUILD.md`](BUILD.md)。
 
 ## 许可与反馈

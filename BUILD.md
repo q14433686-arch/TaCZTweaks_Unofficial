@@ -4,10 +4,11 @@
 TaCZ: Renovated `1.2.0+neoforge.26.4.R1`。当前产物版本：
 `2.14.2+neoforge.26.4.Beta-1`。
 
-> 26.4 线是编译级移植：移植沙箱没有 JDK 25 与出网构建，`gradlew build` 尚未在本地复跑；
-> 构建与发布门禁由 `.github/workflows/` 的 CI 承担，游戏内验证由维护者按
-> `docs/records/NEOFORGE_26_4_PORT_RECORD.md` §7 清单补做。26.2 线的构建/实机结论不自动
-> 适用于 26.4。
+> 26.4 线已完成离线编译、严格静态审计、纯 JDK 单测，并通过 GitHub Actions 的 `compile-check`、
+> `build` 与 `consistency` 工作流（首次 CI 的依赖抓取曾因 Modrinth 取“26.4 最新”误选 SPR
+> 1.5.5+26.4.1 而失败，已改为按 manifest 固定 URL 下载并校验 SHA-256）；本机 `gradlew build`
+> 仍因无法解析 `maven.neoforged.net` 不可用。游戏内验证由维护者按
+> `docs/records/NEOFORGE_26_4_PORT_RECORD.md` §6 清单补做。26.2 线的实机结论不自动适用于 26.4。
 
 ## 1. 环境
 
