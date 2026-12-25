@@ -2,11 +2,11 @@ name: build
 
 # 上线方式：沙箱 Agent 的 token 无 `workflows` 权限（push 会被 remote 拒收），
 # 与 TaCZ_Renovated 各线一致，请走 GitHub 网页：仓库 → Add file → Create new file →
-# 路径 `.github/workflows/{name}.yml` → 粘贴本文件全文 → commit 到 26.4-neoforge 分支。
-# 上线后 push/PR 会自动触发；本文件在上线前沿 `26.4-neoforge` 的工作树随移植记录保留。
+# 路径 `.github/workflows/{name}.yml` → 粘贴本文件全文 → commit 到 26.4.1-neoforge 分支。
+# 上线后 push/PR 会自动触发；本文件在上线前沿 `26.4.1-neoforge` 的工作树随移植记录保留。
 
 # ---------------------------------------------------------------------------
-# 26.4 线完整构建门禁（布局对齐 TaCZ_Renovated 移植仓的 build）：
+# 26.4.1 线完整构建门禁（布局对齐 TaCZ_Renovated 移植仓的 build）：
 #   静态自检 → 拉取 libs/ → ./gradlew build（含单测与 Gradle 发布门禁）→ 上传产物。
 # 静态自检逐条按本仓实际树核对过：
 #   * mixin 完整性：tacztweaks.mixins.json 列出的类必须真实存在；
@@ -17,8 +17,8 @@ name: build
 #   * 版本一致性：与 consistency.yml 同一脚本（scripts/check_release_consistency.py）；
 #   * mod 图标：scripts/check_mod_icon.py。
 # 依赖获取：scripts/fetch_ci_dependencies.py（GitHub release / Modrinth / Maven Central）。
-# 26.4 为编译级移植线：本流程全绿 = 第一个编译证据，实机验证另行记录
-# （docs/records/NEOFORGE_26_4_PORT_RECORD.md §7）。
+# 26.4.1 已完成离线编译/静态审计与单测；本流程全绿 = 首个完整 Gradle/CI 编译证据，实机验证另行记录
+# （docs/records/NEOFORGE_26_4_1_PORT_RECORD.md §7）。
 # ---------------------------------------------------------------------------
 
 permissions:
@@ -28,7 +28,7 @@ on:
   push:
     branches:
       - 'arena/**'
-      - '26.4*'
+      - '26.4.1*'
     paths-ignore:
       - 'build-reports/**'
       - 'docs/**'
@@ -136,7 +136,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           # artifact 名不能含 '/'（arena 分支名带斜杠），所以只放 MC 版本 + sha
-          name: TaCZTweaks-26.4-${{ github.sha }}
+          name: TaCZTweaks-26.4.1-${{ github.sha }}
           path: |
             build/libs/*.jar
             build/example-pack/*.zip

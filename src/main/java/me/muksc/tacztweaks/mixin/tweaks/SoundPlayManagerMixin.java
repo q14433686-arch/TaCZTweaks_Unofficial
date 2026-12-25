@@ -30,7 +30,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  *       fire-select / melee / dry-fire) to other players in multiplayer.</li>
  * </ul>
  *
- * <p>TaCZ 1.2.0 (26.4 R1-hotfix2) moved gun sound playback from raw
+ * <p>TaCZ 1.2.0 (26.4.1 R1-hotfix2) moved gun sound playback from raw
  * {@code Identifier} to {@code SoundData}: every {@code play*Sound} helper now passes a
  * resolved {@link SoundData} into
  * {@code playClientSound(Entity, SoundData, float, float, int)} (or the nine-argument

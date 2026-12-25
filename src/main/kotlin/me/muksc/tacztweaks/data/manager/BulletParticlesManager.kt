@@ -127,7 +127,7 @@ object BulletParticlesManager : BaseDataManager<BulletParticles>(
             // 26.2 把粒子参数改成了 SNBT/codec 格式（如 minecraft:block{block_state:"..."}），
             // 旧语法或第三方包的错误语法在这里解析失败。粒子只是视觉效果，解析失败
             // 绝不能拖垮实体 tick —— 记日志并跳过即可。
-            // 26.4 移除了 ParticleArgument.readParticle(reader, registries)，改为按
+            // 26.4.1 移除了 ParticleArgument.readParticle(reader, registries)，改为按
             // 注册表里 ParticleType.codec() 解析同一个 "<id>{SNBT}" 语法（仍兼容无参数写法）。
             logger.error("Failed to parse bullet particle '{}': {}", particleString, e.message)
             return

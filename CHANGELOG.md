@@ -3,16 +3,17 @@
 All notable changes to this unofficial port are tracked here. Detailed evidence belongs in
 `docs/records/`; this file does not upgrade unperformed tests into support claims.
 
-## Unreleased - NeoForge 26.4 / TaCZ: Renovated 1.2.0 compatibility (2026-12-26)
+## Unreleased - NeoForge 26.4.1 / TaCZ: Renovated 1.2.0 compatibility (2026-12-26)
 
-The 26.4 NeoForge line is adapted to the reissued TaCZ: Renovated `1.2.0+neoforge.26.4.R1`
-target without changing this mod's `mod_version` (`2.14.2+neoforge.26.4.Beta-1`), tagging, or
-publishing a release. Detailed pitfalls are recorded in `docs/records/NEOFORGE_26_4_PORT_RECORD.md`.
+The 26.4.1 NeoForge line is adapted to the reissued TaCZ: Renovated `1.2.0+neoforge.26.4.1.R1`
+target. This is a new line, so its branch suffix is `2.14.2+neoforge.26.4.1.Beta-1` (same `2.14.2`
+base and `Beta-1` pre-release convention as 26.4); no tag was created and no release was published.
+Detailed pitfalls are recorded in `docs/records/NEOFORGE_26_4_1_PORT_RECORD.md`.
 
 ### Changed - TaCZ: Renovated 1.2.0 R1
 
 - Version gate: `TaczVersionSupport` requires core `1.2.0` and accepts only
-  `1.2.0+neoforge.26.4.R<n>` (`n >= 1`); `1.1.8+neoforge.26.4.*` builds and malformed
+  `1.2.0+neoforge.26.4.1.R<n>` (`n >= 1`); `1.1.8+neoforge.26.4.1.*` builds and malformed
   suffixes are rejected.
 - `InaccuracyTypeAccessor` / `TaCZTweaks#getInaccuracyTypes`: follow 1.2.0's
   `InaccuracyType#isMove` -> `movement` rename and test `movement(entity) > 0.05`.
@@ -30,49 +31,56 @@ publishing a release. Detailed pitfalls are recorded in `docs/records/NEOFORGE_2
   `GunDisplayInstance#getSoundData`; mono marking also covers the 10-argument
   `GunSoundInstance` constructor used by the real gun-fire path.
 
-### Changed / fixed - Minecraft 26.4 and NeoForge 26.4.0.34-beta
+### Changed / fixed - Minecraft 26.4.1 and NeoForge 26.4.1.5-beta
 
-- `CrawlPitchController` and `AvatarRendererMixin`: `Mth.clamp` was removed in 26.4; replaced
+- `CrawlPitchController` and `AvatarRendererMixin`: `Mth.clamp` was removed in 26.4.1; replaced
   with Java 21+ `Math.clamp` (identical float/double overloads).
-- `LivingEntityMixin`: 26.4 makes both `BlocksAttacks#resolveBlockedDamage` and
+- `LivingEntityMixin`: 26.4.1 makes both `BlocksAttacks#resolveBlockedDamage` and
   `LivingEntity#applyItemBlocking` return `Optional<Float>` (empty when not blocked). The
   shield-damage wrap now preserves `Optional<Float>` instead of collapsing it to a primitive.
-  Bytecode of `minecraft-client-patched-26.4.0.34-beta.jar` shows `applyItemBlocking` calls
-  only the NeoForge six-argument `hurtBlockingItem(..., float, int)` overload; the dead vanilla
-  five-argument wrapper was removed from this line.
+  NeoForge's 26.4.x patch makes `LivingEntity#applyItemBlocking` call only the six-argument
+  `hurtBlockingItem(..., float, int)` overload (source-verified against the NeoForge `26.4.x`
+  `BlocksAttacks.java.patch` and `LivingEntity.java.patch`). The unpatched 26.4.1 Fabric vanilla
+  jar used for offline compilation/audit has only the five-argument vanilla method, so the
+  strict audit reports exactly those two expected unresolved six-argument targets; the dead
+  vanilla five-argument wrapper was removed from this line.
 - `GunSoundInstanceMixin`: vanilla/TaCZ `GunSoundInstance` override renamed
   `getOrResolve` -> `resolveAndSelectSound`; the mono marker now targets the new name.
-- `BulletParticlesManager`: 26.4 removed `ParticleArgument.readParticle`. Particle strings are
+- `BulletParticlesManager`: 26.4.1 removed `ParticleArgument.readParticle`. Particle strings are
   parsed manually from `<id>{SNBT}` with `Identifier.read`, `BuiltInRegistries.PARTICLE_TYPE`,
   `NbtOps`, `TagParser`, `RegistryOps` and `ParticleType.codec().codec()`, keeping the existing
   "log and skip on parse failure" behaviour.
 - Kotlin data/config codecs (`SyncableCodecConfig`, `SyncableEntryAddable`,
   `SyncableJsonFileCodecConfig`, `DispatchCodec`, `Util.singleOrListCodec`): add the `T : Any`
-  generic bounds matching the Fabric 26.4 sibling, while staying on Kotlin `2.4.10` (the
+  generic bounds matching the Fabric 26.4.1 sibling, while staying on Kotlin `2.4.10` (the
   bounds compile cleanly under K2 2.4.10 and no Kotlin 2.5 artifact is required by this line).
-- 26.4 loader baseline inherited from the 26.3 branch: `EntityRenderer#shouldRender` trailing
+- 26.4.1 loader baseline inherited from the 26.3 branch: `EntityRenderer#shouldRender` trailing
   `float partialTicks`, `InputConstants.Type.KEYBOARD` key bindings, `EnderMan` -> `Enderman`,
   manual `FriendlyByteBuf` collection codecs, and `Inventory#placeItemBackInInventory(...,
   Prediction.SERVER_ONLY)`.
-- Dependencies pinned to fetched, SHA-256-verified 26.4 artifacts:
-  `tacz-1.2.0+neoforge.26.4.R1.jar`, YACL `3.9.12+26.4-neoforge` (range `[3.9.12,3.10.0)`),
-  Sound Physics Remastered `1.5.4+26.4` (range `[1.5.4,1.6.0)`), plus existing
+- Dependencies pinned to fetched, SHA-256-verified 26.4.1 artifacts:
+  `tacz-1.2.0+neoforge.26.4.1.R1.jar`, YACL `3.9.12+26.4-neoforge` (range `[3.9.12,3.10.0)`),
+  Sound Physics Remastered `1.5.5+26.4.1` (range `[1.5.5,1.6.0)`), plus existing
   `commons-math3-3.6.1.jar`. `gradle.properties`, `build.gradle`, `neoforge.mods.toml`,
   `RESOURCE_IMPORT_MANIFEST.tsv`, audit/consistency scripts, CI workflows, `docs/ci/`, README,
-  BUILD, COMPATIBILITY, LICENSES and notices now carry 26.4 metadata.
+  BUILD, COMPATIBILITY, LICENSES and notices now carry 26.4.1 metadata.
 
 ### Verified in this round (2026-12-26, maintainer machine)
 
-- Offline Kotlin + Java main-source compilation against the 26.4.0.34-beta runtime and the
-  actual `libs/` jars: `KOTLIN EXIT 0`, `JAVAC EXIT 0`.
-- `python scripts/audit_port.py --strict --minecraft-jar .../minecraft-client-patched-26.4.0.34-beta.jar`:
-  `AUDIT: 0 error(s), 0 warning(s)`.
+- Offline Kotlin + Java main-source compilation using the unpatched 26.4.1 Fabric client jar,
+  the NeoForge 26.4.0.34-beta library set and the actual `libs/` 26.4.1 jars: `KOTLIN EXIT 0`,
+  `JAVAC EXIT 0`.
+- `python scripts/audit_port.py --strict --minecraft-jar <26.4.1 Fabric client jar>`:
+  `AUDIT: 2 error(s), 0 warning(s)`; both errors are the expected absence of NeoForge's
+  six-argument `hurtBlockingItem` patch in the unpatched vanilla jar (see above). All other
+  mixin targets exist in 26.4.1 vanilla or the 26.4.1 TaCZ jar.
 - `python scripts/check_release_consistency.py`: `RELEASE CONSISTENCY: OK`; icon gate OK.
 - Pure-JDK Kotlin unit tests (version gate etc.): 11 found, 11 succeeded, 0 failed.
 
 ### Still open
 
-- Full `./gradlew build` / CI four workflows, 26.4 client launch, dedicated-server boot, and
+- The actual NeoForge 26.4.1.5-beta patched jar / `maven.neoforged.net`, full
+  `./gradlew build` / CI four workflows, 26.4.1 client launch, dedicated-server boot, and
   gameplay re-test against TaCZ: Renovated 1.2.0 R1 (including LRTactical melee, shield
   durability, RPM refit diagram and optional compat runtime).
 
@@ -88,7 +96,7 @@ TaCZ: Renovated `1.1.8+neoforge.26.2.R1`.
 - Release identity: NeoForge 26.2 Beta-1 metadata, README, BUILD guide, compatibility matrix,
   known issues, release scripts and local dependency manifest.
 - Dependency family: TaCZ: Renovated 26.2 R1; YACL 3.9.5+26.2 NeoForge; Sound Physics
-  1.5.4+26.2 NeoForge; First Aid 1.3.x NeoForge 26.2; Pillager's Gun 3.3.5 NeoForge 26.2.
+  1.5.5+26.2 NeoForge; First Aid 1.3.x NeoForge 26.2; Pillager's Gun 3.3.5 NeoForge 26.2.
 - Version gate: strict `1.1.8+neoforge.26.2.R<n>`, minimum R1 and numeric revision comparison.
 - Gameplay/API delta: applied the Fabric 26.1.2 -> 26.2 business-logic changes without restoring
   Fabric lifecycle, networking, registry or metadata APIs.
@@ -136,7 +144,7 @@ TaCZ: Renovated `1.1.8+neoforge.26.2.R1`.
 - YACL v3 configuration UI, Mod Menu entrypoint, JSON persistence and server configuration sync.
 - Gun movement, reload, unload, manual bolt, underwater-fire, hit-marker and modifier features.
 - Data-driven bullet interactions, bullet sounds, bullet particles and melee interactions.
-- Optional compatibility for Sound Physics Remastered (1.5.4+26.1.2), First Aid New (1.2.8) and Pillager's Gun (3.2.2).
+- Optional compatibility for Sound Physics Remastered (1.5.5+26.1.2), First Aid New (1.2.8) and Pillager's Gun (3.2.2).
 - Example reloadable gun pack artifact.
 - Static port audit, icon/license checksum gate, unit tests and codec smoke tests.
 - Release jar content gate for metadata, icon, mixin config, license and third-party notices.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Static audit for the NeoForge 26.4 TaCZ Tweaks port.
+"""Static audit for the NeoForge 26.4.1 TaCZ Tweaks port.
 
 The script deliberately uses only the Python standard library so it can run before
 Gradle in CI.  It catches the easy-to-miss failures that compilation alone does not:
@@ -39,7 +39,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE_ROOT = ROOT / "src/main"
 MIXIN_ROOT = SOURCE_ROOT / "java/me/muksc/tacztweaks/mixin"
 MIXIN_JSON = SOURCE_ROOT / "resources/tacztweaks.mixins.json"
-TA_CZ_JAR = ROOT / "libs/tacz-1.2.0+neoforge.26.4.R1.jar"
+TA_CZ_JAR = ROOT / "libs/tacz-1.2.0+neoforge.26.4.1.R1.jar"
 MOD_METADATA = ROOT / "src/main/templates/META-INF/neoforge.mods.toml"
 CONFIG = SOURCE_ROOT / "kotlin/me/muksc/tacztweaks/config/Config.kt"
 
@@ -721,10 +721,10 @@ def audit_versions(config: dict) -> list[str]:
         errors.append(f"MixinExtras {bundled} is lower than mixin JSON minimum {required}")
 
     expected_platform = {
-        "minecraft_version": "26.4",
-        "minecraft_version_range": "[26.4]",
-        "neo_version": "26.4.0.34-beta",
-        "neo_version_range": "[26.4.0.34-beta,)",
+        "minecraft_version": "26.4.1",
+        "minecraft_version_range": "[26.4.1]",
+        "neo_version": "26.4.1.5-beta",
+        "neo_version_range": "[26.4.1.5-beta,)",
         "kotlin_version": "2.4.10",
     }
     for key, expected in expected_platform.items():
@@ -735,9 +735,9 @@ def audit_versions(config: dict) -> list[str]:
     if not mod_version:
         errors.append("gradle.properties is missing mod_version")
         return errors
-    version_pattern = r"\d+\.\d+\.\d+\+neoforge\.26\.4\.(?:R\d+|Beta-\d+)(?:-[A-Za-z0-9]+)?"
+    version_pattern = r"\d+\.\d+\.\d+\+neoforge\.26\.4\.1\.(?:R\d+|Beta-\d+)(?:-[A-Za-z0-9]+)?"
     if not re.fullmatch(version_pattern, mod_version):
-        errors.append(f"mod_version has an unexpected 26.4 format: {mod_version}")
+        errors.append(f"mod_version has an unexpected 26.4.1 format: {mod_version}")
 
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     documented = {
@@ -760,13 +760,13 @@ def audit_release_guards() -> list[str]:
     if 'modId="tacz"' not in metadata:
         errors.append("neoforge.mods.toml does not declare the required tacz dependency")
     if 'versionRange="[3.9.12,3.10.0)"' not in metadata:
-        errors.append("YACL is not constrained to the NeoForge 26.4-compatible 3.9.x range")
+        errors.append("YACL is not constrained to the NeoForge 26.4.1-compatible 3.9.x range")
     if 'versionRange="[1.3.0,1.4.0)"' not in metadata:
         errors.append("First Aid compatibility is not constrained to the source-checked 1.3.x range")
-    if 'versionRange="[1.5.4,1.6.0)"' not in metadata:
-        errors.append("Sound Physics compatibility is not constrained to the source-checked 1.5.4 range")
+    if 'versionRange="[1.5.5,1.6.0)"' not in metadata:
+        errors.append("Sound Physics compatibility is not constrained to the source-checked 1.5.5 range")
     if 'versionRange="[3.3.5,3.4.0)"' not in metadata:
-        errors.append("Pillager's Gun compatibility is not constrained to the 26.4 3.3.5 line")
+        errors.append("Pillager's Gun compatibility is not constrained to the 26.4.1 3.3.5 line")
     yacl_block = re.search(
         r'\[\[dependencies\.\$\{mod_id\}\]\]\s+modId="yet_another_config_lib_v3"(?P<body>.*?)(?=\n\[\[|\Z)',
         metadata,
@@ -798,9 +798,9 @@ def audit_release_guards() -> list[str]:
     # TaczVersionSupport and must stay in sync with the shipped dependency.
     gate = (SOURCE_ROOT / "java/me/muksc/tacztweaks/TaczVersionSupport.java").read_text(encoding="utf-8")
     if ('EXPECTED_CORE_VERSION = "1.2.0"' not in gate
-            or 'EXPECTED_FAMILY = "neoforge.26.4"' not in gate
+            or 'EXPECTED_FAMILY = "neoforge.26.4.1"' not in gate
             or "MIN_REVISION = 1" not in gate):
-        errors.append("TaczVersionSupport no longer pins the TaCZ 1.2.0 / NeoForge 26.4 R1+ release family")
+        errors.append("TaczVersionSupport no longer pins the TaCZ 1.2.0 / NeoForge 26.4.1 R1+ release family")
 
     wrapper = (ROOT / "gradle/wrapper/gradle-wrapper.properties").read_text(encoding="utf-8")
     expected_gradle_sum = "bafc141b619ad6350fd975fc903156dd5c151998cc8b058e8c1044ab5f7b031f"
@@ -898,7 +898,7 @@ def audit_release_guards() -> list[str]:
         ROOT / "tacz-tweaks-example-pack/data/tacztweaks/tags/block/metal.json"
     ).read_text(encoding="utf-8"))
     if "#minecraft:chains" not in metal_tag.get("values", []) or "minecraft:chain" in metal_tag.get("values", []):
-        errors.append("example metal tag does not use the 26.4 #minecraft:chains tag")
+        errors.append("example metal tag does not use the 26.4.1 #minecraft:chains tag")
 
     shield_source = (
         SOURCE_ROOT / "kotlin/me/muksc/tacztweaks/data/manager/BulletInteractionManager.kt"
@@ -981,7 +981,7 @@ def find_minecraft_jars(explicit: list[str]) -> list[Path]:
 
 
 TACZ_VERSION_PATTERN = re.compile(
-    r"^1\.2\.0\+neoforge\.26\.4\.[rR][1-9][0-9]*(?:-[A-Za-z0-9]+(?:\.[A-Za-z0-9]+)*)*$"
+    r"^1\.2\.0\+neoforge\.26\.4\.1\.[rR][1-9][0-9]*(?:-[A-Za-z0-9]+(?:\.[A-Za-z0-9]+)*)*$"
 )
 
 
@@ -1001,7 +1001,7 @@ def audit_tacz_artifact(path: Path) -> list[str]:
     version_value = version.group(1) if version else None
     if mod_id_value != "tacz" or not (version_value and TACZ_VERSION_PATTERN.match(version_value)):
         errors.append(
-            "TaCZ audit artifact is not a NeoForge 26.4 TaCZ build: "
+            "TaCZ audit artifact is not a NeoForge 26.4.1 TaCZ build: "
             f"modId={mod_id_value!r}, version={version_value!r}"
         )
     return errors

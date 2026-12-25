@@ -32,22 +32,23 @@ import java.util.Optional;
  * {@code LivingEntity.applyItemBlocking}: resolve blocked damage, damage the blocking item,
  * then return the blocked amount to {@code hurtServer}. Hooking those two component calls
  * preserves vanilla angle/bypass checks while allowing the datapack to replace damage,
- * durability and cooldown values. In 26.4 both {@code applyItemBlocking} and
+ * durability and cooldown values. In 26.4.1 both {@code applyItemBlocking} and
  * {@code BlocksAttacks#resolveBlockedDamage} return {@code Optional<Float>} (empty when the
  * attack is not blocked); the wraps below preserve that wrapper instead of collapsing it to
  * a primitive.</p>
  *
- * <h2>NeoForge 26.4.x call site</h2>
- * NeoForge patches {@code BlocksAttacks} with an extra overload
+ * <h2>NeoForge 26.4.1.x call site</h2>
+ * NeoForge's 26.4.x patch adds the six-argument overload
  * {@code hurtBlockingItem(Level, ItemStack, LivingEntity, InteractionHand, float, int fixedDamage)}
- * and {@code LivingEntity#applyItemBlocking} calls <em>only</em> that six-argument overload in
- * 26.4.0.34-beta (verified against {@code minecraft-client-patched-26.4.0.34-beta.jar}:
- * both overloads exist on {@code BlocksAttacks}, but the bytecode of
- * {@code LivingEntity#applyItemBlocking} references only the six-argument descriptor passing
- * {@code ShieldBlockEvent#shieldDamage()}). The wrap below therefore targets that descriptor;
- * unlike 26.1.2/26.2 there is no vanilla five-argument call site to keep as a fallback. The
- * RETURN handler still logs a one-time warning when a shield rule was resolved but no
- * durability wrap consumed it.
+ * and rewrites {@code LivingEntity#applyItemBlocking} to call only that overload, passing
+ * {@code ShieldBlockEvent#shieldDamage()} as the last argument (verified against the NeoForge
+ * {@code 26.4.x} {@code BlocksAttacks.java.patch} / {@code LivingEntity.java.patch} sources).
+ * The unpatched 26.4.1 vanilla jar used for offline compilation has only the five-argument
+ * vanilla method, so the strict audit reports the two expected NeoForge-patch-only misses;
+ * the 26.4.1.5-beta patched jar itself was not downloadable on the maintainer machine. The wrap
+ * below therefore targets the six-argument descriptor; unlike 26.1.2/26.2 there is no vanilla
+ * five-argument call site to keep as a fallback. The RETURN handler still logs a one-time
+ * warning when a shield rule was resolved but no durability wrap consumed it.
  */
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin {
@@ -107,7 +108,7 @@ public abstract class LivingEntityMixin {
     }
 
     /**
-     * NeoForge 26.4.x call site: the extra {@code fixedDamage} argument already lets us hand the
+     * NeoForge 26.4.1.x call site: the extra {@code fixedDamage} argument already lets us hand the
      * custom durability cost back to vanilla/NeoForge code, so the item damage, break callback
      * and {@code onPlayerDestroyItem} event all keep running in their normal place.
      */

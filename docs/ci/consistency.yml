@@ -2,8 +2,8 @@ name: consistency
 
 # 上线方式：沙箱 Agent 的 token 无 `workflows` 权限（push 会被 remote 拒收），
 # 与 TaCZ_Renovated 各线一致，请走 GitHub 网页：仓库 → Add file → Create new file →
-# 路径 `.github/workflows/{name}.yml` → 粘贴本文件全文 → commit 到 26.4-neoforge 分支。
-# 上线后 push/PR 会自动触发；本文件在上线前沿 `26.4-neoforge` 的工作树随移植记录保留。
+# 路径 `.github/workflows/{name}.yml` → 粘贴本文件全文 → commit 到 26.4.1-neoforge 分支。
+# 上线后 push/PR 会自动触发；本文件在上线前沿 `26.4.1-neoforge` 的工作树随移植记录保留。
 
 # 轻量文档/版本门禁（布局对齐 TaCZ_Renovated 移植仓的 consistency）：
 # 不需要 JDK 与 libs/，任何分支的每次 push 都跑，守住版本号跨文件一致与文档内链。

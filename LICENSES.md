@@ -1,7 +1,7 @@
 # Licenses and redistributed materials
 
 This file summarizes source, resource, embedded-library and local build-input licensing for the
-unofficial NeoForge 26.4 port. Exact local paths, source URLs and checksums are tracked in
+unofficial NeoForge 26.4.1 port. Exact local paths, source URLs and checksums are tracked in
 [`RESOURCE_IMPORT_MANIFEST.tsv`](RESOURCE_IMPORT_MANIFEST.tsv).
 
 ## Project code and reused TaCZ Tweaks material
@@ -28,11 +28,11 @@ must be installed separately where required.
 
 | Local artifact | Upstream/version | License | Build use | In this mod jar? |
 |---|---|---|---|---|
-| `tacz-1.2.0+neoforge.26.4.R1.jar` | `q14433686-arch/TaCZ_Renovated`, 1.2.0+neoforge.26.4.R1 | GPL-3.0 | compile API/mixin target and local runtime | No |
+| `tacz-1.2.0+neoforge.26.4.1.R1.jar` | `q14433686-arch/TaCZ_Renovated`, 1.2.0+neoforge.26.4.1.R1 | GPL-3.0 | compile API/mixin target and local runtime | No |
 | `yet_another_config_lib_v3-3.9.12+26.4-neoforge.jar` | isXander/YACL 3.9.12+26.4-neoforge | LGPL-3.0 | compile config API and local runtime on both physical sides | No |
-| `sound-physics-remastered-neoforge-1.5.4+26.4.jar` | henkelmax/SPR 1.5.4+26.4 | GPL-3.0 | optional-integration target validation | No |
-| `firstaid-*-neoforge26.4.jar` (unconfirmed) | maoruiQa/First-Aid-New | GPL-3.0 | optional source/jar compatibility audit | No |
-| `pillagers_gun-*-neoforge-26.4.jar` (unconfirmed) | SmartStreamLabs/Pillager's Gun port | GPL-3.0 | optional source/jar compatibility audit | No |
+| `sound-physics-remastered-neoforge-1.5.5+26.4.1.jar` | henkelmax/SPR 1.5.5+26.4.1 | GPL-3.0 | optional-integration target validation | No |
+| `firstaid-*-neoforge26.4.1.jar` (unconfirmed) | maoruiQa/First-Aid-New | GPL-3.0 | optional source/jar compatibility audit | No |
+| `pillagers_gun-*-neoforge-26.4.1.jar` (unconfirmed) | SmartStreamLabs/Pillager's Gun port | GPL-3.0 | optional source/jar compatibility audit | No |
 | `commons-math3-3.6.1.jar` | Apache Commons Math 3.6.1 | Apache-2.0 | compile-only signature type; TaCZ supplies runtime copy | No |
 
 ## Modified First Aid compatibility resources

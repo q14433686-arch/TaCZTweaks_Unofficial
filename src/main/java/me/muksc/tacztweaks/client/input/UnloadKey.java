@@ -8,7 +8,7 @@ import me.muksc.tacztweaks.network.NetworkHandler;
 import net.minecraft.client.KeyMapping;
 
 public class UnloadKey {
-    // 26.4: InputConstants.Type.KEYSYM is gone (now KEYBOARD, SDL scancode values);
+    // 26.4.1: InputConstants.Type.KEYSYM is gone (now KEYBOARD, SDL scancode values);
     // GLFW key constants were replaced by InputConstants.KEY_*.
     public static final KeyMapping KEY = new KeyMapping(
         TaCZTweaks.translatable("key.unload").getString(),

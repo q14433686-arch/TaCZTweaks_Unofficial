@@ -11,17 +11,18 @@ logoFile="icon.png"
 logoBlur=false
 displayURL="https://github.com/q14433686-arch/TaCZTweaks_Unofficial"
 credits="TaCZ Tweaks by MUKSC (Forge 1.20.1). Unofficial ports: q14433686-arch."
-authors="MUKSC (original); q14433686-arch (unofficial NeoForge 26.4 port)"
+authors="MUKSC (original); q14433686-arch (unofficial NeoForge 26.4.1 port)"
 description='''
-TaCZ Tweaks (unofficial NeoForge 26.4 port) — configurable gunplay, movement, balance,
+TaCZ Tweaks (unofficial NeoForge 26.4.1 port) — configurable gunplay, movement, balance,
 sound, bullet interactions and data-driven systems for TaCZ.
 
 THIS IS UNOFFICIAL. Do not report bugs here to MUKSC, the TACZ Dev Team, or the authors of
 any optional compatibility mod.
 
-Requires TaCZ: Renovated (modId "tacz") 1.2.0+neoforge.26.4.R1 or a later R<n> build of the
-same release family, on Minecraft 26.4 + NeoForge 26.4.x (beta channel). Also requires
-YetAnotherConfigLib 3.9.x for 26.4 (3.9.12 or later) on both physical sides.
+Requires TaCZ: Renovated (modId "tacz") 1.2.0+neoforge.26.4.1.R1 or a later R<n> build of the
+same release family, on Minecraft 26.4.1 + NeoForge 26.4.1.x (beta channel). Also requires
+YetAnotherConfigLib 3.9.x for 26.4.1 (3.9.12 or later; the shared 3.9.12+26.4-neoforge jar
+supports both 26.4 and 26.4.1) on both physical sides.
 Optional: Sound Physics Remastered, First Aid New, Pillager's Gun (Unofficial Port).
 '''
 
@@ -56,13 +57,13 @@ config="tacztweaks.mixins.json"
     versionRange="[3.9.12,3.10.0)"
     ordering="NONE"
     # Config persistence/sync classes extend YACL config types on both physical sides.
-    # 26.4: upstream's port/26.4 line declares modVersion=3.9.12, so the floor drops from 3.9.5.
+    # 26.4.1: YACL ships one shared 3.9.12+26.4-neoforge jar accepted by Minecraft 26.4 and 26.4.1.
     side="BOTH"
 
 [[dependencies.${mod_id}]]
     modId="sound_physics_remastered"
     type="optional"
-    versionRange="[1.5.4,1.6.0)"
+    versionRange="[1.5.5,1.6.0)"
     ordering="NONE"
     side="CLIENT"
 

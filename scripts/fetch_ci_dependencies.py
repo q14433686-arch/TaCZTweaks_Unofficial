@@ -8,9 +8,9 @@ so this script resolves each required manifest row automatically:
   * rows whose ``source_url`` is a direct download (GitHub release assets, Maven Central)
     are fetched from that URL;
   * Modrinth-published rows (YACL, Sound Physics Remastered) are resolved through the
-    Modrinth v2 API for game version 26.4 + loader neoforge, and the picked file is saved
+    Modrinth v2 API for game version 26.4.1 + loader neoforge, and the picked file is saved
     under the manifest path so build.gradle's name-pattern matching keeps working;
-  * optional rows without a confirmed 26.4 artifact (First Aid, Pillager's Gun) are
+  * optional rows without a confirmed 26.4.1 artifact (First Aid, Pillager's Gun) are
     skipped with a notice — they are not compile requirements.
 
 Standard-library only. Recorded SHA-256 values are verified when present; ``pending``
@@ -37,7 +37,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "RESOURCE_IMPORT_MANIFEST.tsv"
 LIBS = ROOT / "libs"
 
-GAME_VERSION = "26.4"
+GAME_VERSION = "26.4.1"
 LOADER = "neoforge"
 
 # Manifest path token -> Modrinth project slug. Rows not listed here and not optional are
@@ -47,7 +47,7 @@ MODRINTH_PROJECTS = {
     "sound-physics-remastered": "sound-physics-remastered",
 }
 
-# Manifest path tokens for rows that are optional and may legitimately have no 26.4 build.
+# Manifest path tokens for rows that are optional and may legitimately have no 26.4.1 build.
 OPTIONAL_TOKENS = ("firstaid", "pillagers_gun")
 
 PENDING = {"", "pending", "tbd"}
@@ -148,7 +148,7 @@ def download_to(url: str, target: Path) -> None:
 
 
 def modrinth_pick_file(slug: str) -> str:
-    """Return the download URL of the newest 26.4/neoforge file for a Modrinth project."""
+    """Return the download URL of the newest 26.4.1/neoforge file for a Modrinth project."""
     query = urllib.parse.urlencode({
         "game_versions": json.dumps([GAME_VERSION]),
         "loaders": json.dumps([LOADER]),

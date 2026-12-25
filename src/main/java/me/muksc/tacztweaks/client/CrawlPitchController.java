@@ -31,7 +31,7 @@ public final class CrawlPitchController {
             return;
         }
 
-        // 26.4 removed Mth.clamp; Java 21+ Math.clamp has identical float/double overloads.
+        // 26.4.1 removed Mth.clamp; Java 21+ Math.clamp has identical float/double overloads.
         float upper = Math.clamp(Config.Crawl.INSTANCE.pitchUpperLimit(), 0.0F, 90.0F);
         float lower = Math.clamp(getPitchLowerLimit(player), -90.0F, 0.0F);
         updateState(true, player, upper, lower);
