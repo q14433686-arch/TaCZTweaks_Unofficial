@@ -4,8 +4,9 @@
 beta 通道，与 TaCZ_Renovated 26.4.1 钉选一致）/ Java 25 / 未混淆 / 依赖
 `q14433686-arch/TaCZ_Renovated` 的 `1.2.0+neoforge.26.4.1.R1`（modId 仍是 `tacz`）。
 
-当前执行记录：`docs/records/NEOFORGE_26_4_1_PORT_RECORD.md`（本轮已完成离线编译、静态审计、
-一致性/图标门禁与纯 JDK 单测；尚未实机与完整 Gradle 构建）。
+当前执行记录：`docs/records/NEOFORGE_26_4_1_PORT_RECORD.md`（已完成离线编译、静态审计、
+一致性/图标门禁与纯 JDK 单测，并通过 GitHub Actions build/compile-check/consistency；
+客户端/专服实机尚未验证）。
 历史依据：`docs/records/NEOFORGE_26_2_PORT_RECORD.md`、
 `docs/records/NEOFORGE_26_1_2_PORT_PLAN.md`、`docs/records/NEOFORGE_26_1_2_PORT_RECORD.md`。
 姊妹分支：`26.4.1`（Fabric，游戏语义权威）、

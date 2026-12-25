@@ -118,9 +118,10 @@
   `consistency`、`compile-check`、`build` 三条工作流在本轮 push 后均通过（首次依赖拉取用的是
   当时的 Modrinth API 选版逻辑，已按 §5.7 改为 manifest 固定 URL 并重新推送验证）。
 - 未执行：`./gradlew --offline test` 在 26.4 线已因 `:createMinecraftArtifacts` 解析
-  `maven.neoforged.net` 失败；26.4.1 本机同样无 NeoForge 26.4.1 运行时与 patched jar，完整
-  Gradle/CI 四条工作流、26.4.1 客户端启动、26.4.1 专服启动、实机玩法测试均未执行。本记录不把
-  这些写成已通过。
+  `maven.neoforged.net` 失败；26.4.1 本机同样无 NeoForge 26.4.1 运行时与 patched jar。
+  GitHub Actions 的 `consistency`、`compile-check`、`build` 已通过（使用真实 26.4.1.5-beta
+  工具链完成编译与打包）；本机仍无法复跑 `gradlew`，26.4.1 客户端启动、26.4.1 专服启动、
+  实机玩法测试均未执行。本记录不把这些写成已通过。
 
 ## 5. 26.4.1 独有坑点速查（以后移植先看这里）
 
@@ -167,8 +168,9 @@
 1. 在能访问 `maven.neoforged.net` 的机器/CI 上取得真实
    `minecraft-client-patched-26.4.1.5-beta.jar`，复跑
    `audit_port.py --strict --minecraft-jar <该 jar>`，确认 0 error / 0 warning。
-2. 完整 `./gradlew test build`（或 CI 四条工作流）通过，确认 `checkModIcon` /
-   `checkVendoredDependencies` / `checkJarContents` 全绿。
+2. ~~完整 `./gradlew test build`（或 CI 四条工作流）通过~~：已由 GitHub Actions
+   `compile-check` / `build` / `consistency` 全绿完成，确认 `checkModIcon` /
+   `checkVendoredDependencies` / `checkJarContents` 随 `build` 全绿。
 3. 26.4.1 NeoForge 客户端启动日志无 `MixinApplyError` / `InvalidInjectionException` /
    `Scanned 0 target(s)`；专服到 `Done (...)!`。
 4. 实机回归：开枪/换弹/开镜/卸弹、盾牌格挡耐久与禁用（重点确认 6 参 `hurtBlockingItem` 注入

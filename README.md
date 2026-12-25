@@ -13,16 +13,18 @@ TaCZ Tweaks v2.14.2 的**非官方 NeoForge 26.4.1 社区移植**，目标依赖
 游戏语义来自本仓库 Fabric `26.4.1` 姊妹线；加载器实现继承已通过 26.2 实机验证的
 NeoForge 骨架，再针对 26.4.1 API、依赖和 mixin 目标更新。
 
-> **26.4.1 验证状态：已完成离线编译、静态审计、一致性门禁与纯 JDK 单测，尚未实机。**
+> **26.4.1 验证状态：离线编译、静态审计、一致性/图标门禁、纯 JDK 单测与 GitHub Actions CI（build / compile-check / consistency）均已通过；尚未实机。**
 > 2026-12-26 已按 TaCZ: Renovated 26.4.1 R1（1.2.0）与 26.4.1 的 Minecraft/NeoForge API
 > 逐项适配，并在维护者 Windows 机器（JDK 25）上实际跑通：离线 Kotlin+Java 主源码编译
 > （exit 0；使用 26.4.1 Fabric 原版客户端 jar + NeoForge 26.4.0.34 依赖集 + 实际 26.4.1
 > `libs/` jar）、`audit_port.py --strict` 仅 2 个预期 error（26.4.1 Fabric 原版 jar 没有
 > NeoForge 给 `BlocksAttacks` 增加的 6 参 `hurtBlockingItem` 重载，已按 NeoForge 26.4.x
 > 补丁源码核实目标运行时调用 6 参版本）、`check_release_consistency.py` OK、图标门禁 OK、
-> 11 项纯 JDK 单测全部通过。
-> 尚未完成：真实 26.4.1.5-beta patched jar、完整 `gradlew build`/CI、26.4.1 客户端与专服、
-> 游戏内验证（本机无法解析 `maven.neoforged.net`）。26.2 线的构建/实机证据不适用于 26.4.1。
+> 11 项纯 JDK 单测全部通过；GitHub Actions CI 的 `compile-check`、`build`、`consistency`
+> 全部绿色（CI 使用真实的 26.4.1.5-beta 工具链）。
+> 尚未完成：本机真实 26.4.1.5-beta patched jar 的 `audit_port.py --strict` 复跑（期望 0/0）、
+> 26.4.1 客户端与专服、游戏内验证（本机无法解析 `maven.neoforged.net`）。
+> 26.2 线的构建/实机证据不适用于 26.4.1。
 > 执行记录（含 26.4.1 独有坑点）见
 > [`docs/records/NEOFORGE_26_4_1_PORT_RECORD.md`](docs/records/NEOFORGE_26_4_1_PORT_RECORD.md)。
 
@@ -98,12 +100,12 @@ python3 scripts/audit_port.py --strict
 ./gradlew build
 ```
 
-26.4.1 线当前到「离线编译 + 静态审计（2 个预期 NeoForge 补丁误差）+ 一致性/图标门禁 + 单测」一级：
+26.4.1 线当前到「离线编译 + 静态审计（2 个预期 NeoForge 补丁误差）+ 一致性/图标门禁 + 单测 + GitHub Actions `build` / `compile-check` / `consistency` 全绿」一级：
 本轮已用 26.4.1 Fabric 原版客户端 jar 与 NeoForge 26.4.0.34 依赖集、实际 26.4.1 `libs/` jar 跑通
 离线 Kotlin/Java 编译、`check_release_consistency.py`、`check_mod_icon.py` 与 11 项纯 JDK 单测；
-真实 26.4.1.5-beta patched jar、完整 `gradlew build`/CI 四条流程
-（`.github/workflows/`，与 TaCZ 移植仓同款 compile-check / build / consistency / release）
-与游戏内验证由 CI 与维护者按 `docs/records/NEOFORGE_26_4_1_PORT_RECORD.md` 清单补做。
+完整 `gradlew build` 已由 CI 通过，CI 使用的真实 NeoForge 26.4.1.5-beta 工具链也验证了编译与打包；
+本机真实 26.4.1.5-beta patched jar 的 `audit_port.py --strict` 复跑（期望 0/0）及 26.4.1 客户端与专服、
+游戏内验证仍由维护者按 `docs/records/NEOFORGE_26_4_1_PORT_RECORD.md` 清单补做。
 详细步骤与产物位置见 [`BUILD.md`](BUILD.md)。
 
 ## 许可与反馈

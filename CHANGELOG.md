@@ -76,13 +76,16 @@ Detailed pitfalls are recorded in `docs/records/NEOFORGE_26_4_1_PORT_RECORD.md`.
   mixin targets exist in 26.4.1 vanilla or the 26.4.1 TaCZ jar.
 - `python scripts/check_release_consistency.py`: `RELEASE CONSISTENCY: OK`; icon gate OK.
 - Pure-JDK Kotlin unit tests (version gate etc.): 11 found, 11 succeeded, 0 failed.
+- GitHub Actions on `26.4.1-neoforge`: `consistency`, `compile-check` and full `build` all green
+  (first run passed on `3744779`; the pinned-URL dependency-fetch fix from 26.4 was synced in
+  `5f3c360` and all three workflows passed again).
 
 ### Still open
 
-- The actual NeoForge 26.4.1.5-beta patched jar / `maven.neoforged.net`, full
-  `./gradlew build` / CI four workflows, 26.4.1 client launch, dedicated-server boot, and
-  gameplay re-test against TaCZ: Renovated 1.2.0 R1 (including LRTactical melee, shield
-  durability, RPM refit diagram and optional compat runtime).
+- A local re-run of `audit_port.py --strict` against a real
+  `minecraft-client-patched-26.4.1.5-beta.jar` (expected 0/0), 26.4.1 client launch,
+  dedicated-server boot, and gameplay re-test against TaCZ: Renovated 1.2.0 R1 (including
+  LRTactical melee, shield durability, RPM refit diagram and optional compat runtime).
 
 ## 2.14.2+neoforge.26.2.Beta-1 - Unreleased (build PASS; client gameplay smoke-tested)
 

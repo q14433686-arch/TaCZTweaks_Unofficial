@@ -4,14 +4,15 @@
 TaCZ: Renovated `1.2.0+neoforge.26.4.1.R1`。当前产物版本：
 `2.14.2+neoforge.26.4.1.Beta-1`。
 
-> 26.4.1 线已完成源码适配与离线验证：在维护者 Windows 机器（JDK 25）上用 26.4.1 Fabric 原版
-> 客户端 jar + NeoForge 26.4.0.34 依赖集 + 实际 26.4.1 `libs/` jar 跑通离线 Kotlin/Java 编译、
-> 一致性门禁、图标门禁与 11 项纯 JDK 单测；`audit_port.py --strict` 仅报 2 个预期 error（原版
-> jar 缺 NeoForge 给 `BlocksAttacks` 打的 6 参 `hurtBlockingItem` 补丁，已由 NeoForge 26.4.x
-> 补丁源码核实）。`gradlew build` 因本机无法解析 `maven.neoforged.net` 尚未跑通；构建与发布
-> 门禁由 `.github/workflows/` 的 CI 承担，游戏内验证由维护者按
-> `docs/records/NEOFORGE_26_4_1_PORT_RECORD.md` §7 清单补做。26.2 线的构建/实机结论不自动
-> 适用于 26.4.1。
+> 26.4.1 线已完成源码适配、离线验证与 GitHub Actions CI：在维护者 Windows 机器（JDK 25）上用
+> 26.4.1 Fabric 原版客户端 jar + NeoForge 26.4.0.34 依赖集 + 实际 26.4.1 `libs/` jar 跑通离线
+> Kotlin/Java 编译、一致性门禁、图标门禁与 11 项纯 JDK 单测；`audit_port.py --strict` 仅报
+> 2 个预期 error（原版 jar 缺 NeoForge 给 `BlocksAttacks` 打的 6 参 `hurtBlockingItem` 补丁，
+> 已由 NeoForge 26.4.x 补丁源码核实）。GitHub Actions 的 `compile-check`、`build` 与
+> `consistency` 工作流已全部通过（使用真实 26.4.1.5-beta 工具链）。本机 `gradlew build` 仍因
+> 无法解析 `maven.neoforged.net` 不可用；真实 26.4.1.5-beta patched jar 的严格审计复跑与游戏内
+> 验证由维护者按 `docs/records/NEOFORGE_26_4_1_PORT_RECORD.md` §6 清单补做。26.2 线的构建/实机
+> 结论不自动适用于 26.4.1。
 
 ## 1. 环境
 

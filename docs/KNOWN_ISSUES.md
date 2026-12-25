@@ -1,21 +1,19 @@
 # Known issues and validation gaps
 
-## Offline-verified port; nothing has run on 26.4.1 yet
+## Offline/CI-verified port; nothing has run on a 26.4.1 client yet
 
 On 2026-12-26 the 26.4.1 line was adapted on the maintainer Windows machine (JDK 25): offline
 Kotlin/Java main-source compilation passed against the 26.4.1 Fabric vanilla client jar plus the
 NeoForge 26.4.0.34 library set and the actual 26.4.1 `libs/` jars; consistency, icon and
 pure-JDK unit-test gates passed; the strict audit reported only the two expected misses caused by
 the unpatched vanilla jar lacking NeoForge's six-argument `BlocksAttacks#hurtBlockingItem`
-overload. No `gradlew build` (this machine cannot resolve `maven.neoforged.net`), no client launch,
-no dedicated-server start and no gameplay scenario has been executed for this line. The 26.2
-line's build/smoke results do not carry over. Everything below is a gap to close, not a regression
-that was observed.
+overload. GitHub Actions `compile-check`, `build` and `consistency` passed for this line. No
+client launch, no dedicated-server start and no gameplay scenario has been executed for this line.
+The 26.2 line's build/smoke results do not carry over. Everything below is a gap to close, not a
+regression that was observed.
 
 Outstanding (in dependency order):
 
-- successful resolution of `maven.neoforged.net` / the real 26.4.1.5-beta patched jar;
-- first green CI `build` (`.github/workflows/build.yml`) including unit tests and release gates;
 - `scripts/audit_port.py --strict` against the real 26.4.1.5-beta patched jar (expected 0/0);
 - dedicated-server startup and `scripts/check_server_log.py` showing `Done (...)!`;
 - a per-scenario record for gun / ADS / reload / unload / config screen / datapack reload;
