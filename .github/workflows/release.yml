@@ -1,0 +1,73 @@
+name: release
+
+permissions:
+  contents: write
+
+on:
+  push:
+    tags:
+      - '(NEO)1.21.11_TACZ1.2.0_BETA-1'
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - name: Validate release tag
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^\(NEO\)1\.21\.11_TACZ1\.2\.0_BETA-1$ ]] || {
+            echo '::error::Unexpected tag for this branch'
+            exit 1
+          }
+
+      - name: Refuse to overwrite an existing release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '.[].tag_name' > "$RUNNER_TEMP/release-tags.txt"
+          if grep -Fxq "$TAG" "$RUNNER_TEMP/release-tags.txt"; then
+            echo '::error::Release already exists'
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          path: src
+          persist-credentials: false
+
+      - uses: actions/checkout@v4
+        with:
+          ref: release-asset/1.21.11
+          path: assets
+          persist-credentials: false
+
+      - name: Verify asset matches tagged source metadata
+        run: |
+          set -euo pipefail
+          V="$(grep -E '^mod_version=' src/gradle.properties | head -1 | cut -d= -f2-)"
+          JAR="assets/tacztweaks-${V}.jar"
+          test -f "$JAR"
+          unzip -p "$JAR" META-INF/neoforge.mods.toml | grep -Fq "version=\"${V}\""
+          echo "JAR=$JAR" >> "$GITHUB_ENV"
+
+      - name: create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          COMMIT=$(git -C src rev-parse HEAD)
+          V="$(grep -E '^mod_version=' src/gradle.properties | head -1 | cut -d= -f2-)"
+          BODY="$RUNNER_TEMP/release-notes.md"
+          cp src/docs/publish/RELEASE_NOTES.md "$BODY"
+          SHA256=$(sha256sum "$JAR" | cut -d' ' -f1)
+          printf '\n## 资产世代记录\n\n| UTC 时间 | 构建 commit | 文件 | sha256 |\n|---|---|---|---|\n' >> "$BODY"
+          printf '| %s | %s | `%s` | `%s` |\n' "$(date -u +%FT%TZ)" "$COMMIT" "$(basename "$JAR")" "$SHA256" >> "$BODY"
+          gh release create "$TAG" "$JAR" --repo "$GITHUB_REPOSITORY" --verify-tag --notes-file "$BODY" --title "TaCZ Tweaks (NeoForge ${V}) — $TAG"
