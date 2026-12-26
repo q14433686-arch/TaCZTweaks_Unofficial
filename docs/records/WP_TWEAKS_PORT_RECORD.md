@@ -87,3 +87,5 @@
   10. Renovated 1.21.11 R1 的 `mods.toml` 不再声明 YACL/SPR 依赖（jar 内也无对应类引用），本 mod 仍按原 TOML 依赖 YACL 3.8.2+、可选 SPR 1.5.1，依赖 jar 保持原版本。
 
 - **验证**：`javap` 逐项核对上述目标签名；离线编译（PCL2 1.21.11 NeoForge 运行时 + 全部 `libs/` jar）全部主源码通过；版本门 Java 单测通过。完整 `./gradlew build` 若网络可达 NeoForge Maven 可由维护者复跑。
+
+- **运行时崩溃修复（2026-12-26）**：`InaccuracyTypeMixin` 的 `@WrapOperation` 方法选择器把 `Ljava/util/function/DoubleSupplier;` 的分号漏在 `)` 前，写成 `DoubleSupplier)Lcom/...`，导致 1.21.11 启动时 `InvalidInjectionException` / `Invalid descriptor`。已修正为完整合法描述符 `getInaccuracyType(Lnet/minecraft/world/entity/LivingEntity;Ljava/util/function/DoubleSupplier;)Lcom/tacz/guns/resource/pojo/data/gun/InaccuracyType;`。教训：手写带描述符的 Mixin 选择器后，必须用严格 JVM 描述符解析校验（`L...;` 分号、参数表 `)`、返回类型），不能只做方法名存在性审计。
