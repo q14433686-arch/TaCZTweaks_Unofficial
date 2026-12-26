@@ -91,7 +91,7 @@ def check_metadata() -> tuple[dict[str, str], str]:
         "neo_version": "26.4.0.34-beta",
         "neo_version_range": "[26.4.0.34-beta,)",
         "kotlin_version": "2.4.10",
-        "mod_version": "2.14.2+neoforge.26.4.Beta-1",
+        "mod_version": "2.14.2+neo.26.4.tacz1.2.0.Beta-1",
     }
     for key, expected in expected_properties.items():
         if props.get(key) != expected:

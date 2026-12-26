@@ -3,11 +3,12 @@
 All notable changes to this unofficial port are tracked here. Detailed evidence belongs in
 `docs/records/`; this file does not upgrade unperformed tests into support claims.
 
-## Unreleased - NeoForge 26.4 / TaCZ: Renovated 1.2.0 compatibility (2026-12-26)
+## 2.14.2+neo.26.4.tacz1.2.0.Beta-1 - 2026-12-26
+
+TaCZ: Renovated 1.2.0（NeoForge 26.4）适配构建；版本标记更新为 `2.14.2+neo.26.4.tacz1.2.0.Beta-1`。
 
 The 26.4 NeoForge line is adapted to the reissued TaCZ: Renovated `1.2.0+neoforge.26.4.R1`
-target without changing this mod's `mod_version` (`2.14.2+neoforge.26.4.Beta-1`), tagging, or
-publishing a release. Detailed pitfalls are recorded in `docs/records/NEOFORGE_26_4_PORT_RECORD.md`.
+target with version marker updated, tagged, and released. Detailed pitfalls are recorded in `docs/records/NEOFORGE_26_4_PORT_RECORD.md`.
 
 ### Changed - TaCZ: Renovated 1.2.0 R1
 
