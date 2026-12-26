@@ -249,3 +249,10 @@ gradlew build                 PASS
 - 本线差异（坑）：26.2/26.1.2 的 `playReloadSound`/`playInspectSound` 不直接调用 5 参 `playClientSound`，而是统一经过私有 `playCompositeAnimationContainerSound` → 10 参 `playClientSound(Entity, SoundData, FFIZIZZZ)`；`SoundPlayManagerMixin` 的换弹/检视广播必须包这个复合入口（与 Fabric 1.21.11 的 SD10 写法一致），不能再包 reload/inspect 内的 SD5 调用。
 - 本线差异（坑）：Renovated 26.2 的 `LocalPlayerInspect#lambda$inspect$0` 形参顺序是 `(GunData, ItemStack, IGun, GunDisplayInstance)`，不同于 1.21.11/26.3/26.4/26.4.1 的 `(GunData, IGun, ItemStack, GunDisplayInstance)`；`LocalPlayerInspectMixin` 的 `@Inject` handler 必须保持同序，否则进入世界创建 `LocalPlayer` 时直接触发 `InvalidInjectionException`。
 - 验证：`scripts/audit_port.py --strict` 0 error / 0 warning；`scripts/check_release_consistency.py`、`check_mod_icon.py` 通过；12 项 JUnit 单测全部通过；本机当时无法连通 `maven.neoforged.net` 拉取 NeoForm，未能在本地跑完整 Gradle 构建，改用已安装的 NeoForge 26.2.0.95 运行时与全部依赖 jar 对全部 Kotlin/Java 源码做了离线编译校验并通过。
+
+## 2026-12-26 运行时 Mixin 复查补丁：SoundPhysicsMixin 的 SPR 26.x 参数类型修复
+
+- 复查方法：对编译后 jar 的 `RuntimeVisibleAnnotations` / `RuntimeVisibleParameterAnnotations` 做二进制级校验，核对 `@Mixin` 目标类、`@Shadow`/`@Accessor`/`@Invoker`、所有 injector 的 `method=` 选择器与 `@At` 目标（含 INVOKE/FIELD/NEW 及 ordinal），并按目标方法描述符校验 `@Inject` handler（含 MixinExtras `@Local` sugar 参数去掉后的基础参数）是否兼容。
+- 发现的问题：SPR 26.x 的 `SoundPhysics.evaluateEnvironment(int, double, double, double, SoundSource, Identifier, float)` 第 7 个参数是 `float directGainScale`，而 `SoundPhysicsMixin` 的 `begin` / `complete` / `clear` 三个 `@Inject` handler 仍写成 `boolean auxOnly`。不装 SPR 时插件会跳过该类，但一旦安装 SPR，Mixin 会因 handler 描述符与目标方法参数类型不匹配抛出注入异常。
+- 修复：三个 handler 的该参数统一改为 `float directGainScale`。（1.21.11 线的 SPR `1.5.1+1.21.11` 该参数确为 `boolean`，保持不变。）
+- 复跑校验：`235` 项检查全部通过，0 error；运行时环境：实际 26.2 R2-hotfix4 + patched MC 26.2.0.95 + libs SPR 1.5.1+26.2。
