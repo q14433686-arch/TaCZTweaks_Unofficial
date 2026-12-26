@@ -3,10 +3,12 @@
 All notable changes to this unofficial port are tracked here. Detailed evidence belongs in
 `docs/records/`; this file does not upgrade unperformed tests into support claims.
 
-## Unreleased - TaCZ: Renovated 1.2.0 compatibility (2026-12-26)
+## 2.14.2+neo.26.3.tacz1.2.0.Beta-1 - 2026-12-26
+
+TaCZ: Renovated 1.2.0（NeoForge 26.3）适配构建；版本标记更新为 `2.14.2+neo.26.3.tacz1.2.0.Beta-1`。
 
 The 26.3 NeoForge line is adapted to the reissued TaCZ: Renovated `1.2.0+neoforge.26.3.R1`
-target without changing this mod's `mod_version`, tagging, or publishing a release.
+target with version marker updated, tagged, and released.
 
 ### Changed
 

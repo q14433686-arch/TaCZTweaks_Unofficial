@@ -2,7 +2,7 @@
 
 目标：Minecraft 26.3、NeoForge 26.3.0.51-beta（26.3 仅 beta 通道）、Java 25、
 TaCZ: Renovated `1.2.0+neoforge.26.3.R1`。当前产物版本：
-`2.14.2+neoforge.26.3.Beta-1`。
+`2.14.2+neo.26.3.tacz1.2.0.Beta-1`。
 
 > 26.3 线是编译级移植：移植沙箱没有 JDK 25 与出网构建，`gradlew build` 尚未在本地复跑；
 > 构建与发布门禁由 `.github/workflows/` 的 CI 承担，游戏内验证由维护者按
@@ -94,8 +94,8 @@ python3 scripts/audit_port.py --strict
 预期产物：
 
 ```text
-build/libs/tacztweaks-2.14.2+neoforge.26.3.Beta-1.jar
-build/example-pack/tacz-tweaks-example-pack-2.14.2+neoforge.26.3.Beta-1.zip
+build/libs/tacztweaks-2.14.2+neo.26.3.tacz1.2.0.Beta-1.jar
+build/example-pack/tacz-tweaks-example-pack-2.14.2+neo.26.3.tacz1.2.0.Beta-1.zip
 ```
 
 Kotlin stdlib 2.4.10 通过 `jarJar` 内嵌；依赖模组和本地 `libs/*.jar` 不进入发布 jar。
