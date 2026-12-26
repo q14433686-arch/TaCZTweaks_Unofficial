@@ -19,7 +19,7 @@ authors. Install the exact dependencies listed below before filing issues. Start
 （Forge 1.20.1 / TaCZ 1.1.8）。代码按 GPL-3.0 发布；本项目与 MUKSC、TACZ Dev Team
 无从属或背书关系。游戏语义来源是本仓库的 Fabric `26.1.2` 分支。
 
-当前版本：**Beta-1**（`2.14.2+neoforge.26.1.2.Beta-1`）。
+当前版本：**Beta-1**（`2.14.2+neo.26.1.2.tacz1.2.0.Beta-1`）。
 
 > **验证状态（重要）**：本分支完成的是**源码级移植**——构建骨架、入口、事件、网络、
 > 数据重载、配置屏、compat 门控均已改写为 NeoForge 形态，75 个 mixin 的目标类已对
@@ -106,7 +106,7 @@ python3 scripts/download_dependencies.py --check-only
 python3 scripts/audit_port.py --strict
 python3 scripts/check_release_consistency.py
 ./gradlew build
-# build/libs/tacztweaks-2.14.2+neoforge.26.1.2.Beta-1.jar
+# build/libs/tacztweaks-2.14.2+neo.26.1.2.tacz1.2.0.Beta-1.jar
 ```
 
 详细步骤见 [`BUILD.md`](BUILD.md)。

@@ -19,7 +19,7 @@
 | Minecraft | 分支 | 版本 | 状态 |
 |---|---|---|---|
 | 26.2 | `arena/01a02ad6-…`（待并入 `26.2-neoforge`） | `2.14.2+neoforge.26.2.Beta-1` | 移植完成，编译与单机实测通过，尚未发布 |
-| 26.1.2 | `arena/01a02a8c-…`（待并入 `26.1.2-neoforge`） | `2.14.2+neoforge.26.1.2.Beta-1` | 移植完成，尚未发布 |
+| 26.1.2 | `arena/01a02a8c-…`（待并入 `26.1.2-neoforge`） | `2.14.2+neo.26.1.2.tacz1.2.0.Beta-1` | 移植完成，尚未发布 |
 | 1.21.11 | [`1.21.11-neoforge`](https://github.com/q14433686-arch/TaCZTweaks_Unofficial/tree/1.21.11-neoforge) | `2.14.2+neoforge.1.21.11.Beta-1-hotfix` | 已合入分支，未单独建发布页 |
 
 - Fabric 与 NeoForge 的文件**不可互换**，不同 Minecraft 版本的文件同样不可互换。

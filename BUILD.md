@@ -2,7 +2,7 @@
 
 本模组是 **TaCZ Tweaks 的 NeoForge 26.1.2 移植版**，适配
 [TaCZ: Renovated](https://github.com/q14433686-arch/TaCZ_Renovated)（modId 仍为 `tacz`）。
-当前测试版本：`2.14.2+neoforge.26.1.2.Beta-1`。
+当前测试版本：`2.14.2+neo.26.1.2.tacz1.2.0.Beta-1`。
 
 > 状态提示：本分支的源码翻译（构建骨架、入口、事件、网络、数据管理器、配置屏）已完成，
 > **但尚未在任何机器上执行过 `./gradlew build`、专服冒烟或客户端实测**。
@@ -103,8 +103,8 @@ gradlew.bat build
 ### 产物位置
 
 ```
-build/libs/tacztweaks-2.14.2+neoforge.26.1.2.Beta-1.jar                     ← 模组
-build/example-pack/tacz-tweaks-example-pack-2.14.2+neoforge.26.1.2.Beta-1.zip ← 可重载示例包
+build/libs/tacztweaks-2.14.2+neo.26.1.2.tacz1.2.0.Beta-1.jar                     ← 模组
+build/example-pack/tacz-tweaks-example-pack-2.14.2+neo.26.1.2.tacz1.2.0.Beta-1.zip ← 可重载示例包
 ```
 
 Kotlin 标准库通过 `jarJar` 内嵌（NeoForge 没有 Fabric Language Kotlin 这类运行时提供者）。
