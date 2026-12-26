@@ -17,7 +17,8 @@ balance, sound, interactions and data-driven systems for TaCZ.
 THIS IS UNOFFICIAL. Do not report bugs to MUKSC or the TACZ Dev Team.
 
 Requires TaCZ (tacz) on Minecraft 1.21.11 + NeoForge 21.11.x.
-Optional: Yet Another Config Lib (config screen), Sound Physics Remastered.
+Requires on client: Yet Another Config Lib (config screen).
+Optional: Sound Physics Remastered.
 '''
 
 [[mixins]]
