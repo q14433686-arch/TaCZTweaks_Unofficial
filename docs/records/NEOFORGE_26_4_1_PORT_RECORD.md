@@ -175,3 +175,7 @@
    `Scanned 0 target(s)`；专服到 `Done (...)!`。
 4. 实机回归：开枪/换弹/开镜/卸弹、盾牌格挡耐久与禁用（重点确认 6 参 `hurtBlockingItem` 注入
    生效）、子弹粒子（含 SNBT 粒子）、近战 combo、RPM/后坐力图表、可选 Sound Physics。
+
+## 8. 运行时描述符修复（2026-12-26）
+
+- 坑：`InaccuracyTypeMixin` 的 `@WrapOperation` 方法选择器把 `Ljava/util/function/DoubleSupplier;` 的分号漏在 `)` 前（`DoubleSupplier)Lcom/...`），编译期无感，运行期 Mixin 解析选择器会报 `Invalid descriptor` / `InvalidInjectionException`。已补齐分号；六条 NeoForge 线统一用严格 JVM 描述符解析检查了所有 `method=` / `target=` 选择器。
