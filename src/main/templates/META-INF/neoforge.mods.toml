@@ -21,7 +21,8 @@ any optional compatibility mod.
 
 Requires TaCZ: Renovated (modId "tacz") 1.2.0+neoforge.26.1.2.R1 or a later R<n> build of the
 same release family, on Minecraft 26.1.2 + NeoForge 26.1.2.x.
-Optional: Yet Another Config Lib (config screen), Sound Physics Remastered, First Aid New,
+Requires on client: Yet Another Config Lib (config screen).
+Optional: Sound Physics Remastered, First Aid New,
 Pillager's Gun (Unofficial Port).
 '''
 
