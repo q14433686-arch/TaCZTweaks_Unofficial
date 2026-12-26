@@ -29,7 +29,7 @@ public abstract class SoundPhysicsMixin {
         double z,
         SoundSource category,
         Identifier sound,
-        boolean auxOnly,
+        float directGainScale,
         CallbackInfoReturnable<Vec3> cir
     ) {
         SoundPhysicsCompat.INSTANCE.begin(x, y, z, sound);
@@ -74,7 +74,7 @@ public abstract class SoundPhysicsMixin {
         double z,
         SoundSource category,
         Identifier sound,
-        boolean auxOnly,
+        float directGainScale,
         CallbackInfoReturnable<Vec3> cir,
         @Local float[] bounceReflectivityRatio
     ) {
@@ -89,7 +89,7 @@ public abstract class SoundPhysicsMixin {
         double z,
         SoundSource category,
         Identifier sound,
-        boolean auxOnly,
+        float directGainScale,
         CallbackInfoReturnable<Vec3> cir
     ) {
         SoundPhysicsCompat.INSTANCE.clear();

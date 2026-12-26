@@ -181,3 +181,10 @@
 ## 7. 运行时描述符修复（2026-12-26）
 
 - 坑：`InaccuracyTypeMixin` 的 `@WrapOperation` 方法选择器把 `Ljava/util/function/DoubleSupplier;` 的分号漏在 `)` 前（`DoubleSupplier)Lcom/...`），编译期无感，运行期 Mixin 解析选择器会报 `Invalid descriptor` / `InvalidInjectionException`。已补齐分号；六条 NeoForge 线统一用严格 JVM 描述符解析检查了所有 `method=` / `target=` 选择器。
+
+## 2026-12-26 运行时 Mixin 复查补丁：SoundPhysicsMixin 的 SPR 26.x 参数类型修复
+
+- 复查方法：对编译后 jar 的 `RuntimeVisibleAnnotations` / `RuntimeVisibleParameterAnnotations` 做二进制级校验，核对 `@Mixin` 目标类、`@Shadow`/`@Accessor`/`@Invoker`、所有 injector 的 `method=` 选择器与 `@At` 目标（含 INVOKE/FIELD/NEW 及 ordinal），并按目标方法描述符校验 `@Inject` handler（含 MixinExtras `@Local` sugar 参数去掉后的基础参数）是否兼容。
+- 发现的问题：SPR 26.x 的 `SoundPhysics.evaluateEnvironment(int, double, double, double, SoundSource, Identifier, float)` 第 7 个参数是 `float directGainScale`，而 `SoundPhysicsMixin` 的 `begin` / `complete` / `clear` 三个 `@Inject` handler 仍写成 `boolean auxOnly`。不装 SPR 时插件会跳过该类，但一旦安装 SPR，Mixin 会因 handler 描述符与目标方法参数类型不匹配抛出注入异常。
+- 修复：三个 handler 的该参数统一改为 `float directGainScale`。（1.21.11 线的 SPR `1.5.1+1.21.11` 该参数确为 `boolean`，保持不变。）
+- 复跑校验：`237` 项检查全部通过，0 error；运行时环境：实际 26.4 R1 + patched MC 26.4.0.34-beta + libs SPR 1.5.4+26.4。
