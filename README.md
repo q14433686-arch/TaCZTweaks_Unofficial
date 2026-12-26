@@ -9,7 +9,7 @@ TaCZ Tweaks v2.14.2 的**非官方 NeoForge 26.2 社区移植**，目标依赖�
 [`MUKSC/TaCZTweaks`](https://github.com/MUKSC/TaCZTweaks)（Forge 1.20.1）。
 本项目与 MUKSC、TACZ Dev Team 及可选兼容模组作者无从属或背书关系。
 
-当前产物版本：**`2.14.2+neoforge.26.2.Beta-1`**。
+当前产物版本：**`2.14.2+neo.26.2.tacz1.2.0.Beta-1`**。
 游戏语义来自本仓库 Fabric `26.2(main)` 分支；加载器实现继承已经通过 26.1.2 客户端加载验证的
 NeoForge 骨架，再针对 26.2 API、依赖和 mixin 目标更新。
 
