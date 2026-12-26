@@ -136,3 +136,7 @@ TaCZ_Renovated 26.2→26.3 全树 diff 后，与本仓 `tacztweaks.mixins.json` 
 - `SoundPlayManager` 1.2.0 把枪械音效从 `Identifier` 改为 `SoundData`：`playClientSound` 新重载 `(Entity, SoundData, FFI)` 与 9 参 `(Entity, SoundData, FFIZIZZ)`；`GunDisplayInstance#getSoundData(String)` 取代 `getSounds(String)` 作为 play* 辅助方法内的调用点。`SoundPlayManagerMixin` 的抑制/强制默认音效/第一人称广播全部改挂 `SoundData` 重载，用 `SoundData#getSound()` 取真实音效 id；`lambda$playMessageSound$0` 保持无描述符单目标。
 - `GunSoundInstance` 1.2.0 直接构造 10 参构造器 `(SoundEvent, SoundSource, FF, Entity, I, Identifier, ZZZ)`；`GunSoundInstanceMixin` 增加该构造器的 mono 记录注入，否则 mono 标记在实际枪声路径永远为 false。
 - 坑：Fabric 26.3 的 `31152f7` 是 1.2.0 适配的权威对照；Neo 侧同名 Mixin 语义必须逐项对齐（包括被删掉的 `RecoilModifierDiagramMixin` 与 10 参 `GunSoundInstance`）。`SoundData` 切换后不可再挂旧 `Identifier` 5 参/9 参 `playClientSound`，否则编译能过但运行期注入失败或静默失效。`audit_port.py` 的 TaCZ 产物正则与 client-only 图表 mixin 名单也必须随 1.2.0 更新。
+
+## 9. 运行时描述符修复（2026-12-26）
+
+- 坑：`InaccuracyTypeMixin` 的 `@WrapOperation` 方法选择器把 `Ljava/util/function/DoubleSupplier;` 的分号漏在 `)` 前（`DoubleSupplier)Lcom/...`），编译期无感，运行期 Mixin 解析选择器会报 `Invalid descriptor` / `InvalidInjectionException`。已补齐分号；六条 NeoForge 线统一用严格 JVM 描述符解析检查了所有 `method=` / `target=` 选择器。
